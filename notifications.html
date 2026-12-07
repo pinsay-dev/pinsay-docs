@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>Notifications & Verification — PinSay Docs</title>
+  <meta name="description" content="Learn how PinSay's in-app notifications and author verify loop keep stakeholders informed when comments are applied and provide a 1-click thumbs-up/down review mechanism." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="Notifications & Verification — PinSay Docs">
+  <meta property="og:description" content="Learn how PinSay's in-app notifications and author verify loop keep stakeholders informed when comments are applied and provide a 1-click thumbs-up/down review mechanism.">
+  <meta property="og:url" content="https://pinsay.dev/docs/notifications.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/notifications.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Notifications & Verification — PinSay Docs">
+  <meta name="twitter:description" content="Learn how PinSay's in-app notifications and author verify loop keep stakeholders informed when comments are applied and provide a 1-click thumbs-up/down review mechanism.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html">Source Mapping</a>
+          <a href="deployments.html">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html" class="active" aria-current="page">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>Notifications & The Author Verify Loop</h1>
+      <p class="lead">
+        When an AI agent or developer applies a comment, how does the author find out? And how do they confirm it actually looks right — or tell the team it isn't fixed?
+      </p>
+
+      <p>
+        PinSay answers these questions with <strong>notifications</strong> and the <strong>Author Verify Loop</strong>.
+        Every person chooses where their notifications go, and the verify loop happens right inside the widget, on the page where the comment was left.
+      </p>
+
+      <h2>Where notifications go</h2>
+      <ul>
+        <li><strong>In the dashboard:</strong> the notifications bell, always on.</li>
+        <li><strong>Email:</strong> choose per event in <strong>My Profile &rarr; Notification settings</strong>.</li>
+        <li><strong>Your own chat:</strong> link Slack or Telegram in <strong>My Profile</strong> to get mentions, replies and status changes as direct messages.</li>
+        <li><strong>Team channels:</strong> a workspace admin connects Slack, Microsoft Teams, Discord or an outgoing webhook on the <strong>Integrations</strong> page; new comments, replies, mentions and status changes are posted there. Webhooks are signed JSON POST requests to your server.</li>
+        <li><strong>Issue trackers:</strong> connect GitHub Issues, Jira Cloud, ClickUp, Mudeer or Fareeqy on the <strong>Integrations</strong> page. A comment opens an issue (or a task), and status and replies sync both ways. See <a href="#clickup">ClickUp</a> and <a href="#mudeer">Mudeer</a> below. Fareeqy is one-way: see <a href="#fareeqy">Fareeqy</a>. Sentry turns errors into pins: see <a href="#sentry">Sentry</a>.</li>
+      </ul>
+      <p>Which channels a workspace can use depends on its plan.</p>
+
+      <h2 id="clickup">ClickUp</h2>
+      <p>
+        Connect ClickUp to turn comments into ClickUp tasks and keep both sides in step: closing the task marks the comment Applied, marking the comment Applied closes the task, and replies flow both ways.
+      </p>
+
+      <h3>1. Connect</h3>
+      <ol>
+        <li>A workspace admin opens <strong>Integrations &rarr; Connections</strong> and clicks <strong>Connect</strong> on the ClickUp card (in <strong>Issue tracking</strong>, next to Jira Cloud and GitHub Issues).</li>
+        <li>ClickUp opens. Sign in, pick your ClickUp Workspace and click <strong>Connect Workspace</strong>.</li>
+        <li>Back in PinSay, pick the ClickUp Workspace (if you have several), then choose when tasks are created and save. <strong>Check connection</strong> confirms it works.</li>
+      </ol>
+
+      <h3>2. Pick the target List per project</h3>
+      <p>
+        Open <strong>Projects</strong>, open a project &rarr; <strong>Integrations</strong>, turn ClickUp on and pick its <strong>Target ClickUp List</strong> (shown as <code>Space / Folder / List</code>). Admins can do this, and so can anyone whose role has the <strong>Configure ClickUp per project</strong> permission. Until a List is picked, <strong>Send to ClickUp</strong> stays disabled on that project's comments.
+      </p>
+
+      <h3>3. Send to ClickUp or link an existing task</h3>
+      <ul>
+        <li><strong>Send to ClickUp:</strong> open a comment in the dashboard and click <strong>Send to ClickUp</strong>. The task gets the comment's text, page, element, environment and author, its screenshot, and a link back to the comment in PinSay. The comment then shows a <code>ClickUp #&lt;id&gt;</code> badge (also in the widget and the CLI).</li>
+        <li><strong>Link existing task:</strong> click <strong>Link existing task</strong> and enter the ClickUp task ID (e.g. <code>86b2x9a1c</code>). Status and replies sync with that task from then on; its title and description stay as they are. Several comments may share one task.</li>
+        <li><strong>Automatic:</strong> instead of <strong>Manual push only</strong> (the default), the connection can create tasks <strong>When comment is marked Ready</strong> or <strong>Immediately on submission</strong>, separately for bug reports and other feedback, with default tags.</li>
+        <li>Private comments are never sent to ClickUp.</li>
+      </ul>
+
+      <h3>4. Status mapping</h3>
+      <ul>
+        <li>A ClickUp status of type <em>closed</em> or <em>done</em> marks the comment <strong>Applied</strong>; moving the task back to an <em>open</em> status reopens the comment.</li>
+        <li>Marking the comment <strong>Applied</strong> in PinSay (dashboard, widget, CLI or an AI agent) moves the task to the List's closed status; reopening the comment (or <strong>Not fixed</strong> in the verify loop) reopens the task.</li>
+        <li>Intermediate ClickUp statuses change nothing by default. Under <strong>Status mapping</strong> in the connection settings you can map each ClickUp status to a PinSay status, and pick the ClickUp status a task moves to when the comment is marked Ready or applied.</li>
+      </ul>
+
+      <h3>5. Replies</h3>
+      <p>
+        A reply on the comment in PinSay is posted as a comment on the ClickUp task, and a comment on the task appears as a reply in PinSay, marked <em>via ClickUp</em>. If the task is deleted in ClickUp, or the comment is made private or deleted in PinSay, the link is removed and a note says so.
+      </p>
+
+      <h3>Plans</h3>
+      <p>
+        ClickUp sync is available on the plans that include it (see <a href="/pricing/">pricing</a>). Each task created, status change and reply sent to ClickUp counts toward the workspace's monthly integration deliveries; updates coming from ClickUp do not.
+      </p>
+
+      <h2 id="fareeqy">Fareeqy</h2>
+      <p>
+        Connect <a href="https://fareeqy.com" rel="noopener">Fareeqy</a> (فريقي) to turn comments into tasks in your Fareeqy task lists. It is a <strong>one-way export</strong>: tasks, screenshots, replies and status actions go from PinSay to Fareeqy; changes made in Fareeqy do not come back.
+      </p>
+
+      <h3>Before you start</h3>
+      <ul>
+        <li>Your Fareeqy company needs the <strong>Advanced</strong> or <strong>Productive</strong> plan, and Fareeqy's API turned on for your company (ask Fareeqy support if it is not).</li>
+        <li>In Fareeqy, create a company API key with <strong>write</strong> access and the operations <code>projects:read</code>, <code>task_lists:read</code>, <code>tasks:write</code> and <code>comments:write</code>. Add <code>files:write</code> to upload screenshots and voice notes. Fareeqy shows the key once: copy it.</li>
+      </ul>
+
+      <h3>1. Connect</h3>
+      <ol>
+        <li>A workspace admin opens <strong>Integrations</strong> and clicks <strong>Connect</strong> on the Fareeqy card (in <strong>Issue tracking</strong>).</li>
+        <li>Paste the <strong>Company API key</strong> and click <strong>Check connection</strong>: PinSay shows your Fareeqy company, the key's name and its operations, and says what is missing.</li>
+        <li>Choose the projects it applies to, when tasks are created (<strong>Manual push only</strong> by default, <strong>When comment is marked Ready</strong> or <strong>Immediately on submission</strong>, separately for bug reports and other feedback), and the status actions, then save.</li>
+      </ol>
+
+      <h3>2. Pick the target project and task list per project</h3>
+      <p>
+        Open <strong>Projects</strong>, open a project &rarr; <strong>Integrations</strong>, turn Fareeqy on and pick the <strong>Fareeqy project</strong> and its <strong>Task list</strong>. Admins can do this, and so can anyone whose role has the <strong>Configure Fareeqy per project</strong> permission. Until both are picked, <strong>Push to Fareeqy</strong> stays disabled on that project's comments.
+      </p>
+
+      <h3>3. Push to Fareeqy</h3>
+      <ul>
+        <li>Open a comment in the dashboard and click <strong>Push to Fareeqy</strong>. The task gets the comment's text, page, element, environment and author, and a link back to the comment in PinSay. The comment then shows a <code>Fareeqy #tsk-&lt;id&gt;</code> badge (also in the widget and the CLI).</li>
+        <li>The screenshot, the annotated screenshot and the first voice note are uploaded to the Fareeqy project's files (up to 5 MB each, with <code>files:write</code>) and linked in the task's notes. Larger files are not uploaded; the notes then link to the comment in PinSay instead.</li>
+        <li>With <strong>Metadata only</strong> privacy, the task holds no comment text and no files.</li>
+        <li>Private comments are never sent to Fareeqy. Making a linked comment private, or deleting it, posts one last note on the task and removes the link.</li>
+      </ul>
+
+      <h3>4. Replies and status actions</h3>
+      <ul>
+        <li>A reply on the comment in PinSay is added as a comment on the Fareeqy task.</li>
+        <li>Under <strong>Status actions</strong>, each PinSay status can <strong>Mark task complete</strong>, <strong>Reopen task</strong>, <strong>Move task to list…</strong> (a list of the same Fareeqy project, by name) or do nothing. <strong>Applied</strong> marks the task complete by default.</li>
+        <li>If the task is deleted in Fareeqy, the next update removes the link and a note in PinSay says so.</li>
+      </ul>
+
+      <h3>Fareeqy's request limits</h3>
+      <p>
+        Fareeqy allows each company a daily number of API requests (1,000 on Advanced, 10,000 on Productive), reset at the company's midnight. The Fareeqy card on <strong>Integrations</strong> shows about how many are left today. When the day's limit is reached, PinSay pauses sending to Fareeqy and resumes by itself after the reset; nothing is lost.
+      </p>
+
+      <h3>Plans</h3>
+      <p>
+        Fareeqy export is available on the plans that include it (see <a href="/pricing/">pricing</a>). Each task created, file uploaded, reply sent, status action and final note counts toward the workspace's monthly integration deliveries. If the API key stops working, the card asks an admin to reconnect with a new key.
+      </p>
+
+      <h3 id="fareeqy-members">Import members</h3>
+      <p>
+        Bring the people of your Fareeqy projects into PinSay. Fareeqy shares members per project only, so PinSay reads the members of every Fareeqy project you picked as a target on the Projects page.
+      </p>
+      <ol>
+        <li>On the connected Fareeqy card in <strong>Integrations</strong>, click <strong>Members</strong>, then <strong>Refresh members</strong>. PinSay loads each target project's members once; there is no automatic sync.</li>
+        <li>People are matched by email. Someone already in your workspace shows as <strong>Linked</strong> (nothing changes for them), someone with an open invite as <strong>Invite pending</strong>, everyone else as <strong>Ready to invite</strong>.</li>
+        <li>Nobody is selected at first: tick only the people you want, choose a PinSay role for each person (the lowest team role is suggested; <strong>Set role for all selected</strong> gives every ticked person the same role, and you can still change any one of them), and click <strong>Send invites</strong>. Each person gets an email invite valid for 7 days and joins when they accept it, with their existing PinSay account or a new one.</li>
+      </ol>
+      <p>
+        Invites count toward your workspace's seats; if there are not enough seats, no invite is sent. Refreshing uses one Fareeqy API request per target project from your daily quota. PinSay never creates, changes or removes anyone in Fareeqy. Viewing and refreshing members needs the workspace settings permission; sending invites also needs the invite members permission.
+      </p>
+
+      <h2 id="mudeer">Mudeer</h2>
+      <p>
+        Connect <a href="https://www.mudeer.co" rel="noopener">Mudeer</a> (مدير) to turn comments into Mudeer tasks with their screenshots. Sync works <strong>both ways</strong>: when a task moves to another status in Mudeer, the comment's status follows, and replies on either side appear on the other.
+      </p>
+
+      <h3>Before you start</h3>
+      <ul>
+        <li>In Mudeer, open <strong>Settings → API</strong> and create an API key with <strong>write</strong> access. Mudeer shows the key once: copy it.</li>
+        <li>Use a key of an <strong>Owner</strong> or <strong>Admin</strong> with access to all teams if you can: PinSay then sets up Mudeer's webhooks itself, which two-way sync needs. Any other write key still sends tasks; you then add the webhook by hand (step 1).</li>
+      </ul>
+
+      <h3>1. Connect</h3>
+      <ol>
+        <li>A workspace admin opens <strong>Integrations</strong> and clicks <strong>Connect</strong> on the Mudeer card (in <strong>Issue tracking</strong>).</li>
+        <li>Paste the <strong>Mudeer API key</strong> and click <strong>Check connection</strong>: PinSay shows your Mudeer workspace, the key's user and role, and names any Mudeer tools that are missing.</li>
+        <li>Choose the projects it applies to, when tasks are created (<strong>Manual</strong> by default, when a comment is marked <strong>Ready</strong>, or when it is submitted, separately for bug reports and other feedback), optional labels, and save.</li>
+        <li>If PinSay could not set up the webhook, the dialog shows a URL: in Mudeer, open <strong>Settings → API → Webhooks</strong>, create a webhook with that URL for all public teams with the events <strong>Task</strong>, <strong>Comment</strong> and <strong>User</strong>, then paste the webhook's ID and secret back into PinSay. Until then the card says two-way sync is inactive; sending still works.</li>
+      </ol>
+
+      <h3>2. Pick the target team per project</h3>
+      <p>
+        On each project's <strong>Integrations</strong> tab, turn Mudeer on and choose the <strong>Mudeer team</strong> new tasks go to, and optionally a Mudeer project of that team. Admins, and roles with the <strong>Configure Mudeer per project</strong> permission, can do this on projects they may edit.
+      </p>
+
+      <h3>3. Send to Mudeer</h3>
+      <ul>
+        <li>In a comment, click <strong>Send to Mudeer</strong> (or let the automation do it). The task gets the comment, its page details, a link back to PinSay, and the element screenshot and other images or voice notes as attachments. The comment then shows a <strong>Mudeer #KEY</strong> badge.</li>
+        <li>To use a task that already exists, click <strong>Link existing task</strong> and paste its key (like <code>PIN-12</code>) or its link from Mudeer. Several comments can share one task.</li>
+        <li>Private comments are never sent.</li>
+      </ul>
+
+      <h3>4. Statuses and replies</h3>
+      <ul>
+        <li>Under <strong>Status mapping</strong>, choose what each Mudeer status does to the comment. By default a completed task marks the comment <strong>Applied</strong>, a canceled or duplicate task <strong>Archived</strong>, and moving the task back to a not-started status reopens an applied or archived comment.</li>
+        <li>Marking a comment <strong>Applied</strong> in PinSay moves the task to a completed status; reopening it moves the task back. You can also pick a status for <strong>Ready</strong>.</li>
+        <li>Replies sync both ways. A reply written in Mudeer shows in PinSay as “Name (via Mudeer)”.</li>
+        <li>If the task is deleted in Mudeer, PinSay removes the link and adds a note to the comment.</li>
+      </ul>
+
+      <h3 id="mudeer-members">Import members</h3>
+      <ol>
+        <li>On the connected Mudeer card, click <strong>Members</strong> (or <strong>Import from Mudeer</strong> on the <strong>Users</strong> page) and refresh the list. People are matched by email: <strong>Linked</strong>, <strong>Invite pending</strong> or <strong>Ready to invite</strong>; people inactive in Mudeer cannot be invited.</li>
+        <li>Nobody is selected at first: tick the people you want, choose a PinSay role for each, and click <strong>Send invites</strong>. Each person gets an email invite valid for 7 days. Invites count toward your seats.</li>
+        <li>Optional: <strong>Deactivate PinSay members when deactivated in Mudeer</strong> (off by default) applies only to people imported from Mudeer. While it is off, the card only tells you who was deactivated in Mudeer.</li>
+      </ol>
+      <p>
+        PinSay never invites, changes or removes anyone in Mudeer. Viewing and refreshing members needs the workspace settings permission; sending invites also needs the invite members permission.
+      </p>
+
+      <h3>Limits and plans</h3>
+      <p>
+        PinSay keeps within Mudeer's request limits; when Mudeer asks it to slow down, sending pauses and resumes by itself, and nothing is lost. Mudeer two-way sync is available on the plans that include it (see <a href="/pricing/">pricing</a>); each task, reply and status change sent counts toward the workspace's monthly integration deliveries. If the API key stops working, the card asks an admin to reconnect with a new key.
+      </p>
+
+      <h2 id="sentry">Sentry</h2>
+      <p>
+        Connect <a href="https://sentry.io" rel="noopener">Sentry</a> to turn errors from your web app into PinSay pins automatically, one pin per Sentry issue, on the page where the error happened. Status syncs <strong>both ways</strong>: resolving the issue in Sentry marks the comment <strong>Applied</strong>, and marking the comment Applied in PinSay resolves the issue.
+      </p>
+
+      <h3>Before you start</h3>
+      <ul>
+        <li>Works with Sentry Cloud (<code>https://sentry.io</code>) and self-hosted Sentry reachable over <code>https</code> from the internet. A self-hosted Sentry on a private network can still send errors to PinSay, but PinSay cannot reach it to sync statuses back.</li>
+        <li>You need a Sentry organization owner or manager to create an <strong>Internal Integration</strong>.</li>
+      </ul>
+
+      <h3>1. Connect</h3>
+      <ol>
+        <li>A workspace admin opens <strong>Integrations</strong> and clicks <strong>Connect</strong> on the Sentry card (in <strong>Issue tracking</strong>). The dialog shows a <strong>PinSay webhook URL</strong>: copy it.</li>
+        <li>In Sentry, open <strong>Settings → Developer Settings → Custom Integrations</strong> and create an <strong>Internal Integration</strong>. Paste the PinSay URL as its <strong>Webhook URL</strong>, turn on <strong>Alert Rule Action</strong>, give it the permissions <strong>Issue &amp; Event: Read &amp; Write</strong>, <strong>Project: Read</strong> and <strong>Organization: Read</strong>, and under <strong>Webhooks</strong> tick <strong>issue</strong>. Save.</li>
+        <li>Copy the integration's <strong>auth token</strong> and its <strong>Client Secret</strong> back into PinSay, with your <strong>organization slug</strong> (from your Sentry URL, like <code>acme</code> in <code>acme.sentry.io</code>) and, for self-hosted Sentry, your server URL. Click <strong>Check connection</strong>: PinSay shows the organization and how many projects it sees.</li>
+        <li>Choose the projects it applies to, the automation and the status mapping (below), and save.</li>
+      </ol>
+
+      <h3>2. Pick the Sentry project per PinSay project</h3>
+      <p>
+        On each project's <strong>Integrations</strong> tab, turn Sentry on and choose the <strong>Sentry project</strong> whose errors become pins there. Optionally enter an <strong>environment</strong> (like <code>production</code>): only errors from that environment create pins. One Sentry project goes to one PinSay project. Admins, and roles with the <strong>Configure Sentry per project</strong> permission, can do this on projects they may edit.
+      </p>
+
+      <h3>3. How pins are made</h3>
+      <ul>
+        <li>A new Sentry issue (or an alert rule that uses the integration as its action) creates one comment, authored by <strong>Sentry</strong>, marked as a bug report. It holds the error type and message, the page, the top stack frame and the release, and shows a <strong>Sentry WEB-42</strong> badge that opens the issue.</li>
+        <li>When the error came right after a click, PinSay pins the comment on the clicked element (from Sentry's <code>ui.click</code> breadcrumb); otherwise it is a page-level comment.</li>
+        <li>Later events of the same issue never add comments: the badge counts them (<strong>Seen 42 times in Sentry</strong>).</li>
+        <li>By default only errors (<code>error</code> and <code>fatal</code>) create pins; you can include warnings. New pins start as <strong>New</strong>, or <strong>Ready</strong> if you choose. Headers, cookies, IP addresses, emails and tokens are never stored.</li>
+      </ul>
+
+      <h3>4. Statuses</h3>
+      <ul>
+        <li>Resolved in Sentry → <strong>Applied</strong>; ignored or archived in Sentry → <strong>Archived</strong>; unresolved in Sentry → <strong>New</strong> again. Each change adds a note to the comment.</li>
+        <li>Marking a comment <strong>Applied</strong> in PinSay resolves the issue (in the comment's release when it has a commit); <strong>Archived</strong> ignores it (you can turn this off); reopening the comment unresolves it.</li>
+        <li><strong>Reopen on regression</strong> (on by default): when a resolved error comes back, the comment reopens with a note naming the release.</li>
+        <li>Deleting a Sentry comment removes its link; if the error happens again, a new pin is made.</li>
+      </ul>
+
+      <h3>Limits and plans</h3>
+      <p>
+        Sentry error sync is available on the plans that include it (see <a href="/pricing/">pricing</a>). Each new pin counts toward the workspace's monthly comments; when that limit is reached, no new pins are made until next month, and seen counts keep updating. Each status change sent to Sentry counts toward the monthly integration deliveries. If the auth token stops working, the card asks an admin to reconnect.
+      </p>
+
+      <h2>Where Notifications Appear</h2>
+      <p>
+        Whenever an event occurs on one of your comments, PinSay delivers an in-app notification to your account, shown in the dashboard's notifications bell:
+      </p>
+      <ul>
+        <li><code>CommentApplied</code>: A developer or AI agent applied your comment and recorded a commit URL.</li>
+        <li><code>CommentReopened</code>: A comment was reopened (for instance, rejected during verification).</li>
+        <li><code>ReplyAdded</code>: Another teammate or an AI assistant replied to your comment.</li>
+      </ul>
+      <p>
+        In the widget, open the comments list to see each comment's latest state and replies; the widget no longer has an Updates menu.
+      </p>
+
+      <h2>The Author Verify Loop (👍 / 👎)</h2>
+      <p>
+        When an applied comment is viewed, its author sees inline verification controls next to the completed status pill:
+      </p>
+
+      <div class="card-preview">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span class="pill pill-applied">&#x2713; completed</span>
+          <button style="border: 1px solid var(--pf-border); background: #f0fdf4; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: default;">
+            &#x1f44d; Looks right
+          </button>
+          <button style="border: 1px solid var(--pf-border); background: #fef2f2; color: #dc2626; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: default;">
+            &#x1f44e; Not fixed
+          </button>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: var(--pf-muted);">
+          Author verify controls appear strictly for the comment's creator (including quick-access Client accounts) on comments in the <code>Applied</code> state.
+        </p>
+      </div>
+
+      <h3>1. Thumbs-Up: "Looks right"</h3>
+      <p>
+        If the change successfully resolves the issue:
+      </p>
+      <ul>
+        <li>Clicking <strong>👍 Looks right</strong> calls <code>POST /api/comments/{id}/verify</code> with <code>{ "ok": true }</code>.</li>
+        <li><code>{id}</code> is the comment's internal id (the <code>id</code> field of the API response), not its #number.</li>
+        <li>The backend records a <code>verified_at</code> timestamp on the comment.</li>
+        <li>An automated reply is logged: <em>"Verified ✓"</em>.</li>
+        <li>The card permanently displays a green <span class="pill pill-verified">&#x2713; Verified</span> pill for all teammates to see.</li>
+      </ul>
+
+      <h3>2. Thumbs-Down: "Not fixed"</h3>
+      <p>
+        If the fix was incomplete, introduced a regression, or missed the requirement:
+      </p>
+      <ul>
+        <li>Clicking <strong>👎 Not fixed</strong> displays an inline note box prompting: <em>"Explain what is still not fixed…"</em></li>
+        <li>A note explaining the failure is <strong>strictly required</strong> (up to 500 characters).</li>
+        <li>Submitting calls <code>POST /api/comments/{id}/verify</code> with <code>{ "ok": false, "note": "..." }</code>.</li>
+        <li>The backend resets the comment status back to <code>Open</code> and clears <code>VerifiedAt</code>.</li>
+        <li>A new reply is appended to the discussion: <em>"Not fixed: &lt;note&gt;"</em>.</li>
+        <li>A <code>CommentReopened</code> notification is automatically dispatched to whoever applied the comment (e.g. the developer or AI runner), alerting them to revisit the task.</li>
+      </ul>
+
+      <div class="callout success">
+        <div class="callout-title">Quick-Access (Client) Support</div>
+        <p>
+          Quick-access client accounts are normally restricted from managing the developer backlog (such as marking comments completed, archiving, or setting commit styles). However, the author verify loop is the one lifecycle action clients legitimately own for their own feedback. Quick-access accounts can verify or reject fixes for any comment they authored.
+        </p>
+      </div>
+
+      <h2>Tenancy &amp; Security Invariants</h2>
+      <p>
+        The notifications and verification architecture strictly maintains PinSay's multi-tenant isolation:
+      </p>
+      <ul>
+        <li><strong>Recipient-scoped isolation:</strong> Notifications are strictly filtered to the signed-in user. Users within the same tenant cannot see or mark each other's notifications. Attempting to access another user's notification returns an immediate <code>404 Not Found</code>.</li>
+        <li><strong>Cascade deletion:</strong> Deleting a comment automatically cascades to all associated notifications in PostgreSQL, preventing dangling references.</li>
+        <li><strong>Ownership validation:</strong> Only the comment's author or a workspace admin can invoke the verify endpoint. Unauthorized verify attempts return <code>403 Forbidden</code>.</li>
+      </ul>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

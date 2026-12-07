@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>Source Mapping — PinSay Docs</title>
+  <meta name="description" content="The Vite plugin stamps a build-time hash into each component; a comment captures it and pinsay resolves it back to the exact file and component.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="Source Mapping — PinSay Docs">
+  <meta property="og:description" content="The Vite plugin stamps a build-time hash into each component; a comment captures it and pinsay resolves it back to the exact file and component.">
+  <meta property="og:url" content="https://pinsay.dev/docs/source-mapping.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/source-mapping.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Source Mapping — PinSay Docs">
+  <meta name="twitter:description" content="The Vite plugin stamps a build-time hash into each component; a comment captures it and pinsay resolves it back to the exact file and component.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg">
+  <link rel="alternate icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html" class="active" aria-current="page">Source Mapping</a>
+          <a href="deployments.html">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>From a comment to the file that rendered it</h1>
+      <p class="lead">
+        When someone clicks an element and leaves a comment, the most useful thing PinSay can hand
+        the developer is <em>which file rendered that element</em>. In a production build, that
+        answer has to be stamped in at build time.
+      </p>
+
+      <h2>Why a build plugin is needed</h2>
+      <p>
+        In development, React and Vue attach source metadata to the live component tree as a
+        side effect of dev-mode compilation, and the widget reads it with zero setup: a click on a
+        button comes back as <code>src/components/Button.tsx</code>. A production build strips that
+        metadata — minified, dev-mode-free markup carries no file names at all. Without help, a
+        production click resolves to no file, and the developer is left grepping the codebase by
+        element classes.
+      </p>
+      <p>
+        The Vite plugin puts a plain static attribute into the markup itself, which survives
+        minification because it is just markup. The trade it makes is deliberate: the page exposes
+        only an opaque 8-hex-character hash — <strong>never your file paths</strong> — and the
+        hash-to-file mapping lives on your machine, in a local manifest.
+      </p>
+
+      <h2>How the stamping works</h2>
+      <p>
+        Add the plugin to your Vite config (it is opt-in):
+      </p>
+      <pre><code>import pinsaySource from '@pinsay/cli/vite';
+
+export default {
+  plugins: [pinsaySource({ enabled: true })],
+};</code></pre>
+      <p>
+        It works with React (<code>.jsx</code>/<code>.tsx</code>) and Vue
+        (<code>.vue</code>) files. The Babel toolchain it needs
+        (<code>@babel/parser</code>, <code>@babel/traverse</code>,
+        <code>@babel/generator</code>) ships as transitive dependencies of
+        <code>@vitejs/plugin-react</code>, so a normal React+Vite project installs nothing extra.
+        A file that cannot be parsed is skipped with a warning — stamping never breaks the build.
+      </p>
+      <p>
+        At build time, the plugin stamps the <strong>root host elements</strong> of every component
+        — a fragment contributes all its top-level roots, and a component that only renders another
+        component contributes nothing, so the stamp lands on the component that actually owns the
+        markup:
+      </p>
+      <pre><code>&lt;div class="card" data-component-source="a3f9c2b1"&gt;…&lt;/div&gt;</code></pre>
+      <p>
+        The hash is <code>sha1(repo-relative path + "#" + export name)</code>, truncated to 8 hex
+        characters. Two properties matter:
+      </p>
+      <ul>
+        <li>
+          <strong>It is derived from path and name only</strong> — never file contents or line
+          numbers — so editing a file does not invalidate comments captured months ago. It changes
+          only when the file moves or the component is renamed, which is exactly when the old
+          identity stopped being true.
+        </li>
+        <li>
+          <strong>It is relative to the git root</strong> and POSIX-separated, so the same
+          repository produces the same hashes on every machine and CI runner.
+        </li>
+      </ul>
+      <p>
+        Alongside the stamps, the build writes a local manifest —
+        <code>.pinsay/manifest.json</code> — mapping every hash to its file and component name,
+        and stamps <code>&lt;html data-build-sha="…"&gt;</code> from the current commit, which the
+        <a href="deployments.html">deployments</a> page puts to work.
+      </p>
+
+      <div class="callout security">
+        <div class="callout-title">The manifest stays on your machine</div>
+        <p>
+          <code>.pinsay/manifest.json</code> is generated and gitignored — it is never committed
+          and never uploaded. A production page exposes only the opaque hashes; the file paths
+          exist in exactly one place: the manifest on the developer's machine that resolves them.
+        </p>
+      </div>
+
+      <h2>From a hash back to a file</h2>
+      <p>
+        When a comment is captured, it records the stamped hash of the clicked element. The CLI
+        resolves it against the local manifest:
+      </p>
+      <pre><code>npx @pinsay/cli@latest get 42 --json</code></pre>
+      <p>
+        The JSON view carries the comment plus a <code>resolvedSource</code> object, and
+        <code>npx @pinsay/cli apply</code> injects the same resolution into the prompt as
+        <code>Source: src/components/Card.tsx (Card)</code> — the AI opens the right file instead
+        of searching.
+      </p>
+
+      <h2>The three resolution outcomes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Outcome</th>
+              <th>Meaning</th>
+              <th>What you get</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>manifest</code></td>
+              <td>The hash is in the current manifest</td>
+              <td>The file path and component name</td>
+            </tr>
+            <tr>
+              <td><code>stale</code></td>
+              <td>The hash is gone from the current manifest but present in the previous one — the component was renamed or moved since the comment was captured</td>
+              <td>The previous name, as a search hint: <code>search for "Card"</code></td>
+            </tr>
+            <tr>
+              <td><code>unknown</code></td>
+              <td>No manifest, or neither file knows the hash</td>
+              <td>No file — the apply falls back to the element snapshot and classes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The previous manifest is the key to the middle row: on every build, the old
+        <code>manifest.json</code> is rotated to <code>manifest.prev.json</code> (never merged),
+        so the map that was current when the comment was captured survives one rename behind the
+        new one.
+      </p>
+
+      <h3>A stale hash does not block the apply</h3>
+      <p>
+        Renaming a component is a normal thing to do in a live codebase, and feedback captured
+        before the rename must not be stranded by it. When a hash resolves as stale, the apply
+        prompt says so explicitly and keeps going:
+      </p>
+      <pre><code>Source: UNRESOLVED — source hash a3f9c2b1 is not in the current manifest
+        (renamed or moved since this comment was captured).
+  Fallback: search for "Card" in the codebase, then edit the element the comment describes.</code></pre>
+      <p>
+        The previous name from <code>manifest.prev.json</code> is the one fact that turns a dead
+        end into a single grep.
+      </p>
+
+      <h2>Rebuilding the manifest: <code>npx @pinsay/cli map --from-source</code></h2>
+      <p>
+        The manifest is a by-product of running a build, which means it only exists where someone
+        has run one. Two situations leave a developer without a manifest and needing it now:
+      </p>
+      <ul>
+        <li>
+          <strong>A fresh clone.</strong> The manifest is generated and gitignored, so a clone
+          starts without one — and <code>apply</code> and <code>doctor</code> deliberately do not
+          run a build to fix that (a build is slow and has side effects nobody asked for).
+        </li>
+        <li>
+          <strong>A rename that staled every hash.</strong> After renaming components, the hashes
+          stamped into existing comments no longer resolve against a manifest built from the new
+          names.
+        </li>
+      </ul>
+      <p>
+        Both are fixed the same way, offline and without a build:
+      </p>
+      <pre><code>npx @pinsay/cli@latest map --from-source</code></pre>
+      <p>
+        It walks your <code>.jsx</code>/<code>.tsx</code>/<code>.vue</code> files (skipping
+        <code>node_modules</code>, build output and the like), runs the same stamping analysis over
+        the source, and writes the same manifest the plugin would — rotating any existing one to
+        <code>manifest.prev.json</code> first, so the rename case keeps the old names reachable.
+        Nothing is stamped on disk: the output is the map, not the markup. A file that fails to
+        parse is skipped and named, never fatal to the run.
+      </p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>Project Settings & Environments — PinSay Docs</title>
+  <meta name="description" content="Configure allowed origins, wildcard preview patterns, rate limiting, and workspace environments for your PinSay projects." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="Project Settings & Environments — PinSay Docs">
+  <meta property="og:description" content="Configure allowed origins, wildcard preview patterns, rate limiting, and workspace environments for your PinSay projects.">
+  <meta property="og:url" content="https://pinsay.dev/docs/project-settings.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/project-settings.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project Settings & Environments — PinSay Docs">
+  <meta name="twitter:description" content="Configure allowed origins, wildcard preview patterns, rate limiting, and workspace environments for your PinSay projects.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html">Source Mapping</a>
+          <a href="deployments.html">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html" class="active" aria-current="page">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>Project Settings: Origins, Environments &amp; Bug reports</h1>
+      <p class="lead">
+        This document answers four critical administrative questions: <em>“How do I stop comments arriving from somewhere I don’t control?”</em>, <em>“Where do I tell PinSay my app lives?”</em>, <em>“What may a bug report carry from my app?”</em> and <em>“How do I claim feedback visitors left on my site before it was in PinSay?”</em>
+      </p>
+
+      <!-- SECTION 1 -->
+      <section id="restrict-origins">
+        <h2>Part 1: Restrict where comments can come from</h2>
+        <p>
+          By default, a PinSay project accepts comments from any web page where its widget snippet is embedded. If you deploy a staging or production build, anyone with access to that web page can leave comments.
+        </p>
+        <p>
+          In your project settings, the toggle <strong>“Only accept comments from the configured app URLs”</strong> enables strict origin enforcement.
+        </p>
+
+        <h3>How origin enforcement works</h3>
+        <p>
+          Origin enforcement is <strong>opt-in per project</strong> (disabled by default). When you enable it, PinSay verifies the HTTP <code>Origin</code> header (or <code>Referer</code> header) of every incoming comment or reply against your configured environment URLs.
+        </p>
+
+        <div class="callout danger">
+          <div class="callout-title">The footgun: Enabling enforcement with no URLs</div>
+          <p>
+            <strong>Enabling origin enforcement when no app URLs are configured will block all browser traffic.</strong> Because web browsers always send an <code>Origin</code> header on cross-origin POST requests, if your project has no matching URLs, every submission will be rejected. Always add at least one application URL before toggling enforcement on.
+          </p>
+        </div>
+
+        <h3>Allowed exceptions &amp; special cases</h3>
+        <p>When origin enforcement is enabled, the following exceptions are evaluated:</p>
+        <ul>
+          <li>
+            <strong>Localhost exemption for Local comments</strong>: When a comment is tagged with the <code>Local</code> environment, origins running on localhost (e.g. <code>http://localhost:5173</code>, <code>http://127.0.0.1:3000</code>, <code>http://[::1]:4200</code>) are <strong>always allowed</strong>. Developers running local servers do not need to register transient development ports in project settings.
+          </li>
+          <li>
+            <strong>PinSay dashboard exemption</strong>: The PinSay web dashboard's own origin is <strong>always allowed</strong>, ensuring your team can reply to comments directly from the web dashboard regardless of where the app is hosted.
+          </li>
+          <li>
+            <strong>Requests without an Origin header (CLI &amp; AI tools)</strong>: Automation tools, local CLI scripts, and AI coding agents make direct API calls with an API key and do not send browser <code>Origin</code> headers. These requests are <strong>permitted for staff accounts</strong> (owners, developers, and administrators) but <strong>strictly rejected for client / quick-access accounts</strong>, which are only authorized to interact through approved web browsers.
+          </li>
+        </ul>
+
+        <h3>Wildcard URL patterns for preview deployments</h3>
+        <p>
+          Teams using ephemeral preview environments (such as pull request deployments on Vercel, Netlify, or Cloudflare Pages) can configure wildcard URL patterns instead of manually adding every branch URL.
+        </p>
+        <p>PinSay enforces strict safety constraints on wildcard patterns:</p>
+        <ul>
+          <li><strong>At most one asterisk</strong>: A pattern may contain at most one <code>*</code> character.</li>
+          <li><strong>Leftmost host label only</strong>: The wildcard must reside in the leftmost label of the hostname (e.g. <code>https://myapp-*.vercel.app</code> or <code>https://*.staging.example.com</code>). Wildcards in paths, ports, or higher-level domain labels are rejected.</li>
+          <li>
+            <strong>Mandatory literal prefixes on shared hosts</strong>: On public multi-tenant platforms where any third party can register a subdomain (e.g. <code>vercel.app</code>, <code>netlify.app</code>, <code>pages.dev</code>, <code>github.io</code>, <code>web.app</code>, <code>firebaseapp.com</code>, <code>herokuapp.com</code>, <code>railway.app</code>, <code>fly.dev</code>, <code>onrender.com</code>, <code>azurewebsites.net</code>, etc.), bare wildcards like <code>https://*.vercel.app</code> are <strong>strictly forbidden</strong>. You must include a literal prefix scoped to your organization, such as <code>https://myapp-*.vercel.app</code>. This prevents unrelated projects on that platform from injecting feedback into your queue.
+          </li>
+          <li>
+            <strong>Minimum label requirements</strong>: On private domains, a bare wildcard requires at least three labels (e.g. <code>https://*.staging.example.com</code> is allowed, but <code>https://*.example.com</code> requires a literal prefix).
+          </li>
+        </ul>
+
+        <h3>What commenters see when blocked</h3>
+        <p>
+          If a browser request arrives from an unauthorized origin while enforcement is enabled, the API immediately responds with HTTP <code>403 Forbidden</code> and the message:
+        </p>
+        <pre><code>"Comments are not allowed from this address."</code></pre>
+        <p>
+          The embedded widget displays an error toast informing the user that the comment could not be saved.
+        </p>
+
+        <h3>Comment rate limiting</h3>
+        <p>
+          To safeguard against abuse and automated spam, PinSay enforces a sliding-window rate limit on comment creation and replies:
+        </p>
+        <ul>
+          <li><strong>Limit</strong>: 30 comments/replies per 60-second sliding window per authenticated user.</li>
+          <li><strong>Response when exceeded</strong>: HTTP <code>429 Too Many Requests</code> with a standard <code>Retry-After</code> header specifying the back-off duration in seconds.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="environments">
+        <h2>Part 2: Workspace environments &amp; project URLs</h2>
+        <p>
+          PinSay organizes application endpoints through workspace environments.
+        </p>
+
+        <div class="callout warning">
+          <div class="callout-title">Important distinction: Workspace environments vs comment tags</div>
+          <p>
+            A <strong>workspace environment</strong> (such as <code>local</code>, <code>staging</code>, or <code>production</code>) defines where your application runs and maps allowed URLs. This is <strong>not</strong> the same as the "Local / Staging / Production" tag selected on an individual comment pin. The comment tag is a categorization label indicating where an observer found an issue; workspace environments define the operational targets in your workspace.
+          </p>
+        </div>
+
+        <h3>Enabling and managing environments</h3>
+        <p>
+          Workspace administrators manage environments from <strong>Settings → Environments</strong> in the dashboard:
+        </p>
+        <ul>
+          <li><strong>Enabled toggle</strong>: Administrators can enable or disable specific environments. When an environment is disabled, it cannot be selected when adding new application URLs.</li>
+          <li>
+            <strong>Disabling an environment does not break live widgets</strong>: Disabling an environment in the dashboard removes the URL mapping from active lists, but <strong>does not take a live widget offline</strong>. The widget treats an origin with a disabled environment as unmapped (allowed) rather than explicitly deactivated. Only setting an individual URL mapping's toggle to <code>Inactive</code> (<code>IsActive = false</code>) takes a widget offline.
+          </li>
+        </ul>
+
+        <h3>Assigning a URL per environment</h3>
+        <p>
+          In your <strong>Project Settings</strong>, you can assign exactly one URL per enabled environment:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Environment</th>
+                <th>Example URL</th>
+                <th>Usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>local</code></td>
+                <td><code>http://localhost:5173</code></td>
+                <td>Local developer workstation and test servers.</td>
+              </tr>
+              <tr>
+                <td><code>staging</code></td>
+                <td><code>https://staging.example.com</code></td>
+                <td>Shared internal test environment or QA review deployment.</td>
+              </tr>
+              <tr>
+                <td><code>production</code></td>
+                <td><code>https://example.com</code></td>
+                <td>Live customer-facing application.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Retirement of the legacy "default" environment</h3>
+        <p>
+          Earlier releases of PinSay used a generic environment named <code>default</code>. This has been officially retired across all services in favor of <code>local</code>.
+        </p>
+        <p>
+          The <code>default</code> environment is disabled and hidden from the environment picker, but any URLs already assigned to it keep working exactly as before — they are not moved. To bring one under <code>local</code>, re-save that URL against the <code>local</code> environment in Project Settings.
+        </p>
+
+        <div class="callout not-available">
+          <div class="callout-title">Not yet available</div>
+          <p>
+            Multiple URLs for the same environment within a single project, or path-based URL routing (e.g. <code>https://example.com/app1</code> and <code>https://example.com/app2</code> as separate environments), are not currently supported. Each project defines at most one URL per environment.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="bug-capture">
+        <h2>Part 3: Bug reports</h2>
+        <p>Three settings in the project's settings decide what a comment marked as a bug carries. Only workspace admins can change them.</p>
+        <ul>
+          <li><strong>Bug capture</strong> — attaches the network calls, console errors and the person's steps from the seconds before the comment. Off by default.</li>
+          <li><strong>Request and response content</strong> — also keeps JSON and text bodies (up to 4,000 characters each) and query strings, with secrets replaced by <code>[REDACTED]</code> in the browser and again on the server. Off by default; only available while bug capture is on.</li>
+          <li><strong>Excluded addresses</strong> — one pattern per line. Calls whose address matches are recorded without headers, query values or content. <code>*</code> matches anything; a pattern that starts with <code>/</code> matches the path, any other pattern the host (with its port) and path. Examples: <code>/api/auth/*</code>, <code>payments.example.com/*</code>.</li>
+        </ul>
+        <p>The report appears on the comment in the dashboard (Network / Console) and in the prompt <code>@pinsay/cli apply</code> gives your AI agent, where failing calls come with their content.</p>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="domain-verification">
+        <h2>Part 4: Verify your domain and claim earlier visitor feedback</h2>
+        <p>
+          People with the PinSay browser extension can leave feedback on any site, even one that is not in PinSay yet. That feedback is kept apart from every workspace. Once you prove you own the domain, you can claim it into your project's <strong>Visitor feedback</strong> inbox.
+        </p>
+        <h3>Verify the domain</h3>
+        <p>
+          Open the project's settings and choose the <strong>Domains</strong> tab (workspace admins only). It lists the domain of every App URL from the Environments tab; <code>app.example.com</code> and <code>www.example.com</code> both count as <code>example.com</code>, so one verification covers every subdomain. Choose <strong>Verify domain</strong> and publish the value it shows with one of these methods:
+        </p>
+        <ul>
+          <li><strong>DNS TXT record (recommended)</strong> — host <code>_pinsay-verification</code>, type <code>TXT</code>, value <code>pinsay-verify=&lt;token&gt;</code>. DNS changes can take a while to appear.</li>
+          <li><strong>HTML <code>&lt;meta&gt;</code> tag</strong> — <code>&lt;meta name="pinsay-verification" content="&lt;token&gt;"&gt;</code> inside the <code>&lt;head&gt;</code> of your home page at <code>https://&lt;domain&gt;/</code>.</li>
+          <li><strong><code>/.well-known</code> file</strong> — a plain text file at <code>https://&lt;domain&gt;/.well-known/pinsay-verification.txt</code> that contains only the token.</li>
+        </ul>
+        <p>
+          Then choose <strong>Check verification now</strong>. PinSay tries the tag, then the file, then DNS, and stops at the first match. The token is valid for 72 hours (asking again renews it); a verified domain stays verified for a year after its last successful check. A domain can be verified by one workspace at a time.
+        </p>
+        <h3>Claim the feedback</h3>
+        <p>
+          When feedback is waiting on one of the project's domains, a banner at the top of <strong>Visitor feedback</strong> says how many comments there are. Admins verify the domain from there or, once it is verified, choose <strong>Claim</strong>. Claimed comments arrive as <em>Pending review</em> with their original date, page, element and screenshot, and keep the <strong>Visitor</strong> label; comments left without an email carry the <strong>Anonymous</strong> badge.
+        </p>
+        <p>
+          How many earlier comments a workspace can claim per domain is part of its plan, and claimed comments count toward the monthly visitor comment and storage allowances. When a limit is reached, the newest comments are claimed and the rest stay reserved until the allowance grows. Unclaimed feedback is deleted after a retention period (90 days by default).
+        </p>
+      </section>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

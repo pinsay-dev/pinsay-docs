@@ -1,0 +1,26 @@
+/* MCP per-tool guide. Shared by docs/mcp.html and ar/docs/mcp.html (which does not load docs.css),
+   so every custom property resolves docs.css first (--pf-*), then the landing theme token, then the light value. */
+.tool-picker ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+.tool-picker li { margin: 0; }
+.tool-picker a {
+  display: inline-flex; align-items: center; min-height: 32px; padding: .25rem .75rem;
+  border: 1px solid var(--pf-border, var(--line, #e2e8f0)); border-radius: 999px; text-decoration: none;
+}
+.tool-picker a:focus-visible { outline: 2px solid var(--pf-green, #16a34a); outline-offset: 2px; }
+.mcp-client { scroll-margin-top: 5rem; }
+.mcp-client + .mcp-client { margin-top: 2rem; }
+.mcp-client .note { color: var(--pf-muted, var(--muted, #475569)); }
+.mcp-client .badge {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px;
+  font-weight: 600; background: var(--pf-soft, var(--gutter, #f1f5f9)); color: var(--pf-muted, var(--muted, #475569));
+}
+.mcp-client .btn {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
+  border: 1px solid var(--pf-border, var(--line, #e2e8f0)); border-radius: var(--pf-radius-sm, 8px);
+  background: var(--pf-soft, var(--gutter, #f1f5f9)); color: var(--pf-text, var(--ink, #0f172a));
+  font-weight: 600; text-decoration: none;
+}
+.mcp-client .btn:focus-visible { outline: 2px solid var(--pf-green, #16a34a); outline-offset: 2px; }
+.troubleshooting dt { font-weight: 600; margin-top: 1rem; }
+.troubleshooting dd { margin: .25rem 0 0; }
+[dir="rtl"] pre, [dir="rtl"] code[dir="ltr"] { direction: ltr; text-align: left; unicode-bidi: isolate; }

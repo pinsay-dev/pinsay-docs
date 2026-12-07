@@ -1,0 +1,479 @@
+{
+  "checked": "2026-11-14",
+  "clients": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "surface": "terminal",
+      "status": "tested",
+      "tested": {
+        "date": "2026-11-14",
+        "version": "2.1.322",
+        "os": "macOS",
+        "auth": "OAuth",
+        "report": "QA mcp-other"
+      },
+      "blockedReason": null,
+      "vendorDocs": "https://docs.claude.com/en/docs/claude-code/mcp",
+      "where": {
+        "en": "Your terminal. Claude Code saves it in `~/.claude.json`.",
+        "ar": "الطرفية لديك. يحفظه Claude Code في `~/.claude.json`."
+      },
+      "prereq": {
+        "en": "Claude Code, signed in to a Claude plan or an API key.",
+        "ar": "Claude Code مع تسجيل الدخول بخطة Claude أو بمفتاح API."
+      },
+      "snippet": "claude mcp add --transport http pinsay {{URL}}",
+      "snippetLang": "shell",
+      "keySnippet": "claude mcp add --transport http pinsay {{URL}} --header \"Authorization: Bearer $PINSAY_API_KEY\"",
+      "installLink": null,
+      "signIn": {
+        "en": "In Claude Code run `/mcp`, choose pinsay, then Authenticate. Your browser opens PinSay: pick the workspace and approve.",
+        "ar": "في Claude Code شغّل `/mcp`، واختر pinsay ثم Authenticate. يفتح المتصفح PinSay: اختر مساحة العمل ووافق."
+      },
+      "verify": {
+        "en": "`/mcp` shows pinsay as connected with 6 tools.",
+        "ar": "يعرض `/mcp` أن pinsay متصل مع 6 أدوات."
+      },
+      "disconnect": {
+        "en": "Run `claude mcp logout pinsay` (this also ends the sign-in on PinSay's side), then `claude mcp remove pinsay`.",
+        "ar": "شغّل `claude mcp logout pinsay` (وهذا ينهي تسجيل الدخول من جهة PinSay أيضًا)، ثم `claude mcp remove pinsay`."
+      },
+      "note": {
+        "en": "Claude Code stores the sign-in by server name and URL: adding pinsay again in another folder and signing in there ends the first folder's sign-in.",
+        "ar": "يخزّن Claude Code تسجيل الدخول باسم الخادم ورابطه: إضافة pinsay مرة أخرى في مجلد آخر وتسجيل الدخول هناك تُنهي تسجيل الدخول في المجلد الأول."
+      },
+      "codeApply": true
+    },
+    {
+      "id": "claude-ai",
+      "name": "claude.ai",
+      "surface": "chat",
+      "status": "tested",
+      "tested": {
+        "date": "2026-11-13",
+        "version": "web",
+        "os": "web",
+        "auth": "OAuth",
+        "report": "QA P2.7"
+      },
+      "blockedReason": null,
+      "vendorDocs": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
+      "where": {
+        "en": "Settings → Connectors → Add custom connector. Paste the URL.",
+        "ar": "Settings → Connectors → Add custom connector. الصق الرابط."
+      },
+      "prereq": {
+        "en": "A Claude plan that allows custom connectors. PinSay is also in Claude's connector directory.",
+        "ar": "خطة Claude تسمح بالموصلات المخصصة. PinSay موجود أيضًا في دليل موصلات Claude."
+      },
+      "snippet": "{{URL}}",
+      "snippetLang": "text",
+      "keySnippet": null,
+      "installLink": null,
+      "signIn": {
+        "en": "Choose Connect and sign in to PinSay in the window that opens.",
+        "ar": "اختر Connect وسجّل الدخول إلى PinSay في النافذة التي تُفتح."
+      },
+      "verify": {
+        "en": "In a new chat ask: “List my PinSay projects.”",
+        "ar": "في محادثة جديدة اسأل: «اعرض مشاريعي في PinSay»."
+      },
+      "disconnect": {
+        "en": "Settings → Connectors → PinSay → Disconnect.",
+        "ar": "Settings → Connectors → PinSay → Disconnect."
+      },
+      "note": {
+        "en": "Chat only: claude.ai reads comments, replies and changes a status. It cannot edit or commit your code.",
+        "ar": "للمحادثة فقط: يقرأ claude.ai التعليقات ويرد عليها ويغيّر الحالة. لا يستطيع تعديل شيفرتك أو عمل commit لها."
+      },
+      "codeApply": false
+    },
+    {
+      "id": "opencode",
+      "name": "opencode",
+      "surface": "terminal",
+      "status": "tested",
+      "tested": {
+        "date": "2026-11-14",
+        "version": "1.19.5",
+        "os": "macOS",
+        "auth": "OAuth",
+        "report": "QA mcp-other"
+      },
+      "blockedReason": null,
+      "vendorDocs": "https://opencode.ai/docs/mcp-servers",
+      "where": {
+        "en": "`opencode.json` in your project, or `~/.config/opencode/opencode.json` for every project.",
+        "ar": "الملف `opencode.json` في مشروعك، أو `~/.config/opencode/opencode.json` لكل المشاريع."
+      },
+      "prereq": {
+        "en": "opencode with a model provider you already use.",
+        "ar": "opencode مع مزوّد نماذج تستخدمه بالفعل."
+      },
+      "snippet": "{\n  \"mcp\": {\n    \"pinsay\": {\n      \"type\": \"remote\",\n      \"url\": \"{{URL}}\",\n      \"enabled\": true\n    }\n  }\n}",
+      "snippetLang": "json",
+      "keySnippet": "{\n  \"mcp\": {\n    \"pinsay\": {\n      \"type\": \"remote\",\n      \"url\": \"{{URL}}\",\n      \"enabled\": true,\n      \"oauth\": false,\n      \"headers\": {\n        \"Authorization\": \"Bearer {env:PINSAY_API_KEY}\"\n      }\n    }\n  }\n}",
+      "installLink": null,
+      "signIn": {
+        "en": "Run `opencode mcp auth pinsay`.",
+        "ar": "شغّل `opencode mcp auth pinsay`."
+      },
+      "verify": {
+        "en": "`opencode mcp list` shows pinsay as connected.",
+        "ar": "يعرض `opencode mcp list` أن pinsay متصل."
+      },
+      "disconnect": {
+        "en": "Run `opencode mcp logout pinsay`, then delete the pinsay entry.",
+        "ar": "شغّل `opencode mcp logout pinsay`، ثم احذف مدخل pinsay."
+      },
+      "note": {
+        "en": "Tested with this shape on opencode 1.19.5. opencode's current docs also describe a newer shape with servers under `mcp.servers`; PinSay has not tested that one yet.",
+        "ar": "جُرّبت هذه الصيغة على opencode 1.19.5. ويصف توثيق opencode الحالي أيضًا صيغة أحدث تضع الخوادم تحت `mcp.servers`؛ ولم تجرّبها PinSay بعد."
+      },
+      "codeApply": true
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "surface": "ide",
+      "status": "untested",
+      "tested": null,
+      "blockedReason": null,
+      "vendorDocs": "https://cursor.com/docs/mcp",
+      "where": {
+        "en": "`.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project. Or use the Add to Cursor button.",
+        "ar": "الملف `.cursor/mcp.json` في مشروعك، أو `~/.cursor/mcp.json` لكل المشاريع. أو استخدم زر Add to Cursor."
+      },
+      "prereq": {
+        "en": "Cursor, signed in.",
+        "ar": "Cursor مع تسجيل الدخول."
+      },
+      "snippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"url\": \"{{URL}}\"\n    }\n  }\n}",
+      "snippetLang": "json",
+      "keySnippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"url\": \"{{URL}}\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${env:PINSAY_API_KEY}\"\n      }\n    }\n  }\n}",
+      "installLink": "cursor",
+      "signIn": {
+        "en": "When pinsay first connects, Cursor opens PinSay in your browser: pick the workspace and approve.",
+        "ar": "عند أول اتصال لـ pinsay يفتح Cursor صفحة PinSay في المتصفح: اختر مساحة العمل ووافق."
+      },
+      "verify": {
+        "en": "In Customize, pinsay lists its tools under Available Tools.",
+        "ar": "في Customize تُدرج pinsay أدواتها تحت Available Tools."
+      },
+      "disconnect": {
+        "en": "Remove pinsay in Customize, or delete its entry from `mcp.json`.",
+        "ar": "أزل pinsay في Customize، أو احذف مدخلها من `mcp.json`."
+      },
+      "note": null,
+      "codeApply": true
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code (GitHub Copilot)",
+      "surface": "ide",
+      "status": "untested",
+      "tested": null,
+      "blockedReason": null,
+      "vendorDocs": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
+      "where": {
+        "en": "`~/.copilot/mcp-config.json` for every project, or `.mcp.json` at the root of one workspace. Put an API key only in the user file, never in a workspace file you commit.",
+        "ar": "الملف `~/.copilot/mcp-config.json` لكل المشاريع، أو `.mcp.json` في جذر مساحة عمل واحدة. ضع مفتاح API في ملف المستخدم فقط، ولا تضعه أبدًا في ملف مساحة عمل تُودِعه في git."
+      },
+      "prereq": {
+        "en": "VS Code with GitHub Copilot in agent mode. Your organization may have to allow MCP servers.",
+        "ar": "VS Code مع GitHub Copilot في وضع الوكيل. قد تحتاج مؤسستك إلى السماح بخوادم MCP."
+      },
+      "snippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"type\": \"http\",\n      \"url\": \"{{URL}}\",\n      \"tools\": [\"*\"]\n    }\n  }\n}",
+      "snippetLang": "json",
+      "keySnippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"type\": \"http\",\n      \"url\": \"{{URL}}\",\n      \"tools\": [\"*\"],\n      \"headers\": {\n        \"Authorization\": \"Bearer <your PinSay API key>\"\n      }\n    }\n  }\n}",
+      "installLink": "vscode",
+      "signIn": {
+        "en": "Start a Copilot agent session; when VS Code asks you to authorize pinsay, approve in the browser.",
+        "ar": "ابدأ جلسة وكيل Copilot؛ وعندما يطلب منك VS Code تفويض pinsay، وافق في المتصفح."
+      },
+      "verify": {
+        "en": "Run MCP: List Servers: pinsay is running, and its tools appear in the chat's tool picker.",
+        "ar": "شغّل MCP: List Servers: تكون pinsay قيد التشغيل وتظهر أدواتها في منتقي الأدوات في المحادثة."
+      },
+      "disconnect": {
+        "en": "Delete the pinsay entry from the file you added it to.",
+        "ar": "احذف مدخل pinsay من الملف الذي أضفته إليه."
+      },
+      "note": {
+        "en": "The Install in VS Code button and `.vscode/mcp.json` use VS Code's older Local mode (top-level `servers`), which VS Code removes in February 2027. Copilot does not read that file directly: it reuses those servers through editor forwarding, and servers that need `${input:…}` or `${command:…}` prompts are not forwarded. Prefer the file above.",
+        "ar": "زر Install in VS Code والملف `.vscode/mcp.json` يستخدمان وضع Local الأقدم في VS Code (المفتاح `servers` في المستوى الأعلى)، وسيزيله VS Code في فبراير 2027. لا يقرأ Copilot هذا الملف مباشرة: بل يعيد استخدام تلك الخوادم عبر تمرير المحرر، والخوادم التي تحتاج إلى مطالبات `${input:…}` أو `${command:…}` لا تُمرَّر. فضّل الملف أعلاه."
+      },
+      "codeApply": true
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity CLI",
+      "surface": "terminal",
+      "status": "tested",
+      "tested": {
+        "date": "2026-11-14",
+        "version": "CLI 1.5.9",
+        "os": "macOS",
+        "auth": "OAuth",
+        "report": "QA mcp-other"
+      },
+      "blockedReason": null,
+      "vendorDocs": "https://antigravity.google/docs/mcp",
+      "where": {
+        "en": "`~/.gemini/config/mcp_config.json` (applies to every project).",
+        "ar": "الملف `~/.gemini/config/mcp_config.json` (يسري على كل المشاريع)."
+      },
+      "prereq": {
+        "en": "Antigravity, signed in with your Google account.",
+        "ar": "Antigravity مع تسجيل الدخول بحساب Google."
+      },
+      "snippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"serverUrl\": \"{{URL}}\"\n    }\n  }\n}",
+      "snippetLang": "json",
+      "keySnippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"serverUrl\": \"{{URL}}\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <your PinSay API key>\"\n      }\n    }\n  }\n}",
+      "installLink": null,
+      "signIn": {
+        "en": "In Antigravity type `/mcp`, choose pinsay, then Authenticate. Sign in to PinSay in the browser, then paste the code it shows into Enter authorization code.",
+        "ar": "في Antigravity اكتب `/mcp`، واختر pinsay، ثم Authenticate. سجّل الدخول إلى PinSay في المتصفح، ثم الصق الرمز الذي يعرضه في الحقل Enter authorization code."
+      },
+      "verify": {
+        "en": "In Antigravity type `/mcp`: pinsay is listed with its tools.",
+        "ar": "في Antigravity اكتب `/mcp`: يُدرَج pinsay مع أدواته."
+      },
+      "disconnect": {
+        "en": "Delete the pinsay entry from `~/.gemini/config/mcp_config.json`.",
+        "ar": "احذف مدخل pinsay من `~/.gemini/config/mcp_config.json`."
+      },
+      "note": {
+        "en": "Tested with the Antigravity CLI. The Antigravity IDE reads the same file but PinSay has not tested the IDE yet. The CLI did not read a workspace `.agents/mcp_config.json`, so use the file above. Antigravity reads `serverUrl` (`url` also works). Keep a file with an API key out of git.",
+        "ar": "جُرّب مع Antigravity CLI. يقرأ Antigravity IDE الملف نفسه، لكن PinSay لم تختبر IDE بعد. لم يقرأ CLI ملف مساحة العمل `.agents/mcp_config.json`، لذا استخدم الملف أعلاه. يقرأ Antigravity الحقل `serverUrl` (ويعمل `url` أيضًا). أبقِ أي ملف يحتوي مفتاح API خارج git."
+      },
+      "codeApply": true
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "surface": "terminal",
+      "status": "tested",
+      "tested": {
+        "date": "2026-11-14",
+        "version": "0.166.0",
+        "os": "macOS",
+        "auth": "OAuth",
+        "report": "QA mcp-other"
+      },
+      "blockedReason": null,
+      "vendorDocs": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+      "where": {
+        "en": "`~/.codex/config.toml`, or `.codex/config.toml` in a trusted project.",
+        "ar": "الملف `~/.codex/config.toml`، أو `.codex/config.toml` في مشروع موثوق."
+      },
+      "prereq": {
+        "en": "Codex CLI, signed in.",
+        "ar": "Codex CLI مع تسجيل الدخول."
+      },
+      "snippet": "[mcp_servers.pinsay]\nurl = \"{{URL}}\"",
+      "snippetLang": "toml",
+      "keySnippet": "[mcp_servers.pinsay]\nurl = \"{{URL}}\"\nbearer_token_env_var = \"PINSAY_API_KEY\"",
+      "installLink": null,
+      "signIn": {
+        "en": "Run `codex mcp login pinsay`.",
+        "ar": "شغّل `codex mcp login pinsay`."
+      },
+      "verify": {
+        "en": "`codex mcp list` shows pinsay; in Codex, `/mcp` lists its tools.",
+        "ar": "يعرض `codex mcp list` الخادم pinsay؛ وفي Codex يسرد `/mcp` أدواته."
+      },
+      "disconnect": {
+        "en": "Run `codex mcp logout pinsay`, then `codex mcp remove pinsay`.",
+        "ar": "شغّل `codex mcp logout pinsay`، ثم `codex mcp remove pinsay`."
+      },
+      "note": null,
+      "codeApply": true
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "surface": "terminal",
+      "status": "untested",
+      "tested": null,
+      "blockedReason": null,
+      "vendorDocs": "https://geminicli.com/docs/tools/mcp-server/",
+      "where": {
+        "en": "`~/.gemini/settings.json`, or `.gemini/settings.json` in a project.",
+        "ar": "الملف `~/.gemini/settings.json`، أو `.gemini/settings.json` في مشروع."
+      },
+      "prereq": {
+        "en": "Gemini CLI, signed in (see its authentication guide).",
+        "ar": "Gemini CLI مع تسجيل الدخول (راجع دليل المصادقة الخاص به)."
+      },
+      "snippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"httpUrl\": \"{{URL}}\"\n    }\n  }\n}",
+      "snippetLang": "json",
+      "keySnippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"httpUrl\": \"{{URL}}\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <your PinSay API key>\"\n      }\n    }\n  }\n}",
+      "installLink": null,
+      "signIn": {
+        "en": "In Gemini CLI run `/mcp auth pinsay`.",
+        "ar": "في Gemini CLI شغّل `/mcp auth pinsay`."
+      },
+      "verify": {
+        "en": "`/mcp` lists pinsay and its tools.",
+        "ar": "يسرد `/mcp` الخادم pinsay وأدواته."
+      },
+      "disconnect": {
+        "en": "Run `gemini mcp remove pinsay`.",
+        "ar": "شغّل `gemini mcp remove pinsay`."
+      },
+      "note": {
+        "en": "If Google says your account is no longer supported for Gemini CLI, sign in with a Gemini API key instead, or use the Antigravity steps. PinSay has not finished testing Gemini CLI yet.",
+        "ar": "إن قال Google إن حسابك لم يعد مدعومًا في Gemini CLI، فسجّل الدخول بمفتاح Gemini API بدلًا من ذلك، أو استخدم خطوات Antigravity. لم تُكمل PinSay اختبار Gemini CLI بعد."
+      },
+      "codeApply": true
+    },
+    {
+      "id": "devin",
+      "name": "Devin Local (formerly Windsurf)",
+      "surface": "ide",
+      "status": "untested",
+      "tested": null,
+      "blockedReason": null,
+      "vendorDocs": "https://docs.devin.ai/cli/extensibility/mcp/configuration",
+      "where": {
+        "en": "`~/.config/devin/mcp_config.json` for every project, or `.devin/mcp_config.local.json` in one project (git-ignored).",
+        "ar": "الملف `~/.config/devin/mcp_config.json` لكل المشاريع، أو `.devin/mcp_config.local.json` في مشروع واحد (مُتجاهَل في git)."
+      },
+      "prereq": {
+        "en": "Devin Local (the desktop app or the devin CLI), signed in.",
+        "ar": "Devin Local (تطبيق سطح المكتب أو devin CLI) مع تسجيل الدخول."
+      },
+      "snippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"url\": \"{{URL}}\"\n    }\n  }\n}",
+      "snippetLang": "json",
+      "keySnippet": null,
+      "installLink": null,
+      "signIn": {
+        "en": "Run `devin mcp login pinsay`, or choose Authenticate in Customize → MCPs.",
+        "ar": "شغّل `devin mcp login pinsay`، أو اختر Authenticate في Customize → MCPs."
+      },
+      "verify": {
+        "en": "`devin mcp list` shows pinsay; or ask the agent to list its MCP tools.",
+        "ar": "يعرض `devin mcp list` الخادم pinsay؛ أو اطلب من الوكيل سرد أدوات MCP لديه."
+      },
+      "disconnect": {
+        "en": "Run `devin mcp remove pinsay`.",
+        "ar": "شغّل `devin mcp remove pinsay`."
+      },
+      "note": {
+        "en": "Windsurf's MCP docs now lead to Devin Local, so these steps are for Devin Local (its config moved in v3000.3). Older Windsurf versions are not covered.",
+        "ar": "توثيق MCP في Windsurf يقود الآن إلى Devin Local، لذا هذه الخطوات خاصة بـ Devin Local (انتقل إعداده في الإصدار v3000.3). إصدارات Windsurf الأقدم غير مشمولة."
+      },
+      "codeApply": true
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "surface": "ide",
+      "status": "untested",
+      "tested": null,
+      "blockedReason": null,
+      "vendorDocs": "https://zed.dev/docs/ai/mcp",
+      "where": {
+        "en": "Zed settings (command zed: open settings file), or Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+        "ar": "إعدادات Zed (الأمر zed: open settings file)، أو Settings → AI → MCP Servers → Add Server → Add Remote Server."
+      },
+      "prereq": {
+        "en": "Zed's built-in agent with a model you already use.",
+        "ar": "وكيل Zed المدمج مع نموذج تستخدمه بالفعل."
+      },
+      "snippet": "{\n  \"context_servers\": {\n    \"pinsay\": {\n      \"url\": \"{{URL}}\"\n    }\n  }\n}",
+      "snippetLang": "json",
+      "keySnippet": "{\n  \"context_servers\": {\n    \"pinsay\": {\n      \"url\": \"{{URL}}\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <your PinSay API key>\"\n      }\n    }\n  }\n}",
+      "installLink": null,
+      "signIn": {
+        "en": "With no Authorization header set, Zed asks you to sign in when pinsay starts; approve in the browser.",
+        "ar": "إن لم تضبط ترويسة Authorization، يطلب منك Zed تسجيل الدخول عند تشغيل pinsay؛ وافق في المتصفح."
+      },
+      "verify": {
+        "en": "Settings → AI → MCP Servers shows a green dot: Server is active.",
+        "ar": "تعرض Settings → AI → MCP Servers نقطة خضراء: Server is active."
+      },
+      "disconnect": {
+        "en": "Delete the pinsay entry from `context_servers`.",
+        "ar": "احذف مدخل pinsay من `context_servers`."
+      },
+      "note": null,
+      "codeApply": true
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "surface": "ide",
+      "status": "untested",
+      "tested": null,
+      "blockedReason": null,
+      "vendorDocs": "https://docs.cline.bot/mcp/mcp-overview",
+      "where": {
+        "en": "Cline → MCP Servers → Configure → Configure MCP Servers (`cline_mcp_settings.json`).",
+        "ar": "Cline → MCP Servers → Configure → Configure MCP Servers (الملف `cline_mcp_settings.json`)."
+      },
+      "prereq": {
+        "en": "The Cline extension with a model provider you already use.",
+        "ar": "إضافة Cline مع مزوّد نماذج تستخدمه بالفعل."
+      },
+      "snippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"type\": \"streamableHttp\",\n      \"url\": \"{{URL}}\",\n      \"disabled\": false,\n      \"autoApprove\": []\n    }\n  }\n}",
+      "snippetLang": "json",
+      "keySnippet": "{\n  \"mcpServers\": {\n    \"pinsay\": {\n      \"type\": \"streamableHttp\",\n      \"url\": \"{{URL}}\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <your PinSay API key>\"\n      },\n      \"disabled\": false,\n      \"autoApprove\": []\n    }\n  }\n}",
+      "installLink": null,
+      "signIn": {
+        "en": "When pinsay connects, Cline offers to authorize it; approve in the browser.",
+        "ar": "عند اتصال pinsay يعرض Cline تفويضه؛ وافق في المتصفح."
+      },
+      "verify": {
+        "en": "MCP Servers lists pinsay with its tools; run one.",
+        "ar": "تسرد MCP Servers الخادم pinsay مع أدواته؛ شغّل إحداها."
+      },
+      "disconnect": {
+        "en": "Delete pinsay in MCP Servers, or set `\"disabled\": true`.",
+        "ar": "احذف pinsay في MCP Servers، أو اضبط `\"disabled\": true`."
+      },
+      "note": null,
+      "codeApply": true
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "surface": "chat",
+      "status": "untested",
+      "tested": null,
+      "blockedReason": null,
+      "vendorDocs": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
+      "where": {
+        "en": "chatgpt.com/plugins → + → Add custom MCP server. Paste the URL.",
+        "ar": "chatgpt.com/plugins → + → Add custom MCP server. الصق الرابط."
+      },
+      "prereq": {
+        "en": "A ChatGPT account or workspace whose policies allow custom MCP servers.",
+        "ar": "حساب ChatGPT أو مساحة عمل تسمح سياساتها بخوادم MCP المخصصة."
+      },
+      "snippet": "{{URL}}",
+      "snippetLang": "text",
+      "keySnippet": null,
+      "installLink": null,
+      "signIn": {
+        "en": "Under Connection choose OAuth, read the warning, choose I understand and want to continue, then Create as a plugin. Sign in to PinSay.",
+        "ar": "تحت Connection اختر OAuth، واقرأ التحذير، واختر I understand and want to continue، ثم Create as a plugin. سجّل الدخول إلى PinSay."
+      },
+      "verify": {
+        "en": "Review the 6 tools ChatGPT found.",
+        "ar": "راجع الأدوات الستة التي وجدها ChatGPT."
+      },
+      "disconnect": {
+        "en": "Remove the plugin in ChatGPT.",
+        "ar": "أزل الإضافة في ChatGPT."
+      },
+      "note": {
+        "en": "Chat only: ChatGPT reads comments, replies and changes a status. It cannot edit or commit your code.",
+        "ar": "للمحادثة فقط: يقرأ ChatGPT التعليقات ويرد عليها ويغيّر الحالة. لا يستطيع تعديل شيفرتك أو عمل commit لها."
+      },
+      "codeApply": false
+    }
+  ]
+}

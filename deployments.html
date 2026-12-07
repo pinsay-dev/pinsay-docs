@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>Deployments — PinSay Docs</title>
+  <meta name="description" content="Applied means a developer committed the fix; live means it is on the site. Report deployed builds from CI with npx @pinsay/cli status --deployed.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="Deployments — PinSay Docs">
+  <meta property="og:description" content="Applied means a developer committed the fix; live means it is on the site. Report deployed builds from CI with npx @pinsay/cli status --deployed.">
+  <meta property="og:url" content="https://pinsay.dev/docs/deployments.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/deployments.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deployments — PinSay Docs">
+  <meta name="twitter:description" content="Applied means a developer committed the fix; live means it is on the site. Report deployed builds from CI with npx @pinsay/cli status --deployed.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg">
+  <link rel="alternate icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html">Source Mapping</a>
+          <a href="deployments.html" class="active" aria-current="page">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>Know when feedback is actually live</h1>
+      <p class="lead">
+        <em>Applied</em> means a developer committed a fix. <em>Live</em> means that commit is running
+        on the site. Those are different states, sometimes days apart — and the person who left the
+        comment cares about the second one.
+      </p>
+
+      <h2>Applied is not live</h2>
+      <p>
+        When <code>npx @pinsay/cli apply --mark</code> runs, the comment is recorded as
+        <code>Applied</code> with the commit SHA and a link to the commit. That answers
+        <em>&ldquo;did anyone act on my feedback?&rdquo;</em> — not <em>&ldquo;is the fix on the
+        site?&rdquo;</em>. The commit still has to be pushed, merged, built, and deployed before the
+        person who left the comment can see it.
+      </p>
+      <p>
+        PinSay closes that last mile by marking a comment <em>live</em> when a build that contains
+        its commit is reported. Once that happens, the comment card shows a
+        <code>&#x2713; live</code> pill (with the deployed SHA) instead of <code>completed</code>,
+        and the person who left it knows the fix has actually shipped.
+      </p>
+
+      <h2>The primary path: <code>npx @pinsay/cli status --deployed</code></h2>
+      <p>
+        From inside the repository that was deployed:
+      </p>
+      <pre><code>npx @pinsay/cli@latest status --deployed [sha]
+# sha defaults to HEAD</code></pre>
+      <p>What it does, in order:</p>
+      <ol>
+        <li>
+          <strong>Resolves the deployed SHA</strong> with <code>git rev-parse</code> (the argument
+          you pass, or <code>HEAD</code>).
+        </li>
+        <li>
+          <strong>Fetches the project's applied-but-not-yet-deployed comments</strong> — comments
+          with a commit SHA and no deploy date yet.
+        </li>
+        <li>
+          <strong>Computes ancestry locally</strong>: for each candidate commit,
+          <code>git merge-base --is-ancestor &lt;commitSha&gt; &lt;deployedSha&gt;</code>.
+        </li>
+        <li>
+          <strong>Reports the build</strong> to <code>POST /api/projects/&lt;key&gt;/builds</code>
+          with the deployed SHA and the list of contained commit SHAs. The server stamps each
+          matching comment with its deploy date and the build that carried it.
+        </li>
+      </ol>
+
+      <h3>Why the CLI owns this</h3>
+      <ul>
+        <li>
+          <strong>The server has no clone of your repository.</strong> &ldquo;Does this build
+          contain that commit?&rdquo; is a git-ancestry question, and it can only be answered where
+          the repository actually is. The CLI answers it locally and sends the server a plain list
+          of SHAs — the server stays ignorant of git entirely.
+        </li>
+        <li>
+          <strong>Production usually ships without the widget.</strong> The install guidance
+          disables the widget in production builds unless you deliberately want feedback there, so
+          the widget's automatic beacon (below) is absent exactly where &ldquo;is it live
+          yet?&rdquo; matters most. The CLI works from CI or by hand, for any deployed SHA.
+        </li>
+      </ul>
+
+      <h2>Reporting from CI</h2>
+      <p>
+        Run the command as the last step of your deploy pipeline, in a checkout of the repository
+        that was just deployed. The project and server come from
+        <code>.pinsay/config.json</code>, which PinSay hides from git by default: commit it once for CI with
+        <code>git add -f .pinsay/config.json</code>. The API key still comes from the environment
+        (<code>PINSAY_API_KEY</code>) because <code>.pinsay/credentials.env</code> is never committed.
+      </p>
+      <pre><code># GitHub Actions deploy job
+- name: Report deployed build
+  run: npx @pinsay/cli@latest status --deployed
+  env:
+    PINSAY_API_KEY: ${{ secrets.PINSAY_API_KEY }}</code></pre>
+      <p>
+        Other CI systems are the same shape: a step that runs after the deploy, inside the
+        repository checkout, with <code>PINSAY_API_KEY</code> in the environment.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Exit code</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0</code></td>
+              <td>Build reported. Prints how many comments were marked deployed.</td>
+            </tr>
+            <tr>
+              <td><code>1</code></td>
+              <td>The report could not be read from or sent to the server.</td>
+            </tr>
+            <tr>
+              <td><code>2</code></td>
+              <td>The argument is not a commit in this repository, or HEAD could not be read (run it inside the deployed repository).</td>
+            </tr>
+            <tr>
+              <td><code>3</code></td>
+              <td>No API key found (missing <code>PINSAY_API_KEY</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The secondary path: the widget beacon</h2>
+      <p>
+        If the widget does ship to a page, it reports the page's build automatically: the
+        <a href="source-mapping.html">Vite plugin</a> stamps <code>&lt;html
+        data-build-sha="…"&gt;</code> at build time from <code>git rev-parse HEAD</code>, and the
+        widget posts that SHA once per page load — but only when a signed-in user is present, since
+        the report is an authenticated call, and it is fire-and-forget: a failure is never shown to
+        a visitor.
+      </p>
+      <p>
+        The beacon has a hard limit the CLI path does not: a browser cannot compute ancestry, so
+        the widget can only match an <strong>exact</strong> commit. A comment is marked live by the
+        beacon only when the page's build SHA <em>equals</em> the comment's commit SHA — not when
+        the commit is merely contained in the build. That is why the beacon is the secondary path
+        and <code>status --deployed</code> is the primary one.
+      </p>
+
+      <h2>Reporting the same build twice is safe</h2>
+      <div class="callout info">
+        <div class="callout-title">Write-once deploy timestamps</div>
+        <p>
+          A comment's deploy date is written once, by the <strong>first</strong> build that carried
+          the fix — a later build never moves it, so &ldquo;when did this go live?&rdquo; keeps
+          answering with the deploy that actually shipped it, not the most recent one. Re-running
+          <code>status --deployed</code> on a build you already reported is a no-op: the build is
+          not duplicated, already-deployed comments are skipped, and the server answers
+          <code>firstSeen: false</code> with an empty list of ids. A deploy step that runs on every
+          retry of a job costs nothing.
+        </p>
+      </div>
+
+      <h2>The HTTP endpoint, for scripting</h2>
+      <p>
+        The CLI wraps a single call. Self-hosters and other tooling can report a build directly:
+      </p>
+      <pre><code>POST /api/projects/&lt;key&gt;/builds
+Content-Type: application/json
+
+{ "sha": "&lt;deployed sha&gt;",
+  "containsCommitShas": ["&lt;commit&gt;", "…"] }</code></pre>
+      <ul>
+        <li>
+          SHAs are 7&ndash;40 hex characters, trimmed and lowercased. Up to 200 contained SHAs per
+          report; one malformed entry fails the whole call rather than being silently dropped.
+        </li>
+        <li>
+          The response is <code>{ sha, firstSeen, deployedCommentIds }</code> — the ids of the
+          comments this report marked live.
+        </li>
+        <li>
+          The call requires an authenticated, non-quick-access account: reporting a build is a
+          lifecycle action, so stakeholder quick-access accounts are refused with
+          <code>403</code>. It is rate-limited per user, well above what a real deploy pipeline
+          needs.
+        </li>
+        <li>
+          An empty <code>containsCommitShas</code> list matches the exact SHA only — that is what
+          the widget beacon sends.
+        </li>
+      </ul>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

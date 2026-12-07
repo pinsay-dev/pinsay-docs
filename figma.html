@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>Figma — PinSay Docs</title>
+  <meta name="description" content="Install the PinSay plugin for Figma to attach a frame to a comment, or pin it on your live site." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="Figma — PinSay Docs">
+  <meta property="og:description" content="Install the PinSay plugin for Figma to attach a frame to a comment, or pin it on your live site.">
+  <meta property="og:url" content="https://pinsay.dev/docs/figma.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/figma.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Figma — PinSay Docs">
+  <meta name="twitter:description" content="Install the PinSay plugin for Figma to attach a frame to a comment, or pin it on your live site.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html">Source Mapping</a>
+          <a href="deployments.html">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html" class="active" aria-current="page">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>Figma</h1>
+      <p class="lead">
+        Bring Figma frames into your feedback: paste a Figma link in a comment, let PinSay fetch frame previews, or send a frame from Figma with the PinSay plugin.
+      </p>
+
+      <h2>Figma links and previews</h2>
+      <ul>
+        <li><strong>Figma links:</strong> paste a Figma frame or file link into a comment. No plugin needed.</li>
+        <li><strong>Frame previews:</strong> a workspace admin connects Figma on the <strong>Integrations</strong> page; PinSay then fetches the preview of each linked frame and shows it next to the comment. The number of fetches a month depends on the plan.</li>
+      </ul>
+
+      <h2>Figma plugin</h2>
+      <p>The PinSay plugin is coming soon to Figma Community. This page will link it once it is available.</p>
+
+      <h3>Sign in</h3>
+      <ol>
+        <li>In Figma, run the <strong>PinSay</strong> plugin and choose <strong>Sign in with PinSay</strong>.</li>
+        <li>The plugin shows a code and opens PinSay in your browser. Check that the code matches and approve.</li>
+        <li>The plugin loads your projects. Use the workspace menu at the top to switch workspace or sign out.</li>
+      </ol>
+      <p>
+        If the plugin says Figma is not enabled for a workspace, the Figma plugin is not turned on for that workspace. Choose another workspace from the menu.
+      </p>
+
+      <h3>Link the Figma file</h3>
+      <p>
+        The first time you use the plugin in a file, it asks for the file's link: in Figma, choose <strong>Share &rarr; Copy link</strong> and paste it. It is asked once per file.
+      </p>
+
+      <h3>Attach a frame to a comment</h3>
+      <ol>
+        <li>Select one frame, component or group on the canvas.</li>
+        <li>Pick the project, then open the <strong>Attach to comment</strong> tab.</li>
+        <li>Search the open comments by text or <code>#number</code> and pick one.</li>
+        <li>Add a note if you like, then choose <strong>Attach frame &amp; reply</strong>.</li>
+      </ol>
+      <p>
+        The comment gets a reply with the frame's image, its Figma link and its code, so your AI agent sees the design when it applies the comment. If the image is too large, only the link and the code are attached.
+      </p>
+
+      <h3>Pin a frame on your live site</h3>
+      <ol>
+        <li>Select one frame, component or group on the canvas.</li>
+        <li>Pick the project, open the <strong>Pin on live site</strong> tab and choose the site.</li>
+        <li>Choose <strong>Pin on live site</strong>. Your site opens in the browser; click the element on the page to pin the frame there.</li>
+      </ol>
+      <p>
+        The project needs a site URL. Add one in the project's settings in the PinSay dashboard.
+      </p>
+
+      <h3>Language</h3>
+      <p>
+        The plugin is in English and Arabic. Use the language button in the plugin to switch.
+      </p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

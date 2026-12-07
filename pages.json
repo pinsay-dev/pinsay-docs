@@ -1,0 +1,120 @@
+{
+  "pages": [
+    {
+      "file": "install.html",
+      "title": "Quick start",
+      "nav": "Getting started",
+      "summary": "What you need, one command, and your first comment applied by your AI agent."
+    },
+    {
+      "file": "init-reference.html",
+      "title": "init reference",
+      "nav": "Getting started",
+      "summary": "The init journey, the files it writes, sharing, embed/remove/status/open, CI mode, flags and exit codes."
+    },
+    {
+      "file": "apply.html",
+      "title": "Apply",
+      "nav": "Workflow",
+      "summary": "End-to-end feedback application, planning, tool hand-offs, commit styles, and git safety."
+    },
+    {
+      "file": "source-mapping.html",
+      "title": "Source Mapping",
+      "nav": "Workflow",
+      "summary": "The Vite plugin stamps a build-time hash into each component; npx @pinsay/cli get resolves a comment back to the exact file and component."
+    },
+    {
+      "file": "deployments.html",
+      "title": "Deployments",
+      "nav": "Workflow",
+      "summary": "Applied means committed; live means on the site. Report deployed builds from CI with npx @pinsay/cli status --deployed."
+    },
+    {
+      "file": "comment-fields.html",
+      "title": "Comment fields",
+      "nav": "Workflow",
+      "summary": "Admin-defined extra inputs on a comment — like a Jira ticket link — and what the AI apply loop does with them."
+    },
+    {
+      "file": "mcp.html",
+      "title": "Connect your AI tool",
+      "nav": "Integration",
+      "summary": "Connect Claude Code, Cursor, VS Code, Antigravity, Codex, Gemini CLI, opencode, Zed, Cline, ChatGPT and more to PinSay: the hosted connector (sign in, no install) or the local stdio server."
+    },
+    {
+      "file": "figma.html",
+      "title": "Figma",
+      "nav": "Integration",
+      "summary": "Figma links, frame previews, and the PinSay plugin (coming soon)."
+    },
+    {
+      "file": "api-keys.html",
+      "title": "API Keys",
+      "nav": "Configuration",
+      "summary": "Where to find your key, encryption security, key rotation, and self-hosting configuration."
+    },
+    {
+      "file": "project-settings.html",
+      "title": "Project Settings",
+      "nav": "Configuration",
+      "summary": "Restricting comment origins, wildcard patterns, rate limiting, environment URLs, bug capture settings, and domain verification for claiming earlier visitor feedback."
+    },
+    {
+      "file": "assistant.html",
+      "title": "Workspace assistant",
+      "nav": "Configuration",
+      "summary": "Ask about your workspace's feedback and have the assistant prepare a project or role for you to confirm."
+    },
+    {
+      "file": "platform-assistant.html",
+      "title": "Platform assistant (operators)",
+      "nav": "Configuration",
+      "summary": "For PinSay operators: ask across workspaces about plans, activity and AI use, and confirm a pause or resume."
+    },
+    {
+      "file": "workspaces.html",
+      "title": "Workspaces",
+      "nav": "Configuration",
+      "summary": "Provisioning workspaces, email invitations, link expiration, and self-set passwords."
+    },
+    {
+      "file": "pinning.html",
+      "title": "Widget Pinning",
+      "nav": "Configuration",
+      "summary": "Pin the widget to a tested build with ?v= and Subresource Integrity, retention of previous builds, and proxy cache rules."
+    },
+    {
+      "file": "notifications.html",
+      "title": "Notifications & Verification",
+      "nav": "Workflow",
+      "summary": "Notifications in the dashboard, email, chat, team channels and issue trackers (GitHub Issues, Jira, ClickUp, Mudeer, Fareeqy) and Sentry error pins, the ClickUp, Mudeer, Fareeqy and Sentry setup, and the author verification loop (thumbs up/down)."
+    },
+    {
+      "file": "extension-changelog.html",
+      "title": "Extension: what's new",
+      "nav": "Browser extension",
+      "summary": "What changed in each release of the browser extension for Chrome, Edge and Firefox, newest first."
+    },
+    {
+      "file": "/data.html",
+      "title": "Data & self-hosting",
+      "nav": "Privacy & self-hosting",
+      "summary": "What is captured, what is never captured, retention, deletion semantics, and self-hosting boundaries."
+    },
+    {
+      "file": "/privacy.html",
+      "title": "Privacy Policy",
+      "nav": "Legal",
+      "external": true,
+      "summary": "Privacy policy of PinSay, LLC: what is collected, widget browser storage, retention, Riyadh data residency, subprocessors, and your PDPL and GDPR rights."
+    },
+    {
+      "file": "/terms.html",
+      "title": "Terms of Service",
+      "nav": "Legal",
+      "external": true,
+      "summary": "SaaS terms of service between you and PinSay, LLC, governed by the laws of the State of Delaware, USA."
+    }
+  ]
+}

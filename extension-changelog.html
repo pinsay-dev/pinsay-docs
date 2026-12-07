@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>Browser extension: what's new — PinSay Docs</title>
+  <meta name="description" content="What changed in each release of the PinSay browser extension for Chrome, Edge and Firefox, newest first." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="Browser extension: what's new — PinSay Docs">
+  <meta property="og:description" content="What changed in each release of the PinSay browser extension for Chrome, Edge and Firefox, newest first.">
+  <meta property="og:url" content="https://pinsay.dev/docs/extension-changelog.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/extension-changelog.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Browser extension: what's new — PinSay Docs">
+  <meta name="twitter:description" content="What changed in each release of the PinSay browser extension for Chrome, Edge and Firefox, newest first.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html">Source Mapping</a>
+          <a href="deployments.html">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html" class="active" aria-current="page">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>Browser extension: what's new</h1>
+      <p class="lead">
+        What changed for you in each release of the PinSay browser extension, newest first. The version you have is at the
+        bottom of the extension's popup.
+      </p>
+
+      <p>
+        Installed from the Chrome Web Store, Edge Add-ons or Firefox Add-ons? Your browser updates the extension by itself.
+        Installed from a zip? It does not update by itself: <a href="../index.html#install">install it from your browser's store</a> to get every release automatically.
+      </p>
+
+      <h2 id="v0.9.1">0.9.1</h2>
+      <p><time datetime="2026-11-27">27 November 2026</time></p>
+      <ul>
+        <li>The popup's signed-in view now shows in Arabic when PinSay is set to Arabic, and your name displays correctly in right-to-left layouts.</li>
+        <li>The feedback tool reports real activity (a comment, a click on a pin) at most once every 10 minutes, so your workspace shows when it was last used.</li>
+      </ul>
+
+      <h2 id="v0.9.0">0.9.0</h2>
+      <p><time datetime="2026-11-13">13 November 2026</time></p>
+      <ul>
+        <li>Starting your first comment from the PinSay dashboard (<strong>Get started</strong>) now guides you in the popup: sign in with the same account, choose the project the dashboard named, turn on PinSay for this site, then leave your comment. The dashboard can also tell that the extension is installed, in any browser.</li>
+      </ul>
+
+      <h2 id="v0.8.5">0.8.5</h2>
+      <p><time datetime="2026-11-05">5 November 2026</time></p>
+      <ul>
+        <li>Security fix: scripts on a page where PinSay is active can no longer use your PinSay sign-in for anything beyond the feedback tool's own requests. Sign-in, account, workspace, key, member and billing requests from the page never carry your session, and sign-in tokens are removed from what the page receives.</li>
+      </ul>
+
+      <h2 id="v0.8.4">0.8.4</h2>
+      <p><time datetime="2026-11-05">5 November 2026</time></p>
+      <ul>
+        <li><strong>Leave feedback</strong> on a site without visitor feedback keeps working when the page reloads or redirects by itself: the feedback tool comes back on the same site for 30 minutes, and the popup offers <strong>Turn off on this site</strong>. The card no longer says the site doesn't use PinSay (it may have a project with visitor feedback off) and says the page reloads once.</li>
+      </ul>
+
+      <h2 id="v0.8.3">0.8.3</h2>
+      <p><time datetime="2026-11-05">5 November 2026</time></p>
+      <ul>
+        <li>On a site that doesn't use PinSay yet, the popup offers <strong>Leave feedback</strong>: with the site's permission it opens the PinSay feedback form on that page, and your feedback (screenshot included) is kept for the site's owner. Your email is optional.</li>
+        <li>On the sites you set up in the extension, a bug report now also includes uncaught page errors and unhandled rejections from the very start of the page load, before the feedback form opens — nothing is sent until you send the report.</li>
+      </ul>
+
+      <h2 id="v0.8.2">0.8.2</h2>
+      <p><time datetime="2026-10-29">29 October 2026</time></p>
+      <ul>
+        <li>When your extension sign-in expires or is ended, the extension signs you out instead of keeping it: the popup asks you to sign in again rather than saying "Could not load projects."</li>
+        <li>Signing in from the widget on the page works when the extension's sign-in has expired, instead of asking for a code again and again.</li>
+      </ul>
+
+      <h2 id="v0.8.1">0.8.1</h2>
+      <p><time datetime="2026-10-25">25 October 2026</time></p>
+      <ul>
+        <li>Signing in with an emailed code always shows the result: the popup no longer waits for the site-access prompt, and if your account is in several workspaces, reopening the popup brings the workspace picker back.</li>
+        <li>Asking for a new code too soon now says when you can ask again, instead of "Too many requests".</li>
+        <li>Comments are tagged with the environment whose URL matches the page (for example Local on localhost) instead of always Staging.</li>
+      </ul>
+
+      <h2 id="v0.8.0">0.8.0</h2>
+      <p><time datetime="2026-10-22">22 October 2026</time></p>
+      <ul>
+        <li>Sign in with an emailed 6-digit code (or the email link) by default; sign up without a password.</li>
+        <li>On sites whose workspace enables visitor feedback, the popup offers to leave feedback or track your feedback with just an email, and "Team sign in" for members.</li>
+        <li>Comments can carry attached reference images (with the updated widget).</li>
+      </ul>
+
+      <h2 id="v0.7.3">0.7.3</h2>
+      <p><time datetime="2026-10-20">20 October 2026</time></p>
+      <ul>
+        <li>The popup shows the extension's version and a What's new link to this changelog.</li>
+      </ul>
+
+      <h2 id="v0.7.2">0.7.2</h2>
+      <p><time datetime="2026-10-14">14 October 2026</time></p>
+      <ul>
+        <li>Screenshots attached to a comment are real-pixel captures of the page, with a fallback when the browser cannot capture the tab.</li>
+      </ul>
+
+      <h2 id="v0.7.1">0.7.1</h2>
+      <p><time datetime="2026-10-13">13 October 2026</time></p>
+      <ul>
+        <li>The project picker lists project names only, without a search box.</li>
+        <li>After you use an invitation link, the extension keeps the site's real environment (for example staging), so your comments land there.</li>
+      </ul>
+
+      <h2 id="v0.7.0">0.7.0</h2>
+      <p><time datetime="2026-10-13">13 October 2026</time></p>
+      <ul>
+        <li>Open an invitation link and the popup offers <strong>Use this invitation</strong>: it signs you in to the workspace you were invited to.</li>
+        <li>Signed out? The popup explains how to get back in: reopen your invitation email, or ask the workspace admin for a new invitation.</li>
+      </ul>
+
+      <h2 id="v0.6.0">0.6.0</h2>
+      <p><time datetime="2026-10-10">10 October 2026</time></p>
+      <ul>
+        <li>Create an account from the popup: confirm it with a 6-digit code or the link in the email. Your first project is set up on the site you are on.</li>
+        <li>Members who own no workspace can create one.</li>
+      </ul>
+
+      <h2 id="v0.5.1">0.5.1</h2>
+      <p><time datetime="2026-10-10">10 October 2026</time></p>
+      <ul>
+        <li>Firefox and Edge versions, built from the same source. Nothing changes for Chrome users.</li>
+        <li>Activating twice at once (for example during the first-time permission prompt) now counts once.</li>
+        <li>Firefox: the first activation on a site asks for access correctly.</li>
+      </ul>
+
+      <h2 id="v0.5.0">0.5.0</h2>
+      <p><time datetime="2026-10-10">10 October 2026</time></p>
+      <ul>
+        <li>Each activation tells your PinSay server which browser, which store version and which extension version made it, so the operator can see extension use per browser and version. No page content, and no URL beyond the site's origin, is sent.</li>
+      </ul>
+
+      <h2 id="v0.4.1">0.4.1</h2>
+      <p><time datetime="2026-10-09">9 October 2026</time></p>
+      <ul>
+        <li><strong>+ Add project</strong> asks only for a name and the environment the site belongs to; the project key is generated for you.</li>
+        <li>On an activated tab the popup names the active project, and the main button says <strong>Reload PinSay on this tab</strong> when that project is selected.</li>
+        <li>On a site that embeds its own PinSay widget, the extension's widget replaces it.</li>
+      </ul>
+
+      <h2 id="v0.4.0">0.4.0</h2>
+      <p><time datetime="2026-10-07">7 October 2026</time></p>
+      <ul>
+        <li>One server only: the sign-in form's server field and the Options page are gone; the extension always talks to app.pinsay.dev.</li>
+        <li>The workspace switcher shows only when your account has more than one workspace.</li>
+        <li>The popup preselects the project whose URL matches the open tab and says why under the picker. You can still pick another one.</li>
+      </ul>
+
+      <h2 id="v0.3.0">0.3.0</h2>
+      <ul>
+        <li>New PinSay icons, and the popup restyled in the PinSay design (light and dark).</li>
+        <li>The widget itself updates live from the server, so widget changes need no extension release.</li>
+      </ul>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

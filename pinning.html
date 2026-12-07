@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>Widget Pinning — PinSay Docs</title>
+  <meta name="description" content="Pin the widget to a build you have tested with ?v= and Subresource Integrity — and what happens when a pinned build is pruned.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="Widget Pinning — PinSay Docs">
+  <meta property="og:description" content="Pin the widget to a build you have tested with ?v= and Subresource Integrity — and what happens when a pinned build is pruned.">
+  <meta property="og:url" content="https://pinsay.dev/docs/pinning.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/pinning.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Widget Pinning — PinSay Docs">
+  <meta name="twitter:description" content="Pin the widget to a build you have tested with ?v= and Subresource Integrity — and what happens when a pinned build is pruned.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg">
+  <link rel="alternate icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html">Source Mapping</a>
+          <a href="deployments.html">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html" class="active" aria-current="page">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>Pin the widget to a build you have tested</h1>
+      <p class="lead">
+        The widget is a third-party script on a page that handles real users. Pinning makes the
+        browser load — and cryptographically verify — the exact bytes you tested, instead of
+        whatever the server is serving today.
+      </p>
+
+      <h2>Two ways to load the widget</h2>
+      <p>
+        A plain install loads the floating build:
+      </p>
+      <pre><code>&lt;script src="https://your-server.example/widget.js" defer&gt;&lt;/script&gt;</code></pre>
+      <p>
+        Unpinned, <code>/widget.js</code> is whatever the server is serving today. The server marks
+        it <code>no-cache</code> so browsers revalidate, and every widget release replaces it in
+        place — your site picks up fixes without you touching anything. That auto-update behaviour
+        is convenient and is the right default for most installs.
+      </p>
+      <p>
+        A pinned install asks for one immutable build and verifies its bytes:
+      </p>
+      <pre><code>&lt;script src="https://your-server.example/widget.js?v=&lt;hash&gt;"
+        integrity="sha384-&lt;hash&gt;"
+        crossorigin="anonymous" defer&gt;&lt;/script&gt;</code></pre>
+      <p>
+        The <code>?v=</code> addresses one content-addressed build, the <code>integrity</code>
+        attribute is a real Subresource Integrity hash, and <code>crossorigin="anonymous"</code> is
+        required for the browser to check SRI on a cross-origin script. If the bytes do not match
+        the hash, the browser refuses to execute them.
+      </p>
+
+      <h2>What <code>npx @pinsay/cli embed --pin</code> writes</h2>
+      <p>
+        The <code>--pin</code> flag belongs to <code>npx @pinsay/cli embed --pin</code> (running <code>init --pin</code> still works and implies <code>--embed</code>).
+      </p>
+      <p>
+        For plain static HTML installs, <code>npx @pinsay/cli embed --pin</code> asks the server which build
+        it is currently serving (its published <code>/pinsay.version.json</code> manifest), then
+        writes the pinned block into your HTML with that build's hash and its published
+        <code>sha384</code> integrity value:
+      </p>
+      <pre><code>&lt;!-- pinsay-feedback:start --&gt;
+&lt;script src="https://your-server.example/widget.js?v=9f1c2ab3" integrity="sha384-…" crossorigin="anonymous" defer&gt;&lt;/script&gt;
+&lt;pinsay-feedback project="my-project" server="https://your-server.example" environment="staging"&gt;&lt;/pinsay-feedback&gt;
+&lt;!-- pinsay-feedback:end --&gt;</code></pre>
+      <p>
+        If the server's manifest cannot be reached or publishes no hash for
+        <code>widget.js</code>, <code>embed</code> exits with an error and tells you to re-run
+        without <code>--pin</code> — it never silently writes an unpinned tag you believe is pinned.
+      </p>
+      <p>
+        A Vite install pins too, though it looks different. That stack builds its script tag in
+        JavaScript rather than writing markup, so the pin arrives as property assignments on the
+        created element:
+      </p>
+      <pre><code>var s = document.createElement('script');
+s.src = '%VITE_PINSAY_SERVER%/widget.js?v=&lt;hash&gt;';
+s.integrity = 'sha384-…';
+s.crossOrigin = 'anonymous';</code></pre>
+      <p>
+        Note the boundary: the <code>/embed.js</code> one-liner loader stays unpinned — it always
+        loads the current build. If you need a pinned install, use <code>npx @pinsay/cli@latest embed --pin</code>
+        rather than the one-liner.
+      </p>
+
+      <h2>The trade-off, honestly</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Unpinned</th>
+              <th>Pinned</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bytes served</strong></td>
+              <td>Whatever the server ships today</td>
+              <td>The exact build you tested, browser-verified via SRI</td>
+            </tr>
+            <tr>
+              <td><strong>Updates</strong></td>
+              <td>Automatic, on the server's next deploy</td>
+              <td>Manual — you must re-run <code>npx @pinsay/cli@latest embed --pin</code> (or <code>init --pin</code>) to move to a new build</td>
+            </tr>
+            <tr>
+              <td><strong>Caching</strong></td>
+              <td>Revalidated every load (<code>no-cache</code>)</td>
+              <td><code>immutable</code>, cached for a year</td>
+            </tr>
+            <tr>
+              <td><strong>Right for</strong></td>
+              <td>Most sites — zero maintenance</td>
+              <td>Sites that must control exactly which third-party bytes run on their pages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Unpinned auto-updates and is the right default for most sites. Pinning buys you exact,
+        verified bytes — and the obligation to move the pin forward yourself. A pinned site that
+        nobody maintains will eventually stop loading the widget at all (below).
+      </p>
+
+      <h2>What the server does with <code>?v=</code></h2>
+      <ul>
+        <li>
+          <strong><code>?v=stable</code></strong> — the current build's bytes with a one-hour cache.
+          A middle ground: current, but not revalidated on every load.
+        </li>
+        <li>
+          <strong><code>?v=&lt;retained hash&gt;</code></strong> — an immutable, content-addressed
+          build, served with <code>Cache-Control: public, max-age=31536000, immutable</code>.
+        </li>
+        <li>
+          <strong>Unknown, pruned, or malformed <code>v</code></strong> — a <code>404</code>, never
+          a quiet fallback to the current bytes. Falling back would silently serve bytes that fail
+          the pin's own SRI check; an explicit 404 is diagnosable.
+        </li>
+      </ul>
+
+      <h3>When a pinned build is pruned</h3>
+      <p>
+        Previous builds are retained on the server (the widget build pipeline keeps the 10 newest
+        releases), so a pin keeps working across roughly ten widget releases. When your pinned
+        build finally falls out of the retained set, <code>/widget.js?v=&lt;your hash&gt;</code>
+        starts returning <code>404</code> with a recovery hint in a response header:
+      </p>
+      <pre><code>HTTP/1.1 404 Not Found
+X-PinSay-Widget-Version-Mismatch: &lt;the server's current build hash&gt;</code></pre>
+      <p>
+        The header names the build the server is currently serving, so a client can recover: read
+        it, re-run <code>npx @pinsay/cli@latest embed --pin</code> (or update the snippet by hand), and the site is
+        pinned to the new build. The 404 carries <code>Access-Control-Allow-Origin: *</code> and
+        exposes the header to script precisely so a cross-origin page can read it — without that,
+        the browser would report an opaque network failure and the header would be unreadable by
+        the only kind of client that needs it. If the server itself could not load its version
+        manifest at startup, the header value is <code>unknown</code> instead.
+      </p>
+
+      <h2>Self-hosting behind a proxy: keep your cache rules off the pin</h2>
+      <p>
+        Self-hosters commonly put a no-cache rule in front of <code>/widget.js</code> so the
+        floating build really does auto-update. That rule must <strong>exclude requests carrying a
+        <code>v</code> query</strong>: a pinned request is content-addressed and immutable, and a
+        proxy no-cache rule would overwrite the year-long immutable header the API chose. The bytes
+        would still be right — the pin still works — but the caching it exists to buy is destroyed
+        at the proxy, and nothing about the response looks wrong.
+      </p>
+      <p>
+        This is the matcher from this project's own <code>Caddyfile</code>:
+      </p>
+      <pre><code>@widget {
+    path /widget.js /widget.css /embed.js /skill.md /api/branding
+    not query v=*
+}
+header @widget &gt;Cache-Control "no-cache, must-revalidate"</code></pre>
+      <p>
+        The <code>not query v=*</code> line is load-bearing. It lets both
+        <code>?v=&lt;hash&gt;</code> (immutable) and <code>?v=stable</code> (one hour) keep the
+        cache headers the API set, while every unversioned widget URL is revalidated. Note that an
+        empty <code>?v=</code> also matches <code>query v=*</code>, so it is excluded from the rule
+        too and falls through to the API — which answers it as an unknown hash: 404 plus the
+        version-mismatch header. An empty pin is a broken pin, not &ldquo;no pin&rdquo;.
+      </p>
+
+      <div class="callout warning">
+        <div class="callout-title">A pin is a commitment</div>
+        <p>
+          Pinning means you decided a specific widget build is the one your site runs. Nothing
+          moves it forward except you — re-run <code>npx @pinsay/cli@latest embed --pin</code> to adopt a newer
+          build (and commit the changed HTML), or drop the <code>?v=</code>, integrity and
+          crossorigin attributes to go back to the floating build.
+        </p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

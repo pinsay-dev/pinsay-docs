@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>Platform assistant (operators) — PinSay Docs</title>
+  <meta name="description" content="For PinSay operators: ask across workspaces about plans, activity and AI use, and confirm a pause or resume." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="Platform assistant (operators) — PinSay Docs">
+  <meta property="og:description" content="For PinSay operators: ask across workspaces about plans, activity and AI use, and confirm a pause or resume.">
+  <meta property="og:url" content="https://pinsay.dev/docs/platform-assistant.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/platform-assistant.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Platform assistant (operators) — PinSay Docs">
+  <meta name="twitter:description" content="For PinSay operators: ask across workspaces about plans, activity and AI use, and confirm a pause or resume.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html">Source Mapping</a>
+          <a href="deployments.html">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html" class="active" aria-current="page">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>Platform assistant (operators)</h1>
+      <p class="lead">
+        For PinSay's operators: ask across workspaces about plans, activity, AI use and adoption, and prepare a pause or resume of one workspace.
+      </p>
+
+      <h2>Who can use it</h2>
+      <p>
+        Signed-in platform operators in the operator console. Workspace owners, co-admins, stakeholders, API-key sessions and
+        impersonation sessions cannot. Open <strong>Platform assistant</strong> in the operator console's sidebar. Not available on on-prem installs.
+      </p>
+
+      <h2>Scope</h2>
+      <p>
+        Every conversation shows its scope: <strong>All workspaces</strong>, or up to <strong>5</strong> workspaces you choose. Changing the
+        scope starts a new chat. The scope never follows a workspace you were last in.
+      </p>
+
+      <h2>What it can answer</h2>
+      <ul>
+        <li>The workspace directory: state, paused or scheduled for deletion, and counts of projects, comments and members.</li>
+        <li>Plans and what each workspace's plan includes.</li>
+        <li>Comment volume and activation by workspace, project, status and date.</li>
+        <li>AI use: which features are on, their provider and model, and the questions and actions used this month.</li>
+      </ul>
+      <p>Answers state the scope, filters and UTC period. “Pending” means Ready. The assistant does not answer who wrote a comment or show individual comments.</p>
+
+      <h2>The only actions</h2>
+      <p>It can prepare <strong>pause one workspace</strong> or <strong>resume one workspace</strong>. Nothing else.</p>
+      <ol>
+        <li>A confirmation card names the workspace, the current and resulting state, and the side effects.</li>
+        <li>You <strong>confirm</strong> or <strong>cancel</strong>. A message in the chat is never a confirmation.</li>
+        <li>The card expires after <strong>5 minutes</strong> and covers one workspace and one action.</li>
+        <li>An operator pause cannot be lifted by the workspace admin. Resuming a workspace that is scheduled for deletion reschedules the deletion under the existing minimum-24-hour rule, and the card says so.</li>
+      </ol>
+
+      <h2>What is never sent</h2>
+      <p>
+        Only the question and the minimum platform metadata (workspace names, plans, counts and dates) go to the AI provider. These are
+        never fetched or sent, even if you ask: comment and reply text or titles, private comments, screenshots, recordings and files,
+        page URLs and selectors, custom-field values, AI rules, member names and e-mail addresses, tokens and keys, payment details,
+        operator notes, audit payloads and customer exports.
+      </p>
+      <p>Pasted customer data, such as e-mail addresses, exports and tables, is refused. Edit the question and ask again.</p>
+
+      <h2>Limits and settings</h2>
+      <p>
+        By default 100 questions a month, 5 a minute and 20 actions a month; change them in <strong>Settings → AI limits</strong>.
+        The assistant's own on/off switch, provider and model are in <strong>Settings → AI</strong>, separate from translation and the workspace assistant.
+        The default is Anthropic with Claude Haiku. Opening the page never calls a provider.
+      </p>
+
+      <h2>Audit and conversations</h2>
+      <p>
+        Every question and action is recorded for audit as metadata only: who, the scope, the action, the outcome and usage counts, never the text.
+        The conversation is cleared on New chat, scope change and sign-out, and is never saved.
+      </p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

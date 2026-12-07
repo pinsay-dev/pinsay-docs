@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>init reference — PinSay Docs</title>
+  <meta name="description" content="The init journey, the files it writes, sharing, embed/remove/status/open, CI mode, flags and exit codes." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="init reference — PinSay Docs">
+  <meta property="og:description" content="The init journey, the files it writes, sharing, embed/remove/status/open, CI mode, flags and exit codes.">
+  <meta property="og:url" content="https://pinsay.dev/docs/init-reference.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/init-reference.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="init reference — PinSay Docs">
+  <meta name="twitter:description" content="The init journey, the files it writes, sharing, embed/remove/status/open, CI mode, flags and exit codes.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: pin it, say it, your agent ships it — click any element, say what should change, and your AI agent applies it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="stylesheet" href="../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="brand">
+        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
+      <nav class="nav-links" id="docs-nav" aria-label="Documentation">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>Documentation</h2>
+          <a href="index.html">All docs</a>
+        </div>
+        <div class="nav-group">
+          <h2>Getting started</h2>
+          <a href="install.html">Quick start</a>
+          <a href="init-reference.html" class="active" aria-current="page">init reference</a>
+        </div>
+        <div class="nav-group">
+          <h2>Workflow</h2>
+          <a href="apply.html">Apply</a>
+          <a href="source-mapping.html">Source Mapping</a>
+          <a href="deployments.html">Deployments</a>
+          <a href="comment-fields.html">Comment fields</a>
+          <a href="notifications.html">Notifications &amp; Verification</a>
+        </div>
+        <div class="nav-group">
+          <h2>Integration</h2>
+          <a href="mcp.html">Connect your AI tool</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>Configuration</h2>
+          <a href="api-keys.html">API Keys</a>
+          <a href="project-settings.html">Project Settings</a>
+          <a href="assistant.html">Workspace assistant</a>
+          <a href="platform-assistant.html">Platform assistant (operators)</a>
+          <a href="workspaces.html">Workspaces</a>
+          <a href="pinning.html">Widget Pinning</a>
+        </div>
+        <div class="nav-group">
+          <h2>Browser extension</h2>
+          <a href="extension-changelog.html">Extension: what's new</a>
+        </div>
+        <div class="nav-group">
+          <h2>Privacy &amp; self-hosting</h2>
+          <a href="../data.html">Data &amp; self-hosting</a>
+        </div>
+        <div class="nav-group">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+
+      <h1>init reference</h1>
+      <p class="lead">The init journey, the files it writes, sharing, embed/remove/status/open, CI mode, flags and exit codes.</p>
+
+      <h2>The initialization command</h2>
+      <p>Run the initialization command from the root directory of your project repository:</p>
+      <pre><code>npx -y @pinsay/cli@latest init</code></pre>
+      <p>
+        Prefer short commands? Install once with <code>npm i -g @pinsay/cli</code> and every
+        <code>npx @pinsay/cli &lt;command&gt;</code> on this page becomes just <code>pinsay &lt;command&gt;</code>.
+      </p>
+      <p>
+        Running without flags starts an interactive setup assistant that authenticates your session, links or creates a project, detects your AI tool, sets the repo up for the Chrome extension (or embeds the widget with <code>--embed</code>), and installs AI agent skills.
+      </p>
+
+      <h2>Walkthrough of interactive prompts</h2>
+      <p>
+        Running <code>init</code> guides you through a streamlined setup that asks only what cannot be determined automatically:
+      </p>
+      <ol>
+        <li>
+          <strong>Header line</strong>: The CLI greets you with <code>PinSay setup · &lt;folder name&gt;</code>.
+        </li>
+        <li>
+          <strong>Sign in</strong>: If you do not have an active session, the CLI opens your browser immediately to approve sign-in (or paste an API key with hidden input if using <code>--key</code> without a value). Once approved, the key is saved automatically.
+        </li>
+        <li>
+          <strong>Project selection</strong>: The CLI fetches your workspace's projects. Workspace admins can choose an existing project or select <code>＋ Create a new project…</code> (with an auto-suggested slugified key). Workspace members pick from existing projects. Quick-access accounts cannot connect repositories and are instructed to sign in with a full account.
+        </li>
+        <li>
+          <strong>AI tool selection</strong>: The CLI automatically detects AI coding tools from repository markers (e.g. <code>.claude/</code>, <code>CLAUDE.md</code>, <code>.cursor/</code>, <code>.windsurf/</code>, <code>.opencode/</code>, <code>.gemini/</code>). If exactly one tool is detected, it is used automatically without prompting. If none or several are detected, an interactive selection prompt lets you choose or toggle them.
+        </li>
+        <li>
+          <strong>Share framework names?</strong>: Before writing any changes, the CLI asks for your consent:
+          <pre><code> ? Share your project's framework names with PinSay?  (Y/n)
+   Only names like react, vite, dotnet and your AI tool, plus a "setup done" signal.
+   Never your code or your files.</code></pre>
+          Pressing <kbd>Enter</kbd> or <kbd>y</kbd> chooses Yes; pressing <kbd>n</kbd> chooses No with a single keypress.
+        </li>
+        <li>
+          <strong>The plan and confirm</strong>: The CLI prints a concise plan summarizing the project, account and key storage location, widget delivery (Chrome extension by default), skills, files to be created, and what will be shared. It then asks:
+          <pre><code> ? Go ahead?  (Y/n)</code></pre>
+          Nothing is written or sent until you confirm with <kbd>Enter</kbd> or <kbd>y</kbd>. Pressing <kbd>n</kbd> cancels immediately without touching any files.
+        </li>
+        <li>
+          <strong>Progress &amp; quick check</strong>: A single in-place progress line executes setup in seconds. The quick check runs silently at the end and only prints warnings or errors if any check fails; otherwise it confirms: <code>✔ Everything checks out.</code>
+        </li>
+        <li>
+          <strong>One next step</strong>: The setup finishes with a single highlighted <code>Next:</code> line pointing you to the next action (such as opening the Chrome Web Store extension link).
+        </li>
+      </ol>
+
+      <h2>What the command writes to your repository</h2>
+      <p>Running <code>init</code> writes the following files and hides all of them from git: with the Chrome extension path <code>git status</code> stays clean; embedding with <code>--embed</code> adds the widget edit to <code>git status</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File path</th>
+              <th>Purpose &amp; contents</th>
+              <th>Git status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.pinsay/config.json</code></td>
+              <td>Stores project key, AI tool choice, delivery, and CLI version.</td>
+              <td>Hidden (commit with <code>git add -f</code> to share with your team)</td>
+            </tr>
+            <tr>
+              <td><code>.pinsay/credentials.env</code></td>
+              <td>Contains your personal <code>PINSAY_API_KEY=pnsy_...</code> by default, written with restrictive permissions (<code>0600</code>).</td>
+              <td><strong>Hidden</strong> (never commit it)</td>
+            </tr>
+            <tr>
+              <td><code>.pinsay/stack.json</code></td>
+              <td>Recorded frontend, backend, and AI tool tokens discovered from <code>package.json</code>. Remains local to your machine.</td>
+              <td>Hidden (commit with <code>git add -f</code> to share with your team)</td>
+            </tr>
+            <tr>
+              <td><code>.git/info/exclude</code></td>
+              <td>Your clone's own ignore list, never committed. PinSay keeps a marked block there that hides <code>.pinsay/</code> and the skill files. Your <code>.gitignore</code> is not touched.</td>
+              <td>Never committed</td>
+            </tr>
+            <tr>
+              <td><code>.pinsay/.gitignore</code></td>
+              <td>Ignores the <code>.pinsay/</code> folder and itself.</td>
+              <td>Hidden</td>
+            </tr>
+            <tr>
+              <td>Skills directory</td>
+              <td>Installs AI agent skills (such as <code>pinsay-init</code> and feedback processing skills) into your editor's skills folder (e.g. <code>.claude/skills/</code> or tool equivalent).</td>
+              <td>Hidden</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Widget delivery: Chrome extension by default, embed when wanted</h2>
+      <p>
+        By default, <code>npx @pinsay/cli init</code> sets up your repository for the <strong>PinSay Chrome extension</strong>: reviewers inspect and comment on any page without changing your application code, recording <code>"delivery": "extension"</code> in <code>.pinsay/config.json</code>.
+      </p>
+      <p>
+        If you want the widget script and element embedded directly into your application source, run:
+      </p>
+      <pre><code>npx @pinsay/cli embed</code></pre>
+      <p>
+        You can also initialize and embed in one step by running <code>npx @pinsay/cli init --embed</code>.
+      </p>
+
+      <h3>Deterministic embedding (Vite &amp; static HTML)</h3>
+      <p>
+        When running <code>embed</code> (or <code>init --embed</code>), the CLI performs automated, idempotent widget injection for supported stacks:
+      </p>
+      <ul>
+        <li>
+          <strong>Vite</strong>: Injects a guarded script snippet into <code>index.html</code> reading from <code>%VITE_PINSAY_*%</code> placeholders, and sets <code>VITE_PINSAY_SERVER</code> and <code>VITE_PINSAY_PROJECT</code> in your <code>.env.development</code> / <code>.env.local</code> files (plus empty stubs in <code>.env.example</code>). Re-running <code>embed</code> replaces the block cleanly rather than duplicating it.
+        </li>
+        <li>
+          <strong>Static HTML</strong>: Injects the <code>&lt;script src=".../widget.js" defer&gt;&lt;/script&gt;</code> tag and <code>&lt;pinsay-feedback ...&gt;</code> element directly before the closing <code>&lt;/body&gt;</code> tag of your <code>index.html</code> (or the file passed to <code>--html</code>).
+        </li>
+      </ul>
+
+      <h3>Hand-off for Next.js, Angular, CRA, and monorepos</h3>
+      <p>
+        For frameworks with custom root layouts (Next.js App/Pages Router, Angular, Create React App, monorepos), direct string injection is not automated. Instead, running <code>embed</code> prompts you to hand off to your AI tool:
+      </p>
+      <pre><code>Next: in claude-code, run /pinsay-init to add the widget.</code></pre>
+      <p>
+        Your configuration is already stored in <code>.pinsay/config.json</code>. Your AI agent safely mounts the widget following your framework's native patterns and component lifecycle.
+      </p>
+
+      <h2>Non-interactive mode (CI and automated setup)</h2>
+      <p>
+        To run <code>init</code> without interactive prompts (for CI pipelines, dev container provisioning, or automated setup scripts), supply <code>--yes</code> (or <code>-y</code>). When <code>--yes</code> is used, an API key is required (<code>--key</code>, <code>PINSAY_API_KEY</code>, or an already-saved key), and you should specify <code>--project &lt;key&gt;</code> (or <code>--create &lt;name&gt;</code> for admins).
+      </p>
+      <pre><code>npx -y @pinsay/cli@latest init \
+  --yes \
+  --key "$PINSAY_API_KEY" \
+  --project my-web-app \
+  --tool claude-code</code></pre>
+      <p>
+        <strong>Sharing in CI mode:</strong> Without a terminal, stack sharing defaults to <strong>Yes</strong> (sharing framework names and the AI tool). If you want to share nothing about your project other than the bare "setup done" signal, pass <code>--no-share-stack</code>.
+      </p>
+      <p>
+        Adding <code>--json</code> outputs structured JSON containing setup details and automatically implies <code>--yes</code>.
+      </p>
+
+      <h2>CLI flags reference</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Flag</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--embed</code></td>
+              <td>Embeds the feedback widget directly into application HTML and development configuration.</td>
+            </tr>
+            <tr>
+              <td><code>--share-stack</code></td>
+              <td>Consents to sharing detected framework names, AI tool name, and usage events with PinSay.</td>
+            </tr>
+            <tr>
+              <td><code>--no-share-stack</code></td>
+              <td>Declines sharing framework names, AI tool name, or usage events (sends only a bare "setup done" signal).</td>
+            </tr>
+            <tr>
+              <td><code>--dry-run</code></td>
+              <td>Simulates the initialization, displays the planned actions, and exits without writing files, opening browsers, or sending network mutations.</td>
+            </tr>
+            <tr>
+              <td><code>--no-color</code></td>
+              <td>Disables terminal ANSI colors and formatting escapes.</td>
+            </tr>
+            <tr>
+              <td><code>--key &lt;key&gt;</code></td>
+              <td>Your PinSay API key (<code>pnsy_...</code>). If passed without a value interactively, prompts with hidden input.</td>
+            </tr>
+            <tr>
+              <td><code>--project &lt;key&gt;</code></td>
+              <td>The project key to connect this codebase to.</td>
+            </tr>
+            <tr>
+              <td><code>--create &lt;name&gt;</code></td>
+              <td>Creates a new project with the given name (admin only).</td>
+            </tr>
+            <tr>
+              <td><code>--tool &lt;tool&gt;</code></td>
+              <td>AI tool to install skills for (<code>claude-code</code>, <code>cursor</code>, <code>windsurf</code>, <code>opencode</code>, <code>antigravity</code>, <code>other</code>).</td>
+            </tr>
+            <tr>
+              <td><code>--skills-dir &lt;path&gt;</code></td>
+              <td>Custom target directory for AI agent skills.</td>
+            </tr>
+            <tr>
+              <td><code>--html &lt;path&gt;</code></td>
+              <td>Path to the target HTML file for static injection (defaults to <code>index.html</code>; implies <code>--embed</code>).</td>
+            </tr>
+            <tr>
+              <td><code>--pin</code></td>
+              <td>Pins the widget to the current server build with SRI hash verification (implies <code>--embed</code>).</td>
+            </tr>
+            <tr>
+              <td><code>--no-skills</code></td>
+              <td>Skips installing AI agent skills.</td>
+            </tr>
+            <tr>
+              <td><code>-y, --yes</code></td>
+              <td>Non-interactive mode. Fails immediately if required inputs are missing.</td>
+            </tr>
+            <tr>
+              <td><code>--json</code></td>
+              <td>Outputs results in JSON format and suppresses interactive prompts (implies <code>--yes</code>).</td>
+            </tr>
+            <tr>
+              <td><code>-h, --help</code></td>
+              <td>Displays usage documentation and flag summaries.</td>
+            </tr>
+            <tr>
+              <td><code>--delivery &lt;mode&gt;</code></td>
+              <td><em>(Old, still accepted)</em> <code>extension</code> (default) or <code>embed</code>.</td>
+            </tr>
+            <tr>
+              <td><code>--no-inject</code></td>
+              <td><em>(Old, still accepted)</em> Default behavior; no code modified unless <code>--embed</code> is requested.</td>
+            </tr>
+            <tr>
+              <td><code>--scope &lt;scope&gt;</code></td>
+              <td><em>(Old, still accepted)</em> <code>repo</code>, the only location.</td>
+            </tr>
+            <tr>
+              <td><code>--local-credentials</code></td>
+              <td><em>(Old, still accepted)</em> Default behavior; credentials stored in repo file.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Exit codes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Status</th>
+              <th>Meaning &amp; typical trigger</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0</code></td>
+              <td>Success</td>
+              <td>Setup completed successfully; config and skills written to disk.</td>
+            </tr>
+            <tr>
+              <td><code>1</code></td>
+              <td>General Error</td>
+              <td>Unexpected runtime failure or internal error.</td>
+            </tr>
+            <tr>
+              <td><code>2</code></td>
+              <td>Invalid Usage</td>
+              <td>Unknown command, invalid flag, paused workspace (HTTP 423), or missing required configuration.</td>
+            </tr>
+            <tr>
+              <td><code>3</code></td>
+              <td>Auth Failure</td>
+              <td>Invalid or revoked API key, or the authenticated account lacks project permissions (e.g. quick-access account).</td>
+            </tr>
+            <tr>
+              <td><code>4</code></td>
+              <td>Network / Server</td>
+              <td>Can't reach PinSay (offline, DNS/timeout failure, or server trouble HTTP 5xx).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Embedding the widget: <code>embed</code></h2>
+      <p>
+        The <code>embed</code> command adds the feedback widget directly to your application without re-running full project setup:
+      </p>
+      <pre><code>npx @pinsay/cli embed [--html &lt;file&gt;] [--pin] [--path &lt;app&gt;] [--project &lt;key&gt;] [--dry-run] [--yes] [--json]</code></pre>
+      <p>
+        It reads the project from <code>.pinsay/config.json</code> (or <code>--project</code>) and requires no sign-in. It shows the files it will change and asks <code>Go ahead?</code> first (<code>--yes</code> skips). For Vite or static HTML, it updates the files directly and records <code>delivery: "embed"</code> in config. For other stacks, it provides instructions to run <code>/pinsay-init</code> with your AI agent.
+      </p>
+
+      <h2>Removing PinSay from a repo: <code>remove</code></h2>
+      <p>
+        To completely remove PinSay configuration, skill files, and embedded code from the current repository:
+      </p>
+      <pre><code>npx @pinsay/cli remove [--dry-run] [--yes] [--json]</code></pre>
+      <p>
+        <code>remove</code> deletes the <code>.pinsay/</code> directory, installed PinSay skill files, exclude blocks from <code>.git/info/exclude</code>, and injected widget snippets from HTML and development env files. It prompts for confirmation with default <strong>No</strong> (use <code>--yes</code> in automated environments). It works offline and does not affect comments on the server.
+      </p>
+
+      <h2>Checking status: <code>status</code></h2>
+      <p>
+        Running <code>status</code> with no arguments displays a fast overview of your authenticated session, the connected project, and pending comments:
+      </p>
+      <pre><code>npx @pinsay/cli status</code></pre>
+      <p>
+        Example output:
+      </p>
+      <pre><code>  Signed in   Jane Doe (jane@example.com) · key from this repo
+  Project     My App (my-app)
+  Pending     3 comments to apply → npx @pinsay/cli apply</code></pre>
+      <p>
+        (Note: <code>status &lt;number&gt; &lt;state&gt;</code> and <code>status --deployed [sha]</code> for managing comment statuses and CI deployment markers.)
+      </p>
+
+      <h2>Opening the dashboard: <code>open</code></h2>
+      <p>
+        Jump directly to your project's comments in the PinSay web dashboard:
+      </p>
+      <pre><code>npx @pinsay/cli open [--project &lt;key&gt;] [--print]</code></pre>
+      <p>
+        <code>open</code> launches your system's default browser directly to <code>&lt;dashboard URL&gt;/comments?project=&lt;key&gt;</code> without requiring network roundtrips. Pass <code>--print</code> to output the target URL without launching a browser.
+      </p>
+
+      <h2>Managing credentials: <code>login</code> &amp; <code>logout</code></h2>
+      <p>
+        Credentials live in the repository only. Run <code>npx @pinsay/cli login</code> inside each repository to sign in for it, and <code>npx @pinsay/cli logout</code> to remove its key. A machine-wide key saved by an older version is deleted by <code>npx @pinsay/cli update</code>.
+      </p>
+
+      <h2>Keeping the AI skills up to date</h2>
+      <p>
+        <code>init</code> copies the AI skills into your repository, where they
+        stay exactly as they were on the day you installed them. The server keeps changing. A skill file
+        installed months ago is frozen prose describing an API that has moved on &mdash; and nothing about it
+        looks wrong, which is what makes it expensive.
+      </p>
+      <p>
+        Every served skill and script carries a version stamp, so your installed copy can be compared with the
+        server&rsquo;s:
+      </p>
+      <ul>
+        <li><code>npx -y @pinsay/cli@latest doctor</code> reports a <code>stale</code> warning naming each file that is behind.</li>
+        <li><code>npx -y @pinsay/cli@latest update --check</code> lists what would change and writes nothing.</li>
+        <li><code>npx -y @pinsay/cli@latest update</code> refreshes them in place, preserving the <code>.agents/</code> symlinks.</li>
+      </ul>
+      <p>
+        A stale skill is a warning, never an error &mdash; it still works, it is just behind. Nothing updates
+        silently: refreshing is always something you ask for.
+      </p>
+      <p class="note">
+        Self-hosting: the stamp defaults to the API&rsquo;s build version, so every deploy moves it. Set
+        <code>PinSay__SkillVersion</code> to invalidate installed copies after editing skill prose without
+        shipping new code.
+      </p>
+
+      <h2>Troubleshooting &amp; common pitfalls</h2>
+      <ul>
+        <li>
+          <strong>Invalid API key (Exit 3)</strong>: Verify that the API key was copied completely from your profile page and has not been regenerated. If you regenerated your key in the web dashboard, the previous key was revoked immediately.
+        </li>
+        <li>
+          <strong>This account cannot create projects (Exit 3)</strong>: Stakeholder or client accounts are scoped to viewing comments and cannot mint new projects. An organization owner or administrator must create the project or invite you with developer privileges.
+        </li>
+        <li>
+          <strong>Key already exists, choose another</strong>: Project keys must be unique within your organization. Provide a distinct slug or attach to the existing project with <code>--project &lt;key&gt;</code>.
+        </li>
+        <li>
+          <strong>Comments blocked after deploy</strong>: If you enable origin enforcement on your project, ensure the deployed origin matches your configured environment URL. See <a href="project-settings.html">Project Settings</a>.
+        </li>
+      </ul>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/docs.js" defer></script>
+  <script src="../assets/site-header.js" defer></script>
+  <script src="../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
