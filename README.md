@@ -1,21 +1,14 @@
-# PinSay Docs
+# PinSay docs
 
-The source of the [PinSay documentation](https://pinsay.dev/docs/): installing PinSay, pinning comments, applying
-them with any AI agent, the MCP server, integrations, and the rest of the guides on pinsay.dev/docs.
-
-This repository is a **read-only mirror** of the docs folder in PinSay's main (private) repository, updated when
-the docs change on pinsay.dev. Changes are not taken here: to report a mistake or ask for a page, write to
-[pinsay.dev/support](https://pinsay.dev/support/).
+The pages served at https://pinsay.dev/docs/. This repository is their home: edits, issues and history happen here, and each pinsay.dev release serves main.
 
 ## What is here
 
 - `*.html`: one file per docs page, as served at `https://pinsay.dev/docs/<page>`.
 - `assets/`: the docs styles and scripts.
-- `pages.json`, `mcp-clients.json`: the page list and the MCP client table the pages are built from;
-  `build-shell.mjs`, `build-mcp-guide.mjs`: the generators that keep the shared header and the MCP guide in step.
+- `pages.json`, `mcp-clients.json`: the page list and the MCP client table the pages are built from; `build-shell.mjs` regenerates the nav blocks from `pages.json`.
 
-The pages also use the site's shared assets (`../assets/…`: header styles, logo, fonts), which are not in this
-repository, so they render fully only on [pinsay.dev/docs](https://pinsay.dev/docs/).
+**Preview:** pages load the site header from `../assets/` on pinsay.dev, so a local file view has no header styles.
 
 ## Licence
 
