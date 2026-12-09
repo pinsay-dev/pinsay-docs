@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>الإشعارات والتحقق — وثائق PinSay</title>
+  <meta name="description" content="تعرّف على كيفية إبقاء إشعارات PinSay داخل التطبيق وحلقة تحقق المؤلف لأصحاب المصلحة على اطلاع عند تطبيق التعليقات، وتوفير آلية مراجعة بنقرة واحدة (إعجاب/عدم إعجاب)." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="الإشعارات والتحقق — وثائق PinSay">
+  <meta property="og:description" content="تعرّف على كيفية إبقاء إشعارات PinSay داخل التطبيق وحلقة تحقق المؤلف لأصحاب المصلحة على اطلاع عند تطبيق التعليقات، وتوفير آلية مراجعة بنقرة واحدة (إعجاب/عدم إعجاب).">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/notifications.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/notifications.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/notifications.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، وكيلك الذكاء الاصطناعي يطبقه.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الإشعارات والتحقق — وثائق PinSay">
+  <meta name="twitter:description" content="تعرّف على كيفية إبقاء إشعارات PinSay داخل التطبيق وحلقة تحقق المؤلف لأصحاب المصلحة على اطلاع عند تطبيق التعليقات، وتوفير آلية مراجعة بنقرة واحدة (إعجاب/عدم إعجاب).">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، وكيلك الذكاء الاصطناعي يطبقه.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-rtl.css" />
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html" class="active" aria-current="page">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../notifications.html" hreflang="en">English</a></p>
+
+      <h1>الإشعارات وحلقة تحقق المؤلف</h1>
+      <p class="lead">عندما يطبّق وكيل ذكاء اصطناعي أو مطوّر تعليقًا، كيف يعرف المؤلف بذلك؟ وكيف يتأكد من أن الناتج يبدو صحيحًا فعلًا — أو يبلغ الفريق بأنه لم يُصلَح بعد؟</p>
+
+      <p>تجيب PinSay عن هذه الأسئلة عبر <strong>الإشعارات</strong> و<strong>حلقة تحقق المؤلف</strong>. يختار كل شخص وجهة إشعاراته، وتجري حلقة التحقق مباشرة داخل الودجت (widget)، في الصفحة التي ترك فيها التعليق.</p>
+
+      <h2>أين تذهب الإشعارات</h2>
+      <ul>
+        <li><strong>في لوحة التحكم:</strong> جرس الإشعارات، مفعّل دائمًا.</li>
+        <li><strong>البريد الإلكتروني:</strong> حدّد ذلك لكل حدث في <strong>My Profile &rarr; Notification settings</strong>.</li>
+        <li><strong>محادثتك الخاصة:</strong> اربط Slack أو Telegram في <strong>My Profile</strong> لتصلك الإشارات والردود وتغييرات الحالة كرسائل مباشرة.</li>
+        <li><strong>قنوات الفريق:</strong> يربط مسؤول مساحة العمل Slack أو Microsoft Teams أو Discord أو Webhook صادرًا في صفحة <strong>Integrations</strong>؛ وتُنشر هناك التعليقات الجديدة والردود والإشارات وتغييرات الحالة. وطلبات Webhook هي طلبات POST موقّعة بصيغة JSON تُرسل إلى خادمك.</li>
+        <li><strong>أدوات تتبع المشكلات:</strong> اربط GitHub Issues أو Jira Cloud أو ClickUp أو Mudeer أو Fareeqy في صفحة <strong>Integrations</strong>. يفتح التعليق مشكلة (أو مهمة)، وتتزامن الحالة والردود في الاتجاهين. راجع <a href="#clickup">ClickUp</a> و<a href="#mudeer">Mudeer</a> أدناه. أما Fareeqy فباتجاه واحد: راجع <a href="#fareeqy">Fareeqy</a>. ويحوّل Sentry الأخطاء إلى دبابيس (pins): راجع <a href="#sentry">Sentry</a>.</li>
+      </ul>
+      <p>تعتمد القنوات التي يمكن لمساحة العمل استخدامها على باقتها.</p>
+
+      <h2 id="clickup">ClickUp</h2>
+      <p>اربط ClickUp لتحويل التعليقات إلى مهام ClickUp وإبقاء الطرفين متزامنين: إغلاق المهمة يجعل التعليق مطبقًا، وجعل التعليق مطبقًا يغلق المهمة، وتنتقل الردود في الاتجاهين.</p>
+
+      <h3>1. الربط</h3>
+      <ol>
+        <li>يفتح مسؤول مساحة العمل <strong>Integrations &rarr; Connections</strong> وينقر <strong>Connect</strong> على بطاقة ClickUp (ضمن <strong>Issue tracking</strong>، بجوار Jira Cloud وGitHub Issues).</li>
+        <li>يفتح ClickUp. سجّل الدخول، واختر مساحة عمل ClickUp (Workspace) الخاصة بك وانقر <strong>Connect Workspace</strong>.</li>
+        <li>بعد العودة إلى PinSay، اختر مساحة عمل ClickUp (إن كانت لديك عدة مساحات)، ثم حدّد متى تُنشأ المهام واحفظ. ويؤكد <strong>Check connection</strong> أن الاتصال يعمل.</li>
+      </ol>
+
+      <h3>2. اختيار القائمة (List) المستهدفة لكل مشروع</h3>
+      <p>افتح <strong>Projects</strong>، ثم افتح مشروعًا &rarr; <strong>Integrations</strong>، فعّل ClickUp واختر <strong>Target ClickUp List</strong> (تظهر بصيغة <code>Space / Folder / List</code>). يمكن للمسؤولين ذلك، وكذلك أي شخص يملك دوره صلاحية <strong>Configure ClickUp per project</strong>. وإلى أن تُختار قائمة، يبقى <strong>Send to ClickUp</strong> معطّلًا في تعليقات ذلك المشروع.</p>
+
+      <h3>3. الإرسال إلى ClickUp أو ربط مهمة موجودة</h3>
+      <ul>
+        <li><strong>Send to ClickUp:</strong> افتح تعليقًا في لوحة التحكم وانقر <strong>Send to ClickUp</strong>. تتضمن المهمة نص التعليق والصفحة والعنصر والبيئة والمؤلف ولقطة الشاشة، ورابطًا يعيد إلى التعليق في PinSay. ثم تظهر على التعليق شارة <code>ClickUp #&lt;id&gt;</code> (وكذلك في الودجت وفي CLI).</li>
+        <li><strong>Link existing task:</strong> انقر <strong>Link existing task</strong> وأدخل معرّف مهمة ClickUp (مثل <code>86b2x9a1c</code>). تتزامن الحالة والردود مع تلك المهمة منذ ذلك الحين، ويبقى عنوانها ووصفها كما هما. ويمكن لعدة تعليقات أن تشترك في مهمة واحدة.</li>
+        <li><strong>تلقائيًا:</strong> بدلًا من <strong>Manual push only</strong> (الافتراضي)، يمكن للاتصال إنشاء المهام <strong>When comment is marked Ready</strong> أو <strong>Immediately on submission</strong>، بشكل منفصل لتقارير الأخطاء وسائر الملاحظات، مع وسوم افتراضية.</li>
+        <li>لا تُرسل التعليقات الخاصة إلى ClickUp أبدًا.</li>
+      </ul>
+
+      <h3>4. مطابقة الحالات</h3>
+      <ul>
+        <li>حالة ClickUp من النوع <em>closed</em> أو <em>done</em> تجعل التعليق <strong>Applied</strong>؛ ونقل المهمة إلى حالة من النوع <em>open</em> يعيد فتح التعليق.</li>
+        <li>وضع علامة <strong>Applied</strong> على التعليق في PinSay (من لوحة التحكم أو الودجت أو CLI أو وكيل ذكاء اصطناعي) ينقل المهمة إلى الحالة المغلقة في القائمة؛ وإعادة فتح التعليق (أو اختيار <strong>Not fixed</strong> في حلقة التحقق) تعيد فتح المهمة.</li>
+        <li>حالات ClickUp الوسيطة لا تغيّر شيئًا افتراضيًا. ضمن <strong>Status mapping</strong> في إعدادات الاتصال يمكنك مطابقة كل حالة في ClickUp بحالة في PinSay، واختيار حالة ClickUp التي تنتقل إليها المهمة عند تمييز التعليق بأنه جاهز أو مطبق.</li>
+      </ul>
+
+      <h3>5. الردود</h3>
+      <p>يُنشر الرد على التعليق في PinSay كتعليق على مهمة ClickUp، ويظهر التعليق على المهمة كرد في PinSay مع الإشارة <em>via ClickUp</em>. وإذا حُذفت المهمة في ClickUp، أو جُعل التعليق خاصًا أو حُذف في PinSay، يُزال الربط وتظهر ملاحظة بذلك.</p>
+
+      <h3>الباقات</h3>
+      <p>مزامنة ClickUp متاحة في الباقات التي تتضمنها (راجع <a href="/pricing/">التسعير</a>). تُحتسب كل مهمة تُنشأ وكل تغيير حالة وكل رد يُرسل إلى ClickUp ضمن عمليات التسليم الشهرية للتكاملات في مساحة العمل؛ أما التحديثات القادمة من ClickUp فلا تُحتسب.</p>
+
+      <h2 id="fareeqy">Fareeqy</h2>
+      <p>اربط <a href="https://fareeqy.com" rel="noopener">Fareeqy</a> (فريقي) لتحويل التعليقات إلى مهام في قوائم المهام في Fareeqy. وهو <strong>تصدير أحادي الاتجاه</strong>: تنتقل المهام ولقطات الشاشة والردود وإجراءات الحالة من PinSay إلى Fareeqy؛ ولا تعود التغييرات التي تُجرى في Fareeqy.</p>
+
+      <h3>قبل البدء</h3>
+      <ul>
+        <li>تحتاج شركتك في Fareeqy إلى باقة <strong>Advanced</strong> أو <strong>Productive</strong>، وإلى تفعيل API الخاص بـ Fareeqy لشركتك (اسأل دعم Fareeqy إن لم يكن مفعّلًا).</li>
+        <li>في Fareeqy، أنشئ مفتاح API للشركة بصلاحية <strong>write</strong> والعمليات <code>projects:read</code> و<code>task_lists:read</code> و<code>tasks:write</code> و<code>comments:write</code>. وأضف <code>files:write</code> لرفع لقطات الشاشة والملاحظات الصوتية. يعرض Fareeqy المفتاح مرة واحدة: انسخه.</li>
+      </ul>
+
+      <h3>1. الربط</h3>
+      <ol>
+        <li>يفتح مسؤول مساحة العمل <strong>Integrations</strong> وينقر <strong>Connect</strong> على بطاقة Fareeqy (ضمن <strong>Issue tracking</strong>).</li>
+        <li>الصق <strong>Company API key</strong> وانقر <strong>Check connection</strong>: يعرض PinSay شركتك في Fareeqy واسم المفتاح وعملياته، ويوضح ما ينقص.</li>
+        <li>اختر المشاريع التي ينطبق عليها، ومتى تُنشأ المهام (<strong>Manual push only</strong> افتراضيًا، أو <strong>When comment is marked Ready</strong> أو <strong>Immediately on submission</strong>، بشكل منفصل لتقارير الأخطاء وسائر الملاحظات)، وإجراءات الحالة، ثم احفظ.</li>
+      </ol>
+
+      <h3>2. اختر المشروع المستهدف وقائمة المهام لكل مشروع</h3>
+      <p>افتح <strong>Projects</strong>، ثم افتح مشروعًا &rarr; <strong>Integrations</strong>، فعّل Fareeqy واختر <strong>Fareeqy project</strong> و<strong>Task list</strong> الخاصة به. يمكن للمسؤولين ذلك، وكذلك أي شخص يملك دوره صلاحية <strong>Configure Fareeqy per project</strong>. وإلى أن يُختار كلاهما، يبقى <strong>Push to Fareeqy</strong> معطّلًا في تعليقات ذلك المشروع.</p>
+
+      <h3>3. الدفع إلى Fareeqy</h3>
+      <ul>
+        <li>افتح تعليقًا في لوحة التحكم وانقر <strong>Push to Fareeqy</strong>. تتضمن المهمة نص التعليق والصفحة والعنصر والبيئة والمؤلف، ورابطًا يعيد إلى التعليق في PinSay. ثم تظهر على التعليق شارة <code>Fareeqy #tsk-&lt;id&gt;</code> (وكذلك في الودجت وفي CLI).</li>
+        <li>تُرفع لقطة الشاشة ولقطة الشاشة المشروحة وأول ملاحظة صوتية إلى ملفات مشروع Fareeqy (بحد أقصى 5 ميغابايت لكل ملف، مع <code>files:write</code>) وتُربط في ملاحظات المهمة. أما الملفات الأكبر فلا تُرفع؛ وتربط الملاحظات حينها بالتعليق في PinSay بدلًا من ذلك.</li>
+        <li>مع خصوصية <strong>Metadata only</strong>، لا تحتوي المهمة على نص التعليق ولا على أي ملفات.</li>
+        <li>التعليقات الخاصة لا تُرسل أبداً إلى Fareeqy. جعل تعليق مرتبط خاصاً، أو حذفه، ينشر ملاحظة أخيرة على المهمة ويزيل الرابط.</li>
+      </ul>
+
+      <h3>4. الردود وإجراءات الحالة</h3>
+      <ul>
+        <li>يُضاف الرد على التعليق في PinSay كتعليق على مهمة Fareeqy.</li>
+        <li>ضمن <strong>Status actions</strong>، يمكن لكل حالة في PinSay أن تنفّذ <strong>Mark task complete</strong> أو <strong>Reopen task</strong> أو <strong>Move task to list…</strong> (قائمة من مشروع Fareeqy نفسه، بالاسم) أو ألا تفعل شيئًا. وتؤدي <strong>Applied</strong> افتراضيًا إلى إكمال المهمة.</li>
+        <li>إذا حُذفت المهمة في Fareeqy، يزيل التحديث التالي الربط وتظهر ملاحظة في PinSay بذلك.</li>
+      </ul>
+
+      <h3>حدود طلبات Fareeqy</h3>
+      <p>يمنح Fareeqy كل شركة عددًا يوميًا من طلبات API (1,000 في Advanced، و10,000 في Productive)، ويُعاد تعيينه عند منتصف ليل الشركة. تعرض بطاقة Fareeqy في <strong>Integrations</strong> تقريبًا عدد الطلبات المتبقية اليوم. وعند بلوغ حد اليوم يوقف PinSay الإرسال إلى Fareeqy مؤقتًا ويستأنفه تلقائيًا بعد إعادة التعيين؛ ولا يُفقد شيء.</p>
+
+      <h3>الباقات</h3>
+      <p>يتوفر تصدير Fareeqy في الباقات التي تتضمنه (راجع <a href="/pricing/">التسعير</a>). تُحتسب كل مهمة تُنشأ وكل ملف يُرفع وكل رد يُرسل وكل إجراء حالة وكل ملاحظة نهائية ضمن عمليات التسليم الشهرية للتكاملات في مساحة العمل. وإذا توقف مفتاح API عن العمل، تطلب البطاقة من مسؤول إعادة الربط بمفتاح جديد.</p>
+
+      <h3 id="fareeqy-members">استيراد الأعضاء</h3>
+      <p>أضف أعضاء مشاريعك في Fareeqy إلى PinSay. يشارك Fareeqy الأعضاء لكل مشروع على حدة فقط، لذا يقرأ PinSay أعضاء كل مشروع Fareeqy اخترته هدفًا في صفحة المشاريع.</p>
+      <ol>
+        <li>في بطاقة Fareeqy المتصلة ضمن <strong>Integrations</strong>، انقر <strong>Members</strong> ثم <strong>Refresh members</strong>. يجلب PinSay أعضاء كل مشروع مستهدف مرة واحدة؛ ولا توجد مزامنة تلقائية.</li>
+        <li>تتم مطابقة الأشخاص بالبريد الإلكتروني. من هو موجود أصلًا في مساحة عملك يظهر بحالة <strong>Linked</strong> (ولا يتغير شيء بالنسبة إليه)، ومن لديه دعوة معلّقة يظهر بحالة <strong>Invite pending</strong>، وبقية الأشخاص بحالة <strong>Ready to invite</strong>.</li>
+        <li>لا أحد مُحدد في البداية: حدد فقط الأشخاص الذين تريدهم، واختر دور PinSay لكل شخص (يُقترح أدنى دور للفريق؛ <strong>Set role for all selected</strong> يعطي كل شخص محدد نفس الدور، ويمكنك تغيير أي منهم)، ثم انقر <strong>Send invites</strong>. يحصل كل شخص على دعوة بالبريد الإلكتروني صالحة لـ 7 أيام وينضم عند قبولها، بحسابه الحالي في PinSay أو حساب جديد.</li>
+      </ol>
+      <p>تُحتسب الدعوات ضمن مقاعد مساحة عملك؛ وإذا لم تتوفر مقاعد كافية فلن تُرسل أي دعوة. يستهلك التحديث طلب API واحدًا من Fareeqy لكل مشروع مستهدف من حصتك اليومية. ولا ينشئ PinSay أي شخص في Fareeqy ولا يعدّله ولا يزيله أبدًا. عرض الأعضاء وتحديثهم يحتاجان صلاحية إعدادات مساحة العمل؛ وإرسال الدعوات يحتاج أيضًا صلاحية دعوة الأعضاء.</p>
+
+      <h2 id="mudeer">Mudeer</h2>
+      <p>اربط <a href="https://www.mudeer.co" rel="noopener">Mudeer</a> (مدير) لتحويل التعليقات إلى مهام Mudeer مع لقطات الشاشة. تعمل المزامنة <strong>في الاتجاهين</strong>: عندما تنتقل مهمة إلى حالة أخرى في Mudeer تتبعها حالة التعليق، وتظهر الردود من أي جانب في الجانب الآخر.</p>
+
+      <h3>قبل البدء</h3>
+      <ul>
+        <li>في Mudeer، افتح <strong>Settings → API</strong> وأنشئ مفتاح API بصلاحية <strong>write</strong>. يعرض Mudeer المفتاح مرة واحدة: انسخه.</li>
+        <li>استخدم إن أمكن مفتاح مستخدم دوره <strong>Owner</strong> أو <strong>Admin</strong> ولديه وصول إلى جميع الفرق: عندها يُعدّ PinSay خطافات Mudeer (webhooks) بنفسه، وهو ما تتطلبه المزامنة ثنائية الاتجاه. أي مفتاح كتابة آخر يظل قادرًا على إرسال المهام؛ وتضيف Webhook يدويًا حينها (الخطوة 1).</li>
+      </ul>
+
+      <h3>1. الربط</h3>
+      <ol>
+        <li>يفتح مسؤول مساحة العمل <strong>Integrations</strong> وينقر <strong>Connect</strong> على بطاقة Mudeer (ضمن <strong>Issue tracking</strong>).</li>
+        <li>الصق <strong>Mudeer API key</strong> وانقر <strong>Check connection</strong>: يعرض PinSay مساحة عمل Mudeer لديك، ومستخدم المفتاح ودوره، ويسمّي أي أدوات Mudeer مفقودة.</li>
+        <li>اختر المشاريع التي ينطبق عليها، ومتى تُنشأ المهام (<strong>Manual</strong> افتراضيًا، أو عند وضع علامة <strong>Ready</strong> على التعليق، أو عند إرساله، بشكل منفصل لتقارير الأخطاء وسائر الملاحظات)، والتسميات الاختيارية، ثم احفظ.</li>
+        <li>إذا تعذّر على PinSay إعداد Webhook، يعرض مربع الحوار رابطًا (URL): في Mudeer افتح <strong>Settings → API → Webhooks</strong>، وأنشئ Webhook بهذا الرابط لجميع الفرق العامة مع الأحداث <strong>Task</strong> و<strong>Comment</strong> و<strong>User</strong>، ثم الصق معرّف Webhook وسرّه في PinSay. وحتى ذلك الحين تذكر البطاقة أن المزامنة ثنائية الاتجاه غير نشطة؛ أما الإرسال فيعمل.</li>
+      </ol>
+
+      <h3>2. اختر الفريق المستهدف لكل مشروع</h3>
+      <p>في تبويب <strong>Integrations</strong> لكل مشروع، فعّل Mudeer واختر <strong>Mudeer team</strong> الذي تذهب إليه المهام الجديدة، واختياريًا مشروعًا من مشاريع Mudeer لذلك الفريق. يمكن للمسؤولين وللأدوار التي تملك صلاحية <strong>Configure Mudeer per project</strong> ذلك في المشاريع التي يحق لهم تعديلها.</p>
+
+      <h3>3. الإرسال إلى Mudeer</h3>
+      <ul>
+        <li>في أحد التعليقات، انقر <strong>Send to Mudeer</strong> (أو دع الأتمتة تفعل ذلك). تتضمن المهمة التعليق وتفاصيل صفحته ورابطًا يعيد إلى PinSay، وتُرفق لقطة شاشة العنصر وأي صور أو ملاحظات صوتية أخرى. ثم تظهر على التعليق شارة <strong>Mudeer #KEY</strong>.</li>
+        <li>لاستخدام مهمة موجودة، انقر <strong>Link existing task</strong> والصق مفتاحها (مثل <code>PIN-12</code>) أو رابطها من Mudeer. ويمكن لعدة تعليقات أن تشترك في مهمة واحدة.</li>
+        <li>لا تُرسل التعليقات الخاصة أبدًا.</li>
+      </ul>
+
+      <h3>4. الحالات والردود</h3>
+      <ul>
+        <li>ضمن <strong>Status mapping</strong>، اختر ما تفعله كل حالة في Mudeer بالتعليق. افتراضيًا، تجعل المهمة المكتملة التعليق <strong>Applied</strong>، وتجعله المهمة الملغاة أو المكررة <strong>Archived</strong>، وتؤدي إعادة المهمة إلى حالة لم تبدأ إلى إعادة فتح التعليق المطبق أو المؤرشف.</li>
+        <li>وضع علامة <strong>Applied</strong> على تعليق في PinSay ينقل المهمة إلى حالة مكتملة؛ وإعادة فتحه تعيد المهمة. ويمكنك أيضًا اختيار حالة لـ <strong>Ready</strong>.</li>
+        <li>تتزامن الردود في الاتجاهين. ويظهر الرد المكتوب في Mudeer داخل PinSay بصيغة “Name (via Mudeer)”.</li>
+        <li>إذا حُذفت المهمة في Mudeer، يزيل PinSay الرابط ويضيف ملاحظة للتعليق.</li>
+      </ul>
+
+      <h3 id="mudeer-members">استيراد الأعضاء</h3>
+      <ol>
+        <li>في بطاقة Mudeer المتصلة، انقر <strong>Members</strong> (أو <strong>Import from Mudeer</strong> في صفحة <strong>Users</strong>) وحدّث القائمة. وتتم مطابقة الأشخاص بالبريد الإلكتروني: <strong>Linked</strong> أو <strong>Invite pending</strong> أو <strong>Ready to invite</strong>؛ ولا يمكن دعوة من هو غير نشط في Mudeer.</li>
+        <li>لا يُحدَّد أحد في البداية: حدّد من تريدهم، واختر دور PinSay لكل منهم، وانقر <strong>Send invites</strong>. يصل كل شخص دعوة بريدية صالحة 7 أيام. وتُحتسب الدعوات ضمن مقاعدك.</li>
+        <li>اختياري: الخيار <strong>Deactivate PinSay members when deactivated in Mudeer</strong> (معطّل افتراضيًا) ينطبق فقط على الأشخاص المستوردين من Mudeer. وما دام معطّلًا، فإن البطاقة تخبرك فقط بمن عُطّل حسابه في Mudeer.</li>
+      </ol>
+      <p>
+        PinSay لا يدعو أبداً، ولا يغيّر، ولا يزيل أي شخص في Mudeer. عرض الأعضاء وتحديثهم يحتاج صلاحية إعدادات مساحة العمل؛ إرسال الدعوات يحتاج أيضاً صلاحية دعوة الأعضاء.
+      </p>
+
+      <h3>الحدود والباقات</h3>
+      <p>يلتزم PinSay بحدود الطلبات في Mudeer؛ وعندما يطلب Mudeer التمهّل يتوقف الإرسال مؤقتًا ويستأنف تلقائيًا، ولا يُفقد شيء. مزامنة Mudeer ثنائية الاتجاه متاحة في الباقات التي تتضمنها (راجع <a href="/pricing/">التسعير</a>)؛ وتُحتسب كل مهمة ورد وتغيير حالة يُرسل ضمن عمليات التسليم الشهرية للتكاملات في مساحة العمل. وإذا توقف مفتاح API عن العمل، تطلب البطاقة من مسؤول إعادة الربط بمفتاح جديد.</p>
+
+      <h2 id="sentry">Sentry</h2>
+      <p>اربط <a href="https://sentry.io" rel="noopener">Sentry</a> لتحويل أخطاء تطبيق الويب لديك إلى دبابيس PinSay تلقائيًا، دبوس واحد لكل مشكلة في Sentry، في الصفحة التي وقع فيها الخطأ. وتتزامن الحالة <strong>في الاتجاهين</strong>: حلّ المشكلة (Resolve) في Sentry يجعل التعليق <strong>Applied</strong>، ووضع علامة Applied على التعليق في PinSay يحلّ المشكلة.</p>
+
+      <h3>قبل البدء</h3>
+      <ul>
+        <li>يعمل مع Sentry Cloud (<code>https://sentry.io</code>) ومع Sentry المستضاف ذاتيًا الذي يمكن الوصول إليه عبر <code>https</code> من الإنترنت. أما Sentry المستضاف ذاتيًا على شبكة خاصة فيمكنه إرسال الأخطاء إلى PinSay، لكن PinSay لا يستطيع الوصول إليه لمزامنة الحالات في الاتجاه المعاكس.</li>
+        <li>تحتاج إلى مالك مؤسسة Sentry أو مديرها لإنشاء <strong>Internal Integration</strong>.</li>
+      </ul>
+
+      <h3>1. الربط</h3>
+      <ol>
+        <li>يفتح مسؤول مساحة العمل <strong>Integrations</strong> وينقر <strong>Connect</strong> على بطاقة Sentry (ضمن <strong>Issue tracking</strong>). يعرض مربع الحوار <strong>PinSay webhook URL</strong>: انسخه.</li>
+        <li>في Sentry، افتح <strong>Settings → Developer Settings → Custom Integrations</strong> وأنشئ <strong>Internal Integration</strong>. الصق رابط PinSay في <strong>Webhook URL</strong>، وفعّل <strong>Alert Rule Action</strong>، وامنحه الصلاحيات <strong>Issue &amp; Event: Read &amp; Write</strong> و<strong>Project: Read</strong> و<strong>Organization: Read</strong>، وضمن <strong>Webhooks</strong> حدّد <strong>issue</strong>. ثم احفظ.</li>
+        <li>انسخ <strong>auth token</strong> الخاص بالتكامل و<strong>Client Secret</strong> إلى PinSay، مع <strong>organization slug</strong> (من رابط Sentry لديك، مثل <code>acme</code> في <code>acme.sentry.io</code>)، ومع عنوان خادمك في حال Sentry المستضاف ذاتيًا. انقر <strong>Check connection</strong>: يعرض PinSay المؤسسة وعدد المشاريع التي يراها.</li>
+        <li>اختر المشاريع التي ينطبق عليها، والأتمتة ومطابقة الحالات (أدناه)، ثم احفظ.</li>
+      </ol>
+
+      <h3>2. اختر مشروع Sentry لكل مشروع PinSay</h3>
+      <p>في تبويب <strong>Integrations</strong> لكل مشروع، فعّل Sentry واختر <strong>Sentry project</strong> الذي تتحول أخطاؤه إلى دبابيس هناك. ويمكنك اختياريًا إدخال <strong>environment</strong> (مثل <code>production</code>): فلا تنشئ دبابيس إلا الأخطاء القادمة من تلك البيئة. يذهب مشروع Sentry واحد إلى مشروع PinSay واحد. ويمكن للمسؤولين وللأدوار التي تملك صلاحية <strong>Configure Sentry per project</strong> ذلك في المشاريع التي يحق لهم تعديلها.</p>
+
+      <h3>3. كيف تُنشأ الدبابيس</h3>
+      <ul>
+        <li>تنشئ مشكلة Sentry جديدة (أو قاعدة تنبيه تستخدم التكامل إجراءً لها) تعليقًا واحدًا، مؤلفه <strong>Sentry</strong>، ومصنّفًا كبلاغ خطأ. ويتضمن نوع الخطأ ورسالته والصفحة وأعلى إطار في مكدس الاستدعاء (stack frame) والإصدار، ويعرض شارة <strong>Sentry WEB-42</strong> تفتح المشكلة.</li>
+        <li>عندما يأتي الخطأ مباشرة بعد نقرة، يثبّت PinSay التعليق على العنصر الذي نُقر عليه (من breadcrumb <code>ui.click</code> في Sentry)؛ وإلا فيكون تعليقًا على مستوى الصفحة.</li>
+        <li>لا تضيف الأحداث اللاحقة لنفس المشكلة تعليقات أبدًا: بل تعدّها الشارة (<strong>Seen 42 times in Sentry</strong>).</li>
+        <li>افتراضيًا لا تنشئ دبابيس إلا الأخطاء (<code>error</code> و<code>fatal</code>)؛ ويمكنك تضمين التحذيرات. تبدأ الدبابيس الجديدة بحالة <strong>New</strong>، أو <strong>Ready</strong> إن اخترت ذلك. ولا تُخزَّن الترويسات ولا ملفات تعريف الارتباط ولا عناوين IP ولا عناوين البريد الإلكتروني ولا الرموز (tokens) أبدًا.</li>
+      </ul>
+
+      <h3>4. الحالات</h3>
+      <ul>
+        <li>حالة resolved في Sentry → <strong>Applied</strong>؛ وحالة ignored أو archived في Sentry → <strong>Archived</strong>؛ وإعادتها إلى unresolved في Sentry → <strong>New</strong> مجددًا. ويضيف كل تغيير ملاحظة إلى التعليق.</li>
+        <li>وضع علامة <strong>Applied</strong> على تعليق في PinSay يحلّ المشكلة (في إصدار التعليق إذا كان له إيداع (commit))؛ ووضع علامة <strong>Archived</strong> يتجاهلها (ويمكنك إيقاف ذلك)؛ وإعادة فتح التعليق تلغي حلّها.</li>
+        <li><strong>Reopen on regression</strong> (مفعّل افتراضيًا): عندما يعود خطأ سبق حلّه، يُعاد فتح التعليق مع ملاحظة تذكر الإصدار.</li>
+        <li>حذف تعليق Sentry يزيل ربطه؛ وإذا تكرر الخطأ يُنشأ دبوس جديد.</li>
+      </ul>
+
+      <h3>الحدود والباقات</h3>
+      <p>تتوفر مزامنة أخطاء Sentry في الباقات التي تتضمنها (راجع <a href="/pricing/">التسعير</a>). يُحتسب كل دبوس جديد ضمن تعليقات مساحة العمل الشهرية؛ وعند بلوغ ذلك الحد لا تُنشأ دبابيس جديدة حتى الشهر التالي، بينما تستمر أعداد مرات الظهور في التحديث. ويُحتسب كل تغيير حالة يُرسل إلى Sentry ضمن عمليات التسليم الشهرية للتكاملات. وإذا توقف auth token عن العمل، تطلب البطاقة من مسؤول إعادة الربط.</p>
+
+      <h2>أين تظهر الإشعارات</h2>
+      <p>كلما وقع حدث على أحد تعليقاتك، يسلّم PinSay إشعارًا داخل التطبيق إلى حسابك، ويظهر في جرس الإشعارات في لوحة التحكم:</p>
+      <ul>
+        <li><code>CommentApplied</code>: مطوّر أو وكيل ذكاء اصطناعي طبّق تعليقك وسجل رابط إيداع.</li>
+        <li><code>CommentReopened</code>: أُعيد فتح تعليق (على سبيل المثال، رُفض أثناء التحقق).</li>
+        <li><code>ReplyAdded</code>: رد زميل آخر أو مساعد ذكاء اصطناعي على تعليقك.</li>
+      </ul>
+      <p>في الودجت، افتح قائمة التعليقات لرؤية أحدث حالة لكل تعليق وردوده؛ ولم تعد توجد قائمة Updates في الودجت.</p>
+
+      <h2>حلقة تحقق المؤلف (👍 / 👎)</h2>
+      <p>عند عرض تعليق مطبق، يرى مؤلفه عناصر تحقق مضمّنة بجوار شارة حالة completed:</p>
+
+      <div class="card-preview">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span class="pill pill-applied">&#x2713; completed</span>
+          <button style="border: 1px solid var(--pf-border); background: #f0fdf4; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: default;">
+            &#x1f44d; Looks right
+          </button>
+          <button style="border: 1px solid var(--pf-border); background: #fef2f2; color: #dc2626; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: default;">
+            &#x1f44e; Not fixed
+          </button>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: var(--pf-muted);">
+          تظهر عناصر التحقق من المؤلف حصريًا لمنشئ التعليق (بما في ذلك حسابات العميل ذات الوصول السريع) على التعليقات في حالة <code>Applied</code>.
+        </p>
+      </div>
+
+      <h3>1. الإبهام لأعلى: "Looks right"</h3>
+      <p>
+        إذا كان التغيير يحل المشكلة بنجاح:
+      </p>
+      <ul>
+        <li>النقر على <strong>👍 Looks right</strong> يستدعي <code>POST /api/comments/{id}/verify</code> مع <code>{ "ok": true }</code>.</li>
+        <li><code>{id}</code> هو المعرّف الداخلي للتعليق (الحقل <code>id</code> في استجابة API)، وليس رقمه (#number).</li>
+        <li>تسجّل الواجهة الخلفية طابعًا زمنيًا <code>verified_at</code> على التعليق.</li>
+        <li>يُسجل رد آلي: <em>"Verified ✓"</em>.</li>
+        <li>تعرض البطاقة بشكل دائم شارة خضراء <span class="pill pill-verified">&#x2713; Verified</span> ليراها جميع الزملاء.</li>
+      </ul>
+
+      <h3>2. الإبهام لأسفل: "Not fixed"</h3>
+      <p>إذا كان الإصلاح ناقصًا، أو تسبب في انحدار (regression)، أو لم يستوفِ المتطلب:</p>
+      <ul>
+        <li>النقر على <strong>👎 Not fixed</strong> يعرض مربع ملاحظة مضمن يطلب: <em>"Explain what is still not fixed…"</em></li>
+        <li>كتابة ملاحظة تشرح ما لم يُصلَح <strong>إلزامية</strong> (حتى 500 حرف).</li>
+        <li>الإرسال يستدعي <code>POST /api/comments/{id}/verify</code> مع <code>{ "ok": false, "note": "..." }</code>.</li>
+        <li>تعيد الواجهة الخلفية حالة التعليق إلى <code>Open</code> وتمسح <code>VerifiedAt</code>.</li>
+        <li>يُضاف رد جديد إلى المناقشة: <em>"Not fixed: &lt;note&gt;"</em>.</li>
+        <li>يُرسَل إشعار <code>CommentReopened</code> تلقائيًا إلى من طبّق التعليق (مثل المطور أو مشغّل الذكاء الاصطناعي)، لتنبيهه إلى إعادة النظر في المهمة.</li>
+      </ul>
+
+      <div class="callout success">
+        <div class="callout-title">دعم الوصول السريع (العميل)</div>
+        <p>حسابات العميل ذات الوصول السريع مقيّدة عادةً من إدارة قائمة المهام المتراكمة (backlog) الخاصة بالمطورين (مثل وضع علامة مكتمل على التعليقات أو أرشفتها أو ضبط أنماط الإيداع). غير أن حلقة تحقق المؤلف هي إجراء دورة الحياة الوحيد الذي يملكه العملاء بحق لملاحظاتهم الخاصة. ويمكن لحسابات الوصول السريع التحقق من الإصلاحات أو رفضها لأي تعليق كتبوه بأنفسهم.</p>
+      </div>
+
+      <h2>ثوابت تعدد المستأجرين &amp; الأمان</h2>
+      <p>تحافظ بنية الإشعارات والتحقق بصرامة على عزل PinSay متعدد المستأجرين:</p>
+      <ul>
+        <li><strong>العزل حسب المستلم:</strong> يتم تصفية الإشعارات بصرامة للمستخدم المسجل دخوله. لا يمكن للمستخدمين داخل نفس المستأجر رؤية إشعارات بعضهم البعض أو تمييزها. محاولة الوصول لإشعار مستخدم آخر تُرجع فورًا <code>404 Not Found</code>.</li>
+        <li><strong>الحذف المتتالي:</strong> يؤدي حذف تعليق إلى الحذف المتتالي تلقائيًا لجميع الإشعارات المرتبطة في PostgreSQL، مما يمنع المراجع المعلقة.</li>
+        <li><strong>التحقق من الملكية:</strong> يمكن لمؤلف التعليق أو مسؤول مساحة العمل فقط استدعاء نقطة نهاية التحقق. وتُرجع محاولات التحقق غير المصرح بها <code>403 Forbidden</code>.</li>
+      </ul>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

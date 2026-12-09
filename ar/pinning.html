@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>تثبيت الودجت (Widget Pinning) — وثائق PinSay</title>
+  <meta name="description" content="ثبّت الودجت على بناء اختبرته باستخدام ?v= و Subresource Integrity — وما الذي يحدث عند حذف بناء مثبَّت.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="تثبيت الودجت (Widget Pinning) — وثائق PinSay">
+  <meta property="og:description" content="ثبّت الودجت على بناء اختبرته باستخدام ?v= و Subresource Integrity — وما الذي يحدث عند حذف بناء مثبَّت.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/pinning.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/pinning.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/pinning.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="تثبيت الودجت (Widget Pinning) — وثائق PinSay">
+  <meta name="twitter:description" content="ثبّت الودجت على بناء اختبرته باستخدام ?v= و Subresource Integrity — وما الذي يحدث عند حذف بناء مثبَّت.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg">
+  <link rel="alternate icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html" class="active" aria-current="page">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../pinning.html" hreflang="en">English</a></p>
+
+      <h1>ثبّت الودجت على بناء اختبرته</h1>
+      <p class="lead">الودجت (widget) نص برمجي تابع لجهة خارجية يعمل في صفحة تتعامل مع مستخدمين حقيقيين. ويجعل التثبيت المتصفح يحمّل — ويتحقق تشفيرياً من — البايتات نفسها التي اختبرتها، بدلاً من أي شيء يخدمه الخادم اليوم.</p>
+
+      <h2>طريقتان لتحميل الودجت</h2>
+      <p>يحمّل الإعداد العادي البناء العائم:</p>
+      <pre dir="ltr"><code>&lt;script src="https://your-server.example/widget.js" defer&gt;&lt;/script&gt;</code></pre>
+      <p>من دون تثبيت، يكون <code>/widget.js</code> أياً كان ما يخدمه الخادم اليوم. يضع الخادم عليه <code>no-cache</code> فتعيد المتصفحات التحقق منه، ويحل كل إصدار جديد للودجت محله في المكان نفسه — فيلتقط موقعك الإصلاحات دون أن تتدخل. وسلوك التحديث التلقائي هذا مريح، وهو الخيار الافتراضي المناسب لمعظم المواقع.</p>
+      <p>يطلب الإعداد المثبَّت بناءً واحداً غير قابل للتغيير ويتحقق من بايتاته:</p>
+      <pre dir="ltr"><code>&lt;script src="https://your-server.example/widget.js?v=&lt;hash&gt;"
+        integrity="sha384-&lt;hash&gt;"
+        crossorigin="anonymous" defer&gt;&lt;/script&gt;</code></pre>
+      <p>يشير <code>?v=</code> إلى بناء واحد معنون بالمحتوى (content-addressed)، والسمة <code>integrity</code> هي تجزئة حقيقية لـ Subresource Integrity (SRI)، والسمة <code>crossorigin="anonymous"</code> مطلوبة كي يتحقق المتصفح من SRI لنص برمجي عبر المصادر المختلفة. وإذا لم تطابق البايتات التجزئة، يرفض المتصفح تنفيذها.</p>
+
+      <h2>ما يكتبه <code>npx @pinsay/cli embed --pin</code></h2>
+      <p>يتبع الخيار <code>--pin</code> الأمر <code>npx @pinsay/cli embed --pin</code> (ما زال تشغيل <code>init --pin</code> يعمل ويعني ضمناً <code>--embed</code>).</p>
+      <p>في إعدادات HTML الثابتة العادية، يسأل <code>npx @pinsay/cli embed --pin</code> الخادم عن البناء الذي يخدمه حالياً (بيانه المنشور <code>/pinsay.version.json</code>)، ثم يكتب الكتلة المثبَّتة في HTML الخاص بك مع تجزئة ذلك البناء وقيمة التكامل <code>sha384</code> المنشورة له:</p>
+      <pre dir="ltr"><code>&lt;!-- pinsay-feedback:start --&gt;
+&lt;script src="https://your-server.example/widget.js?v=9f1c2ab3" integrity="sha384-…" crossorigin="anonymous" defer&gt;&lt;/script&gt;
+&lt;pinsay-feedback project="my-project" server="https://your-server.example" environment="staging"&gt;&lt;/pinsay-feedback&gt;
+&lt;!-- pinsay-feedback:end --&gt;</code></pre>
+      <p>إذا تعذر الوصول إلى بيان الخادم أو لم ينشر تجزئة لـ <code>widget.js</code>، ينتهي <code>embed</code> بخطأ ويطلب منك إعادة التشغيل دون <code>--pin</code> — فهو لا يكتب أبداً وسماً غير مثبَّت وأنت تظنه مثبَّتاً.</p>
+      <p>يدعم Vite التثبيت أيضاً، وإن بدا مختلفاً. فهذه الحزمة التقنية (stack) تبني وسم النص البرمجي في JavaScript بدلاً من كتابة ترميز، لذا يصل التثبيت على هيئة إسناد خصائص على العنصر المُنشأ:</p>
+      <pre dir="ltr"><code>var s = document.createElement('script');
+s.src = '%VITE_PINSAY_SERVER%/widget.js?v=&lt;hash&gt;';
+s.integrity = 'sha384-…';
+s.crossOrigin = 'anonymous';</code></pre>
+      <p>تنبيه إلى الحدود: محمّل السطر الواحد <code>/embed.js</code> يبقى غير مثبَّت — فهو يحمّل دائماً البناء الحالي. وإذا كنت تحتاج إلى إعداد مثبَّت، فاستخدم <code>npx @pinsay/cli@latest embed --pin</code> بدلاً من محمّل السطر الواحد.</p>
+
+      <h2>المقايضة بصراحة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>غير مثبت</th>
+              <th>مُثبّت</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>البايتات المُقدّمة</strong></td>
+              <td>مهما كان ما يقدّمه الخادم اليوم</td>
+              <td>البناء نفسه الذي اختبرته، ويتحقق منه المتصفح عبر SRI</td>
+            </tr>
+            <tr>
+              <td><strong>التحديثات</strong></td>
+              <td>تلقائية، عند النشر التالي للخادم</td>
+              <td>يدوية — عليك إعادة تشغيل <code>npx @pinsay/cli@latest embed --pin</code> (أو <code>init --pin</code>) للانتقال إلى بناء جديد</td>
+            </tr>
+            <tr>
+              <td><strong>التخزين المؤقت</strong></td>
+              <td>إعادة التحقق في كل تحميل (<code>no-cache</code>)</td>
+              <td><code>immutable</code>، مخزّن مؤقتاً لمدة عام</td>
+            </tr>
+            <tr>
+              <td><strong>مناسب لـ</strong></td>
+              <td>معظم المواقع — صفر صيانة</td>
+              <td>المواقع التي يجب أن تتحكم بدقة في بايتات الجهات الخارجية التي تعمل في صفحاتها</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>يتحدّث الوضع غير المثبَّت (unpinned) تلقائياً وهو الخيار الافتراضي المناسب لمعظم المواقع. أما التثبيت (pinning) فيمنحك بايتات دقيقة ومتحقَّقاً منها — مقابل التزامك بنقل التثبيت إلى الإصدار الأحدث بنفسك. والموقع المثبَّت الذي لا يتعهده أحد سيتوقف في النهاية عن تحميل الودجت تماماً (انظر أدناه).</p>
+
+      <h2>ماذا يفعل الخادم بـ <code>?v=</code></h2>
+      <ul>
+        <li><strong><code>?v=stable</code></strong> — بايتات البناء الحالي مع تخزين مؤقت لمدة ساعة. حل وسط: حديث، لكن لا يُعاد التحقق منه في كل تحميل.</li>
+        <li><strong><code>?v=&lt;retained hash&gt;</code></strong> — بناء غير قابل للتغيير ومعنون بالمحتوى، يُقدَّم مع <code>Cache-Control: public, max-age=31536000, immutable</code>.</li>
+        <li><strong>قيمة <code>v</code> غير معروفة أو محذوفة (pruned) أو غير صالحة</strong> — يعيد <code>404</code>، ولا يتراجع أبداً بصمت إلى البايتات الحالية. فالتراجع الصامت سيقدّم بايتات تفشل في فحص SRI الخاص بالتثبيت نفسه؛ أما الخطأ 404 الصريح فيمكن تشخيصه.</li>
+      </ul>
+
+      <h3>عندما يُحذف بناء مثبَّت</h3>
+      <p>تُحفظ البنى السابقة على الخادم (يحتفظ مسار بناء الودجت بأحدث 10 إصدارات)، لذا يستمر التثبيت في العمل عبر نحو عشرة إصدارات للودجت. وعندما يخرج بناؤك المثبَّت أخيراً من المجموعة المحتفَظ بها، يبدأ <code>/widget.js?v=&lt;your hash&gt;</code> بإرجاع <code>404</code> مع تلميح للاسترداد في أحد رؤوس الاستجابة:</p>
+      <pre dir="ltr"><code>HTTP/1.1 404 Not Found
+X-PinSay-Widget-Version-Mismatch: &lt;the server's current build hash&gt;</code></pre>
+      <p>يسمّي الرأس البناء الذي يخدمه الخادم حالياً، فيستطيع العميل الاسترداد: يقرؤه، ثم يعيد تشغيل <code>npx @pinsay/cli@latest embed --pin</code> (أو يحدّث المقتطف يدوياً)، فيصبح الموقع مثبَّتاً على البناء الجديد. وتحمل استجابة 404 الرأس <code>Access-Control-Allow-Origin: *</code> وتتيح قراءة الرأس للنصوص البرمجية تحديداً حتى تتمكن صفحة من مصدر مختلف (cross-origin) من قراءته — ودون ذلك سيبلغ المتصفح عن فشل شبكة مبهم ويصبح الرأس غير قابل للقراءة لدى النوع الوحيد من العملاء الذي يحتاج إليه. وإذا تعذر على الخادم نفسه تحميل بيان إصداراته عند بدء التشغيل، تكون قيمة الرأس <code>unknown</code> بدلاً من ذلك.</p>
+
+      <h2>الاستضافة الذاتية خلف خادم وكيل (proxy): أبعد قواعد التخزين المؤقت عن الطلبات المثبَّتة</h2>
+      <p>يضع أصحاب الاستضافة الذاتية عادةً قاعدة no-cache أمام <code>/widget.js</code> ليتحدث البناء العائم تلقائياً فعلاً. ويجب أن <strong>تستثني تلك القاعدة الطلبات التي تحمل معامل الاستعلام <code>v</code></strong>: فالطلب المثبَّت معنون بالمحتوى وغير قابل للتغيير، وقاعدة no-cache في الخادم الوكيل ستستبدل رأس immutable الممتد عاماً كاملاً الذي اختارته واجهة API. ستبقى البايتات صحيحة — ويظل التثبيت يعمل — لكن فائدة التخزين المؤقت التي وُجد التثبيت لتحقيقها تضيع عند الخادم الوكيل، ولا يبدو في الاستجابة ما يشير إلى خطأ.</p>
+      <p>هذا هو المطابِق (matcher) من ملف <code>Caddyfile</code> الخاص بهذا المشروع نفسه:</p>
+      <pre dir="ltr"><code>@widget {
+    path /widget.js /widget.css /embed.js /skill.md /api/branding
+    not query v=*
+}
+header @widget &gt;Cache-Control "no-cache, must-revalidate"</code></pre>
+      <p>سطر <code>not query v=*</code> أساسي. فهو يتيح لكل من <code>?v=&lt;hash&gt;</code> (غير قابل للتغيير) و<code>?v=stable</code> (ساعة واحدة) الاحتفاظ برؤوس التخزين المؤقت التي ضبطتها واجهة API، بينما يُعاد التحقق من كل عنوان URL للودجت لا يحمل إصداراً. ولاحظ أن <code>?v=</code> الفارغ يطابق <code>query v=*</code> أيضاً، فهو مستثنى من القاعدة كذلك ويصل إلى واجهة API — التي تعامله كتجزئة غير معروفة: 404 مع رأس عدم تطابق الإصدار. فالتثبيت الفارغ تثبيت معطوب، وليس &ldquo;بلا تثبيت&rdquo;.</p>
+
+      <div class="callout warning">
+        <div class="callout-title">التثبيت التزام</div>
+        <p>يعني التثبيت أنك قررت أن بناءً بعينه من الودجت هو الذي يعمل عليه موقعك. ولا شيء ينقله إلى الأمام سواك — أعد تشغيل <code>npx @pinsay/cli@latest embed --pin</code> لاعتماد بناء أحدث مع إيداع (commit) ملف HTML المعدَّل، أو احذف سمات <code>?v=</code> و integrity و crossorigin للعودة إلى البناء العائم.</p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

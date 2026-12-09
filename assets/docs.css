@@ -369,3 +369,5 @@ footer .wrap { max-inline-size: var(--pf-max); }
 
   .content { padding: var(--s-6) var(--s-4) var(--s-7); }
 }
+
+.lang-switch { margin-block: 0 var(--s-3, 12px); font-size: 14px; }

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>التوثيق — PinSay</title>
+  <meta name="description" content="وثائق PinSay: تثبيت الودجت، ومفاتيح API، وإعدادات المشروع، ودعوات مساحة العمل." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="التوثيق — PinSay">
+  <meta property="og:description" content="وثائق PinSay: تثبيت الودجت، ومفاتيح API، وإعدادات المشروع، ودعوات مساحة العمل.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/index.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، وقل ما تريد، وكيلك ينفّذه — انقر على أي عنصر، وقل ما يجب تغييره، وسيطبّق وكيل الذكاء الاصطناعي لديك ذلك.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="التوثيق — PinSay">
+  <meta name="twitter:description" content="وثائق PinSay: تثبيت الودجت، ومفاتيح API، وإعدادات المشروع، ودعوات مساحة العمل.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، وقل ما تريد، وكيلك ينفّذه — انقر على أي عنصر، وقل ما يجب تغييره، وسيطبّق وكيل الذكاء الاصطناعي لديك ذلك.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-rtl.css" />
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html" class="active">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../index.html" hreflang="en">English</a></p>
+
+      <h1>توثيق PinSay</h1>
+      <p class="lead">كل ما يلزم لتثبيت PinSay في تطبيق، وربطه بوكيل البرمجة بالذكاء الاصطناعي لديك، وتشغيله لفريق.</p>
+
+      <!-- Rendered from pages.json rather than hard-coded. Every feature that ships a docs page
+           also adds its entry there, so
+           driving the index off the same file is what keeps this list from going stale the first
+           time someone adds a page and forgets to edit two places. -->
+      <div id="docs-index">
+        <p class="note">جاري التحميل&hellip;</p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script>
+    (async function () {
+      const mount = document.getElementById('docs-index');
+      try {
+        const res = await fetch('pages.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const { pages } = await res.json();
+        if (!Array.isArray(pages) || pages.length === 0) throw new Error('no pages listed');
+
+        // Group by the `nav` field, preserving the order sections first appear in the file so the
+        // getting-started material stays at the top without needing a separate ordering key.
+        const groups = new Map();
+        for (const page of pages) {
+          const section = page.nav || 'Guides';
+          if (!groups.has(section)) groups.set(section, []);
+          groups.get(section).push(page);
+        }
+
+        mount.textContent = '';
+        for (const [section, items] of groups) {
+          const h2 = document.createElement('h2');
+          h2.textContent = section;
+          mount.appendChild(h2);
+
+          const list = document.createElement('div');
+          list.className = 'doc-list';
+          for (const page of items) {
+            const a = document.createElement('a');
+            // A root-level entry ("/" or "/data.html") is linked relative to /docs/.
+            a.href = page.file.startsWith('/')
+              ? '../..' + (page.file === '/' ? '/index.html' : page.file)
+              : page.file;
+            const title = document.createElement('strong');
+            title.textContent = page.title;
+            const summary = document.createElement('span');
+            summary.textContent = page.summary || '';
+            a.append(title, summary);
+            list.appendChild(a);
+          }
+          mount.appendChild(list);
+        }
+      } catch (err) {
+        // Never leave the reader staring at "Loading…" — say what broke and still give them a way
+        // in. The four pages below are the ones that exist today.
+        mount.innerHTML =
+          '<p class="note">تعذّر تحميل فهرس الوثائق (' + String(err.message) + ').</p>' +
+          '<div class="doc-list">' +
+          '<a href="install.html"><strong>Install</strong><span>Add PinSay to your app.</span></a>' +
+          '<a href="api-keys.html"><strong>API Keys</strong><span>Find, rotate and secure your key.</span></a>' +
+          '<a href="project-settings.html"><strong>Project Settings</strong><span>Allowed origins and environment URLs.</span></a>' +
+          '<a href="workspaces.html"><strong>Workspaces</strong><span>Invitations and workspace setup.</span></a>' +
+          '</div>';
+      }
+    })();
+  </script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
