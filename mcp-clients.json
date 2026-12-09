@@ -10,8 +10,7 @@
         "date": "2026-11-14",
         "version": "2.1.322",
         "os": "macOS",
-        "auth": "OAuth",
-        "report": "QA mcp-other"
+        "auth": "OAuth"
       },
       "blockedReason": null,
       "vendorDocs": "https://docs.claude.com/en/docs/claude-code/mcp",
@@ -54,8 +53,7 @@
         "date": "2026-11-13",
         "version": "web",
         "os": "web",
-        "auth": "OAuth",
-        "report": "QA P2.7"
+        "auth": "OAuth"
       },
       "blockedReason": null,
       "vendorDocs": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
@@ -98,8 +96,7 @@
         "date": "2026-11-14",
         "version": "1.19.5",
         "os": "macOS",
-        "auth": "OAuth",
-        "report": "QA mcp-other"
+        "auth": "OAuth"
       },
       "blockedReason": null,
       "vendorDocs": "https://opencode.ai/docs/mcp-servers",
@@ -215,8 +212,7 @@
         "date": "2026-11-14",
         "version": "CLI 1.5.9",
         "os": "macOS",
-        "auth": "OAuth",
-        "report": "QA mcp-other"
+        "auth": "OAuth"
       },
       "blockedReason": null,
       "vendorDocs": "https://antigravity.google/docs/mcp",
@@ -259,8 +255,7 @@
         "date": "2026-11-14",
         "version": "0.166.0",
         "os": "macOS",
-        "auth": "OAuth",
-        "report": "QA mcp-other"
+        "auth": "OAuth"
       },
       "blockedReason": null,
       "vendorDocs": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
