@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>مرجع init — وثائق PinSay</title>
+  <meta name="description" content="رحلة init، والملفات التي تكتبها، والمشاركة، وembed/remove/status/open، ووضع CI، والخيارات ورموز الخروج." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="مرجع init — وثائق PinSay">
+  <meta property="og:description" content="رحلة init، والملفات التي تكتبها، والمشاركة، وembed/remove/status/open، ووضع CI، والخيارات ورموز الخروج.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/init-reference.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/init-reference.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/init-reference.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، وكيل الذكاء الاصطناعي لديك يطبّقه.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="مرجع init — وثائق PinSay">
+  <meta name="twitter:description" content="رحلة init، والملفات التي تكتبها، والمشاركة، وembed/remove/status/open، ووضع CI، والخيارات ورموز الخروج.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، وكيل الذكاء الاصطناعي لديك يطبّقه.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-rtl.css" />
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html" class="active" aria-current="page">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../init-reference.html" hreflang="en">English</a></p>
+
+      <h1>مرجع init</h1>
+      <p class="lead">رحلة التهيئة، والملفات التي تكتبها، والمشاركة، وembed/remove/status/open، ووضع CI، والخيارات (flags) ورموز الخروج.</p>
+
+      <h2>أمر التهيئة</h2>
+      <p>شغّل أمر التهيئة من المجلد الجذر لمستودع (repository) مشروعك:</p>
+      <pre dir="ltr"><code>npx -y @pinsay/cli@latest init</code></pre>
+      <p>هل تفضّل الأوامر المختصرة؟ ثبّت الأداة مرة واحدة باستخدام <code>npm i -g @pinsay/cli</code> فيصبح كل <code>npx @pinsay/cli &lt;command&gt;</code> في هذه الصفحة ببساطة <code>pinsay &lt;command&gt;</code>.</p>
+      <p>التشغيل دون خيارات يبدأ مساعد إعداد تفاعليًا يوثّق جلستك، ويربط مشروعًا أو ينشئه، ويكتشف أداة الذكاء الاصطناعي لديك، ويهيّئ المستودع لإضافة Chrome (أو يضمّن الودجت (widget) عند استخدام <code>--embed</code>)، ويثبّت مهارات وكيل الذكاء الاصطناعي.</p>
+
+      <h2>جولة في المطالبات التفاعلية</h2>
+      <p>
+        تشغيل <code>init</code> يرشدك خلال إعداد مبسط يسأل فقط عما لا يمكن تحديده تلقائيًا:
+      </p>
+      <ol>
+        <li><strong>سطر الترحيب</strong>: يرحب بك CLI بالسطر <code>PinSay setup · &lt;folder name&gt;</code>.</li>
+        <li><strong>تسجيل الدخول</strong>: إذا لم تكن لديك جلسة نشطة، يفتح CLI متصفحك فورًا للموافقة على تسجيل الدخول (أو للصق مفتاح API في حقل إدخال مخفي إذا استخدمت <code>--key</code> دون قيمة). وبمجرد الموافقة يُحفظ المفتاح تلقائيًا.</li>
+        <li><strong>اختيار المشروع</strong>: يجلب CLI مشاريع مساحة العمل. يمكن لمسؤولي مساحة العمل اختيار مشروع موجود أو تحديد <code>＋ Create a new project…</code> (مع مفتاح (slug) يُقترح تلقائيًا). ويختار أعضاء مساحة العمل من المشاريع الموجودة. أما حسابات الوصول السريع فلا يمكنها ربط المستودعات، ويُطلب منها تسجيل الدخول بحساب كامل.</li>
+        <li><strong>اختيار أداة الذكاء الاصطناعي</strong>: يكتشف CLI أدوات البرمجة بالذكاء الاصطناعي تلقائيًا من علامات المستودع (مثل <code>.claude/</code>، <code>CLAUDE.md</code>، <code>.cursor/</code>، <code>.windsurf/</code>، <code>.opencode/</code>، <code>.gemini/</code>). وإذا اكتُشفت أداة واحدة فقط فتُستخدم تلقائيًا دون سؤال. وإذا لم تُكتشف أي أداة أو اكتُشفت عدة أدوات، تظهر قائمة اختيار تفاعلية تتيح لك اختيارها أو تبديلها.</li>
+        <li><strong>مشاركة أسماء أطر العمل؟</strong>: قبل كتابة أي تغييرات، يطلب CLI موافقتك:<pre dir="ltr"><code> ? Share your project's framework names with PinSay?  (Y/n)
+   Only names like react, vite, dotnet and your AI tool, plus a "setup done" signal.
+   Never your code or your files.</code></pre>
+          Pressing <kbd>Enter</kbd> or <kbd>y</kbd> chooses Yes; pressing <kbd>n</kbd> chooses No with a single keypress.
+        </li>
+        <li><strong>الخطة والتأكيد</strong>: يطبع CLI خطة موجزة تلخص المشروع، والحساب وموقع تخزين المفتاح، وطريقة تسليم الودجت (إضافة Chrome افتراضيًا)، والمهارات، والملفات التي ستُنشأ، وما سيُشارك. ثم يسأل:<pre dir="ltr"><code> ? Go ahead?  (Y/n)</code></pre>
+          Nothing is written or sent until you confirm with <kbd>Enter</kbd> or <kbd>y</kbd>. Pressing <kbd>n</kbd> cancels immediately without touching any files.
+        </li>
+        <li><strong>التقدم &amp; الفحص السريع</strong>: يعرض سطر تقدم واحد يُحدَّث في مكانه تنفيذ الإعداد في ثوانٍ. ويعمل الفحص السريع بصمت في النهاية ولا يطبع تحذيرات أو أخطاء إلا إذا فشل أي فحص؛ وإلا فإنه يؤكد: <code>✔ Everything checks out.</code></li>
+        <li><strong>خطوة تالية واحدة</strong>: ينتهي الإعداد بسطر <code>Next:</code> مميز واحد يشير إلى الإجراء التالي (مثل فتح رابط الإضافة في Chrome Web Store).</li>
+      </ol>
+
+      <h2>ما يكتبه الأمر في مستودعك</h2>
+      <p>يؤدي تشغيل <code>init</code> إلى كتابة الملفات التالية وإخفائها جميعًا عن git: مع مسار إضافة Chrome يبقى <code>git status</code> نظيفًا؛ أما التضمين باستخدام <code>--embed</code> فيجعل تعديل الودجت يظهر في <code>git status</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>مسار الملف</th>
+              <th>الغرض والمحتويات</th>
+              <th>حالة Git</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.pinsay/config.json</code></td>
+              <td>يخزن مفتاح المشروع، واختيار أداة الذكاء الاصطناعي، وطريقة التسليم، وإصدار CLI.</td>
+              <td>مخفي (أودعه باستخدام <code>git add -f</code> لمشاركته مع فريقك)</td>
+            </tr>
+            <tr>
+              <td><code>.pinsay/credentials.env</code></td>
+              <td>يحتوي على <code>PINSAY_API_KEY=pnsy_...</code> الشخصي افتراضيًا، مكتوب بأذونات مقيدة (<code>0600</code>).</td>
+              <td><strong>مخفي</strong> (لا تودعه أبدًا)</td>
+            </tr>
+            <tr>
+              <td><code>.pinsay/stack.json</code></td>
+              <td>يسجّل رموز الواجهة الأمامية والخلفية وأداة الذكاء الاصطناعي المكتشفة من <code>package.json</code>. ويبقى محليًا على جهازك.</td>
+              <td>مخفي (أودعه باستخدام <code>git add -f</code> لمشاركته مع فريقك)</td>
+            </tr>
+            <tr>
+              <td><code>.git/info/exclude</code></td>
+              <td>قائمة التجاهل الخاصة بنسختك المستنسخة (clone) من المستودع، ولا تُودَع أبدًا. يحتفظ PinSay هناك بكتلة موسومة تخفي <code>.pinsay/</code> وملفات المهارات. ولا يُمَس ملف <code>.gitignore</code> الخاص بك.</td>
+              <td>لا يُودَع أبدًا</td>
+            </tr>
+            <tr>
+              <td><code>.pinsay/.gitignore</code></td>
+              <td>يتجاهل مجلد <code>.pinsay/</code> ونفسه.</td>
+              <td>مخفي</td>
+            </tr>
+            <tr>
+              <td>مجلد المهارات</td>
+              <td>يثبّت مهارات وكيل الذكاء الاصطناعي (مثل <code>pinsay-init</code> ومهارات معالجة الملاحظات) في مجلد المهارات في محررك (مثل <code>.claude/skills/</code> أو ما يعادله في أداتك).</td>
+              <td>مخفي</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>تسليم الودجت: إضافة Chrome افتراضيًا، والتضمين عند الرغبة</h2>
+      <p>افتراضيًا، يهيّئ <code>npx @pinsay/cli init</code> مستودعك لاستخدام <strong>إضافة PinSay لمتصفح Chrome</strong>: يفحص المراجعون أي صفحة ويعلّقون عليها دون تغيير كود تطبيقك، ويُسجَّل <code>"delivery": "extension"</code> في <code>.pinsay/config.json</code>.</p>
+      <p>إذا كنت تريد تضمين سكربت الودجت وعنصره مباشرة في الكود المصدري لتطبيقك، شغّل:</p>
+      <pre dir="ltr"><code>npx @pinsay/cli embed</code></pre>
+      <p>
+        يمكنك أيضًا التهيئة والتضمين في خطوة واحدة عن طريق تشغيل <code>npx @pinsay/cli init --embed</code>.
+      </p>
+
+      <h3>التضمين الحتمي (Vite و HTML ثابت)</h3>
+      <p>عند تشغيل <code>embed</code> (أو <code>init --embed</code>)، يحقن CLI الودجت تلقائيًا وبطريقة متماثلة (idempotent) في حزم التقنيات (stacks) المدعومة:</p>
+      <ul>
+        <li><strong>Vite</strong>: يحقن مقتطف سكربت محميًا في <code>index.html</code> يقرأ من العناصر النائبة <code>%VITE_PINSAY_*%</code>، ويضبط <code>VITE_PINSAY_SERVER</code> و<code>VITE_PINSAY_PROJECT</code> في ملفي <code>.env.development</code> / <code>.env.local</code> (مع قيم فارغة بديلة في <code>.env.example</code>). وإعادة تشغيل <code>embed</code> تستبدل الكتلة بشكل نظيف بدلًا من تكرارها.</li>
+        <li><strong>HTML ثابت</strong>: يحقن الوسم <code>&lt;script src=".../widget.js" defer&gt;&lt;/script&gt;</code> والعنصر <code>&lt;pinsay-feedback ...&gt;</code> مباشرة قبل وسم الإغلاق <code>&lt;/body&gt;</code> في ملف <code>index.html</code> (أو الملف الذي تمرره إلى <code>--html</code>).</li>
+      </ul>
+
+      <h3>التسليم إلى وكيلك لـ Next.js وAngular وCRA والمستودعات الأحادية (monorepos)</h3>
+      <p>بالنسبة إلى الأطر ذات تخطيطات الجذر المخصصة (Next.js App/Pages Router وAngular وCreate React App والمستودعات الأحادية)، لا يُؤتمت الحقن المباشر للنص. وبدلًا من ذلك، يعرض عليك تشغيل <code>embed</code> تسليم المهمة إلى أداة الذكاء الاصطناعي:</p>
+      <pre dir="ltr"><code>Next: in claude-code, run /pinsay-init to add the widget.</code></pre>
+      <p>تهيئتك مخزنة بالفعل في <code>.pinsay/config.json</code>. ويركّب وكيل الذكاء الاصطناعي لديك الودجت بأمان باتباع الأنماط الأصلية لإطار العمل لديك ودورة حياة المكوّنات فيه.</p>
+
+      <h2>الوضع غير التفاعلي (CI والإعداد الآلي)</h2>
+      <p>لتشغيل <code>init</code> دون مطالبات تفاعلية (لمسارات CI، أو تهيئة حاويات التطوير، أو سكربتات الإعداد الآلي)، مرّر <code>--yes</code> (أو <code>-y</code>). عند استخدام <code>--yes</code> يكون مفتاح API مطلوبًا (<code>--key</code> أو <code>PINSAY_API_KEY</code> أو مفتاح محفوظ مسبقًا)، وينبغي أن تحدد <code>--project &lt;key&gt;</code> (أو <code>--create &lt;name&gt;</code> للمسؤولين).</p>
+      <pre dir="ltr"><code>npx -y @pinsay/cli@latest init \
+  --yes \
+  --key "$PINSAY_API_KEY" \
+  --project my-web-app \
+  --tool claude-code</code></pre>
+      <p><strong>المشاركة في وضع CI:</strong> بلا طرفية (terminal)، تكون مشاركة حزمة التقنيات افتراضيًا <strong>Yes</strong> (مشاركة أسماء أطر العمل وأداة الذكاء الاصطناعي). وإذا كنت لا تريد مشاركة أي شيء عن مشروعك سوى إشارة "setup done" المجردة، فمرّر <code>--no-share-stack</code>.</p>
+      <p>إضافة <code>--json</code> تُخرج JSON منظمًا يحتوي على تفاصيل الإعداد، وتستلزم <code>--yes</code> تلقائيًا.</p>
+
+      <h2>مرجع خيارات CLI</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الخيار</th>
+              <th>الوصف</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--embed</code></td>
+              <td>يضمّن ودجت الملاحظات مباشرة في HTML التطبيق وإعدادات التطوير.</td>
+            </tr>
+            <tr>
+              <td><code>--share-stack</code></td>
+              <td>يوافق على مشاركة أسماء أطر العمل المكتشفة، واسم أداة الذكاء الاصطناعي، وأحداث الاستخدام مع PinSay.</td>
+            </tr>
+            <tr>
+              <td><code>--no-share-stack</code></td>
+              <td>يرفض مشاركة أسماء أطر العمل أو اسم أداة الذكاء الاصطناعي أو أحداث الاستخدام (ويرسل فقط إشارة "setup done" المجردة).</td>
+            </tr>
+            <tr>
+              <td><code>--dry-run</code></td>
+              <td>يحاكي التهيئة ويعرض الإجراءات المخطط لها ثم يخرج دون كتابة ملفات أو فتح متصفحات أو إجراء أي تغييرات عبر الشبكة.</td>
+            </tr>
+            <tr>
+              <td><code>--no-color</code></td>
+              <td>يعطّل ألوان ANSI ورموز التنسيق في الطرفية.</td>
+            </tr>
+            <tr>
+              <td><code>--key &lt;key&gt;</code></td>
+              <td>مفتاح API الخاص بك في PinSay (<code>pnsy_...</code>). إذا مررته دون قيمة تفاعليًا، سيطالب بإدخال مخفي.</td>
+            </tr>
+            <tr>
+              <td><code>--project &lt;key&gt;</code></td>
+              <td>مفتاح المشروع الذي يُربط به هذا المستودع.</td>
+            </tr>
+            <tr>
+              <td><code>--create &lt;name&gt;</code></td>
+              <td>ينشئ مشروعًا جديدًا بالاسم المحدد (للمسؤولين فقط).</td>
+            </tr>
+            <tr>
+              <td><code>--tool &lt;tool&gt;</code></td>
+              <td>أداة الذكاء الاصطناعي التي تُثبَّت المهارات لها (<code>claude-code</code>، <code>cursor</code>، <code>windsurf</code>، <code>opencode</code>، <code>antigravity</code>، <code>other</code>).</td>
+            </tr>
+            <tr>
+              <td><code>--skills-dir &lt;path&gt;</code></td>
+              <td>مجلد هدف مخصص لمهارات وكيل الذكاء الاصطناعي.</td>
+            </tr>
+            <tr>
+              <td><code>--html &lt;path&gt;</code></td>
+              <td>مسار ملف HTML المستهدف للحقن الثابت (الافتراضي <code>index.html</code>؛ ويستلزم <code>--embed</code>).</td>
+            </tr>
+            <tr>
+              <td><code>--pin</code></td>
+              <td>يثبّت الودجت على بناء الخادم الحالي مع التحقق من تجزئة SRI (ويستلزم <code>--embed</code>).</td>
+            </tr>
+            <tr>
+              <td><code>--no-skills</code></td>
+              <td>يتخطى تثبيت مهارات وكيل الذكاء الاصطناعي.</td>
+            </tr>
+            <tr>
+              <td><code>-y, --yes</code></td>
+              <td>وضع غير تفاعلي. يفشل فورًا إذا كانت المدخلات المطلوبة مفقودة.</td>
+            </tr>
+            <tr>
+              <td><code>--json</code></td>
+              <td>يُخرج النتائج بتنسيق JSON ويعطّل المطالبات التفاعلية (ويستلزم <code>--yes</code>).</td>
+            </tr>
+            <tr>
+              <td><code>-h, --help</code></td>
+              <td>يعرض توثيق الاستخدام وملخصات الأعلام.</td>
+            </tr>
+            <tr>
+              <td><code>--delivery &lt;mode&gt;</code></td>
+              <td><em>(قديم، لا يزال مقبولاً)</em> <code>extension</code> (افتراضي) أو <code>embed</code>.</td>
+            </tr>
+            <tr>
+              <td><code>--no-inject</code></td>
+              <td><em>(قديم، لا يزال مقبولاً)</em> السلوك الافتراضي؛ لا يتم تعديل الكود ما لم يُطلب <code>--embed</code>.</td>
+            </tr>
+            <tr>
+              <td><code>--scope &lt;scope&gt;</code></td>
+              <td><em>(قديم، لا يزال مقبولاً)</em> <code>repo</code>، الموقع الوحيد.</td>
+            </tr>
+            <tr>
+              <td><code>--local-credentials</code></td>
+              <td><em>(قديم، لا يزال مقبولاً)</em> السلوك الافتراضي؛ بيانات الاعتماد مخزنة في ملف المستودع.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>رموز الخروج</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الرمز</th>
+              <th>الحالة</th>
+              <th>المعنى &amp; السبب المعتاد</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0</code></td>
+              <td>نجاح</td>
+              <td>اكتمل الإعداد بنجاح؛ وكُتبت التهيئة والمهارات على القرص.</td>
+            </tr>
+            <tr>
+              <td><code>1</code></td>
+              <td>خطأ عام</td>
+              <td>فشل غير متوقع أثناء التشغيل أو خطأ داخلي.</td>
+            </tr>
+            <tr>
+              <td><code>2</code></td>
+              <td>استخدام غير صالح</td>
+              <td>أمر غير معروف، أو خيار غير صالح، أو مساحة عمل موقوفة مؤقتًا (HTTP 423)، أو تهيئة مطلوبة مفقودة.</td>
+            </tr>
+            <tr>
+              <td><code>3</code></td>
+              <td>فشل المصادقة</td>
+              <td>مفتاح API غير صالح أو مُلغى، أو يفتقر الحساب الموثَّق إلى أذونات المشروع (مثل حساب الوصول السريع).</td>
+            </tr>
+            <tr>
+              <td><code>4</code></td>
+              <td>الشبكة / الخادم</td>
+              <td>تعذّر الوصول إلى PinSay (انقطاع الاتصال، أو فشل DNS أو انتهاء المهلة، أو مشكلة في الخادم HTTP 5xx).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>تضمين الودجت: <code>embed</code></h2>
+      <p>
+        يضيف الأمر <code>embed</code> أداة الملاحظات مباشرة إلى تطبيقك دون إعادة تشغيل إعداد المشروع بالكامل:
+      </p>
+      <pre dir="ltr"><code>npx @pinsay/cli embed [--html &lt;file&gt;] [--pin] [--path &lt;app&gt;] [--project &lt;key&gt;] [--dry-run] [--yes] [--json]</code></pre>
+      <p>يقرأ المشروع من <code>.pinsay/config.json</code> (أو من <code>--project</code>) ولا يتطلب تسجيل دخول. يعرض الملفات التي سيغيّرها ويسأل <code>Go ahead?</code> أولًا (ويتخطى <code>--yes</code> هذا السؤال). بالنسبة إلى Vite أو HTML الثابت، يحدّث الملفات مباشرة ويسجّل <code>delivery: "embed"</code> في ملف التهيئة. وبالنسبة إلى حزم التقنيات الأخرى، يقدّم تعليمات لتشغيل <code>/pinsay-init</code> مع وكيل الذكاء الاصطناعي لديك.</p>
+
+      <h2>إزالة PinSay من المستودع: <code>remove</code></h2>
+      <p>لإزالة تهيئة PinSay وملفات المهارات والكود المضمَّن بالكامل من المستودع الحالي:</p>
+      <pre dir="ltr"><code>npx @pinsay/cli remove [--dry-run] [--yes] [--json]</code></pre>
+      <p>يحذف <code>remove</code> المجلد <code>.pinsay/</code>، وملفات مهارات PinSay المثبتة، وكتل الاستبعاد من <code>.git/info/exclude</code>، ومقتطفات الودجت المحقونة من ملفات HTML وملفات بيئة التطوير. ويطلب تأكيدًا والخيار الافتراضي <strong>No</strong> (استخدم <code>--yes</code> في البيئات الآلية). ويعمل دون اتصال ولا يؤثر في التعليقات الموجودة على الخادم.</p>
+
+      <h2>فحص الحالة: <code>status</code></h2>
+      <p>
+        يؤدي تشغيل <code>status</code> بدون وسيطات إلى عرض نظرة عامة سريعة على جلستك المصادق عليها، المشروع المتصل، والتعليقات قيد الانتظار:
+      </p>
+      <pre dir="ltr"><code>npx @pinsay/cli status</code></pre>
+      <p>
+        مثال على المخرجات:
+      </p>
+      <pre dir="ltr"><code>  Signed in   Jane Doe (jane@example.com) · key from this repo
+  Project     My App (my-app)
+  Pending     3 comments to apply → npx @pinsay/cli apply</code></pre>
+      <p>
+        (ملاحظة: <code>status &lt;number&gt; &lt;state&gt;</code> و <code>status --deployed [sha]</code> لإدارة حالات التعليقات وعلامات نشر CI.)
+      </p>
+
+      <h2>فتح لوحة التحكم: <code>open</code></h2>
+      <p>
+        انتقل مباشرة إلى تعليقات مشروعك في لوحة تحكم PinSay على الويب:
+      </p>
+      <pre dir="ltr"><code>npx @pinsay/cli open [--project &lt;key&gt;] [--print]</code></pre>
+      <p>يطلق <code>open</code> المتصفح الافتراضي في نظامك مباشرة على العنوان <code>&lt;dashboard URL&gt;/comments?project=&lt;key&gt;</code> دون أي طلبات شبكة. مرّر <code>--print</code> لطباعة عنوان URL الهدف دون تشغيل المتصفح.</p>
+
+      <h2>إدارة بيانات الاعتماد: <code>login</code> &amp; <code>logout</code></h2>
+      <p>تُحفظ بيانات الاعتماد في المستودع فقط. شغّل <code>npx @pinsay/cli login</code> داخل كل مستودع لتسجيل الدخول إليه، و<code>npx @pinsay/cli logout</code> لإزالة مفتاحه. أما المفتاح العام على مستوى الجهاز الذي حفظه إصدار أقدم فيحذفه الأمر <code>npx @pinsay/cli update</code>.</p>
+
+      <h2>إبقاء مهارات الذكاء الاصطناعي محدّثة</h2>
+      <p>ينسخ <code>init</code> مهارات الذكاء الاصطناعي إلى مستودعك، حيث تبقى كما كانت تمامًا يوم تثبيتها. بينما يواصل الخادم التغيّر. فملف مهارة ثُبّت قبل أشهر هو نص جامد يصف واجهة API تغيّرت منذ ذلك الحين &mdash; ولا يبدو فيه شيء خاطئ، وهذا بالتحديد ما يجعله مكلفًا.</p>
+      <p>
+        تحمل كل مهارة ونص برمجي مخدوم ختم إصدار، لذا يمكن مقارنة نسختك المثبتة مع
+        الخادم:
+      </p>
+      <ul>
+        <li><code>npx -y @pinsay/cli@latest doctor</code> يبلغ عن تحذير <code>stale</code> يسمي كل ملف متأخر.</li>
+        <li><code>npx -y @pinsay/cli@latest update --check</code> يسرد ما سيتغير ولا يكتب شيئاً.</li>
+        <li><code>npx -y @pinsay/cli@latest update</code> يحدثها في مكانها، مع الحفاظ على روابط <code>.agents/</code> الرمزية.</li>
+      </ul>
+      <p>المهارة القديمة (stale) تحذير وليست خطأً أبدًا &mdash; فهي لا تزال تعمل، لكنها متأخرة فقط. ولا يُحدَّث شيء بصمت: التحديث دائمًا بطلب منك.</p>
+      <p class="note">
+        الاستضافة الذاتية: يعتمد الختم افتراضياً على إصدار بناء واجهة برمجة التطبيقات (API)، لذا كل نشر يحركه. عيّن
+        <code>PinSay__SkillVersion</code> لإبطال النسخ المثبتة بعد تعديل نص المهارة دون
+        شحن كود جديد.
+      </p>
+
+      <h2>استكشاف الأخطاء وإصلاحها &amp; المزالق الشائعة</h2>
+      <ul>
+        <li><strong>مفتاح API غير صالح (رمز الخروج 3)</strong>: تحقق من أنك نسخت مفتاح API كاملًا من صفحة ملفك الشخصي وأنه لم يُعَد توليده. وإذا أعدت توليد مفتاحك في لوحة تحكم الويب، فقد أُبطل المفتاح السابق فورًا.</li>
+        <li><strong>لا يمكن لهذا الحساب إنشاء مشاريع (رمز الخروج 3)</strong>: حسابات أصحاب المصلحة أو العملاء مقتصرة على عرض التعليقات ولا يمكنها إنشاء مشاريع جديدة. يجب أن ينشئ مالك المؤسسة أو مسؤولها المشروع، أو يدعوك بصلاحيات المطور.</li>
+        <li>
+          <strong>المفتاح موجود بالفعل، اختر آخر</strong>: يجب أن تكون مفاتيح المشاريع فريدة داخل مؤسستك. قدم معرّف نصي (Slug) مميزاً أو اربط بالمشروع الموجود باستخدام <code>--project &lt;key&gt;</code>.
+        </li>
+        <li>
+          <strong>التعليقات محظورة بعد النشر</strong>: إذا فعّلت فرض المنشأ على مشروعك، تأكد من أن المنشأ المنشور يطابق عنوان URL البيئة المهيأ. راجع <a href="project-settings.html">إعدادات المشروع</a>.
+        </li>
+      </ul>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

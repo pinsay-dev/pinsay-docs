@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>إعدادات المشروع والبيئات — وثائق PinSay</title>
+  <meta name="description" content="تهيئة المصادر المسموح بها وأنماط المعاينة ذات المحرف البديل وتقييد المعدل وبيئات مساحة العمل لمشاريع PinSay." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="إعدادات المشروع والبيئات — وثائق PinSay">
+  <meta property="og:description" content="تهيئة المصادر المسموح بها وأنماط المعاينة ذات المحرف البديل وتقييد المعدل وبيئات مساحة العمل لمشاريع PinSay.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/project-settings.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/project-settings.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/project-settings.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="إعدادات المشروع والبيئات — وثائق PinSay">
+  <meta name="twitter:description" content="تهيئة المصادر المسموح بها وأنماط المعاينة ذات المحرف البديل وتقييد المعدل وبيئات مساحة العمل لمشاريع PinSay.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-rtl.css" />
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html" class="active" aria-current="page">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../project-settings.html" hreflang="en">English</a></p>
+
+      <h1>إعدادات المشروع: المصادر والبيئات وتقارير الأخطاء</h1>
+      <p class="lead">تجيب هذه الصفحة عن أربعة أسئلة إدارية مهمة: <em>“كيف أمنع وصول التعليقات من مصدر لا أتحكم فيه؟”</em>، <em>“كيف أعرّف PinSay بمكان تطبيقي؟”</em>، <em>“ما الذي يمكن أن يحمله تقرير الخطأ من تطبيقي؟”</em> و<em>“كيف أطالب بالملاحظات التي تركها الزوار على موقعي قبل أن يصبح في PinSay؟”</em></p>
+
+      <!-- SECTION 1 -->
+      <section id="restrict-origins">
+        <h2>الجزء 1: تقييد المصادر التي يمكن أن تصدر عنها التعليقات</h2>
+        <p>افتراضياً، يقبل مشروع PinSay التعليقات من أي صفحة ويب مضمّن فيها مقتطف الودجت (widget). وإذا نشرت بناءً تجريبياً (staging) أو إنتاجياً، فيمكن لأي شخص يصل إلى تلك الصفحة أن يترك تعليقات.</p>
+        <p>في إعدادات مشروعك، يفعّل مفتاح التبديل <strong>“Only accept comments from the configured app URLs”</strong> الفرض الصارم للمصدر (origin).</p>
+
+        <h3>كيف يعمل فرض المصدر</h3>
+        <p>فرض المصدر <strong>اختياري لكل مشروع</strong> (معطّل افتراضياً). عند تفعيله، يتحقق PinSay من رأس HTTP ‏<code>Origin</code> (أو رأس <code>Referer</code>) لكل تعليق أو رد وارد، ويطابقه مع عناوين URL للبيئات التي ضبطتها.</p>
+
+        <div class="callout danger">
+          <div class="callout-title">الفخ: تفعيل الفرض دون أي عنوان URL</div>
+          <p><strong>تفعيل فرض المصدر دون ضبط أي عنوان URL للتطبيق سيحظر كل حركة مرور المتصفح.</strong> لأن المتصفحات ترسل دائماً رأس <code>Origin</code> في طلبات POST عبر المصادر المختلفة، فإذا لم يكن لمشروعك أي عناوين URL مطابقة فسيُرفض كل إرسال. أضف دائماً عنوان URL واحداً على الأقل للتطبيق قبل تفعيل الفرض.</p>
+        </div>
+
+        <h3>الاستثناءات المسموحة والحالات الخاصة</h3>
+        <p>عند تفعيل فرض المصدر، تُقيَّم الاستثناءات التالية:</p>
+        <ul>
+          <li><strong>إعفاء localhost للتعليقات المحلية</strong>: عندما يُوسم تعليق بالبيئة <code>Local</code>، فإن المصادر التي تعمل على localhost (مثل <code>http://localhost:5173</code> و<code>http://127.0.0.1:3000</code> و<code>http://[::1]:4200</code>) <strong>مسموح بها دائماً</strong>. لا يحتاج المطورون الذين يشغّلون خوادم محلية إلى تسجيل منافذ التطوير المؤقتة في إعدادات المشروع.</li>
+          <li><strong>إعفاء لوحة تحكم PinSay</strong>: مصدر لوحة تحكم PinSay على الويب <strong>مسموح به دائماً</strong>، مما يضمن قدرة فريقك على الرد على التعليقات مباشرة من لوحة التحكم بغض النظر عن مكان استضافة التطبيق.</li>
+          <li><strong>الطلبات التي لا تحمل رأس Origin (CLI وأدوات الذكاء الاصطناعي)</strong>: تُجري أدوات الأتمتة ونصوص CLI المحلية ووكلاء البرمجة بالذكاء الاصطناعي استدعاءات API مباشرة بمفتاح API ولا ترسل رؤوس <code>Origin</code> الخاصة بالمتصفح. هذه الطلبات <strong>مسموحة لحسابات الفريق</strong> (المالكون والمطورون والمسؤولون) لكنها <strong>مرفوضة تماماً لحسابات العملاء / الوصول السريع</strong>، المخوّلة بالتفاعل عبر متصفحات الويب المعتمدة فقط.</li>
+        </ul>
+
+        <h3>أنماط عناوين URL ذات محرف بديل (wildcard) لعمليات نشر المعاينة</h3>
+        <p>يمكن للفرق التي تستخدم بيئات معاينة مؤقتة (مثل عمليات نشر طلبات السحب على Vercel أو Netlify أو Cloudflare Pages) ضبط أنماط عناوين URL ذات محرف بديل بدلاً من إضافة عنوان كل فرع يدوياً.</p>
+        <p>تفرض PinSay قيوداً أمنية صارمة على الأنماط ذات المحرف البديل:</p>
+        <ul>
+          <li><strong>نجمة واحدة كحد أقصى</strong>: قد يحتوي النمط على حرف <code>*</code> واحد كحد أقصى.</li>
+          <li><strong>في أقصى تسمية يسارية من المضيف فقط</strong>: يجب أن يقع المحرف البديل في التسمية (label) الأولى من اليسار في اسم المضيف (مثل <code>https://myapp-*.vercel.app</code> أو <code>https://*.staging.example.com</code>). تُرفض المحارف البديلة في المسارات أو المنافذ أو تسميات النطاق الأعلى مستوى.</li>
+          <li><strong>بادئات حرفية إلزامية على المضيفين المشتركين</strong>: على المنصات العامة متعددة المستأجرين التي يمكن فيها لأي طرف ثالث تسجيل نطاق فرعي (مثل <code>vercel.app</code> و<code>netlify.app</code> و<code>pages.dev</code> و<code>github.io</code> و<code>web.app</code> و<code>firebaseapp.com</code> و<code>herokuapp.com</code> و<code>railway.app</code> و<code>fly.dev</code> و<code>onrender.com</code> و<code>azurewebsites.net</code> وغيرها)، تكون المحارف البديلة المجردة مثل <code>https://*.vercel.app</code> <strong>ممنوعة منعاً باتاً</strong>. يجب تضمين بادئة حرفية خاصة بمؤسستك، مثل <code>https://myapp-*.vercel.app</code>. وهذا يمنع المشاريع غير ذات الصلة على تلك المنصة من حقن ملاحظات في قائمتك.</li>
+          <li><strong>الحد الأدنى لعدد التسميات</strong>: على النطاقات الخاصة، يتطلب المحرف البديل المجرد ثلاث تسميات على الأقل (مثلاً <code>https://*.staging.example.com</code> مسموح، أما <code>https://*.example.com</code> فيتطلب بادئة حرفية).</li>
+        </ul>
+
+        <h3>ماذا يرى المعلّقون عند الحظر</h3>
+        <p>إذا وصل طلب من المتصفح من مصدر غير مصرّح به بينما الفرض مفعّل، يستجيب API فوراً بالحالة HTTP <code>403 Forbidden</code> والرسالة:</p>
+        <pre dir="ltr"><code>"Comments are not allowed from this address."</code></pre>
+        <p>يعرض الودجت المضمّن إشعاراً منبثقاً (toast) بالخطأ يخبر المستخدم بتعذّر حفظ التعليق.</p>
+
+        <h3>تقييد معدل التعليقات</h3>
+        <p>للحماية من إساءة الاستخدام والبريد العشوائي الآلي، تفرض PinSay حداً لمعدل إنشاء التعليقات والردود بنافذة منزلقة:</p>
+        <ul>
+          <li><strong>الحد</strong>: 30 تعليقاً أو رداً لكل نافذة منزلقة مدتها 60 ثانية لكل مستخدم مصادَق عليه.</li>
+          <li><strong>الاستجابة عند التجاوز</strong>: HTTP <code>429 Too Many Requests</code> مع رأس <code>Retry-After</code> قياسي يحدد مدة الانتظار بالثواني.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="environments">
+        <h2>الجزء 2: بيئات مساحة العمل وعناوين URL للمشروع</h2>
+        <p>
+          تنظم PinSay نقاط نهاية التطبيق عبر بيئات مساحة العمل.
+        </p>
+
+        <div class="callout warning">
+          <div class="callout-title">تمييز مهم: بيئات مساحة العمل مقابل وسوم التعليقات</div>
+          <p>تحدد <strong>بيئة مساحة العمل</strong> (مثل <code>local</code> أو <code>staging</code> أو <code>production</code>) المكان الذي يعمل فيه تطبيقك وتربط عناوين URL المسموح بها. وهذا <strong>ليس</strong> مثل وسم “Local / Staging / Production” الذي يُحدَّد على دبوس تعليق بعينه. فوسم التعليق تسمية تصنيفية تشير إلى المكان الذي لاحظ فيه المراجع المشكلة، بينما تحدد بيئات مساحة العمل الأهداف التشغيلية في مساحة عملك.</p>
+        </div>
+
+        <h3>تمكين البيئات وإدارتها</h3>
+        <p>يدير مسؤولو مساحة العمل البيئات من <strong>Settings → Environments</strong> في لوحة التحكم:</p>
+        <ul>
+          <li><strong>مفتاح التمكين</strong>: يمكن للمسؤولين تمكين بيئات محددة أو تعطيلها. عند تعطيل بيئة، لا يمكن تحديدها عند إضافة عناوين URL لتطبيقات جديدة.</li>
+          <li><strong>تعطيل بيئة لا يوقف الودجتات العاملة</strong>: يؤدي تعطيل بيئة في لوحة التحكم إلى إزالة تعيين URL من القوائم النشطة، لكنه <strong>لا يوقف أي ودجت عامل</strong>. يتعامل الودجت مع المصدر المرتبط ببيئة معطّلة على أنه غير مرتبط ببيئة (ومسموح به) لا على أنه مُعطَّل صراحةً. ولا يوقف الودجت إلا ضبط مفتاح تعيين URL محدد على <code>Inactive</code> (<code>IsActive = false</code>).</li>
+        </ul>
+
+        <h3>تعيين URL لكل بيئة</h3>
+        <p>في <strong>Project Settings</strong>، يمكنك تعيين عنوان URL واحد بالضبط لكل بيئة مفعّلة:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>البيئة</th>
+                <th>مثال على URL</th>
+                <th>الاستخدام</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>local</code></td>
+                <td><code>http://localhost:5173</code></td>
+                <td>محطة عمل المطور المحلية والخوادم التجريبية.</td>
+              </tr>
+              <tr>
+                <td><code>staging</code></td>
+                <td><code>https://staging.example.com</code></td>
+                <td>بيئة اختبار داخلية مشتركة أو نشر لمراجعة الجودة.</td>
+              </tr>
+              <tr>
+                <td><code>production</code></td>
+                <td><code>https://example.com</code></td>
+                <td>تطبيق مباشر يواجه العملاء.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>إيقاف بيئة “default” القديمة</h3>
+        <p>استخدمت الإصدارات السابقة من PinSay بيئة عامة باسم <code>default</code>. وقد أُوقفت رسمياً في جميع الخدمات لصالح <code>local</code>.</p>
+        <p>بيئة <code>default</code> معطّلة ومخفية من قائمة اختيار البيئة، لكن أي عناوين URL عُيّنت لها سابقاً تواصل العمل كما كانت تماماً، ولا تُنقل. لنقل أحدها إلى <code>local</code>، أعد حفظ عنوان URL ذاك على البيئة <code>local</code> في Project Settings.</p>
+
+        <div class="callout not-available">
+          <div class="callout-title">غير متاح بعد</div>
+          <p>
+            عناوين URL متعددة للبيئة نفسها داخل مشروع واحد، أو توجيه URL القائم على المسار (مثلاً <code>https://example.com/app1</code> و <code>https://example.com/app2</code> كبيئات منفصلة)، غير مدعومة حالياً. يحدد كل مشروع كحد أقصى URL واحد لكل بيئة.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="bug-capture">
+        <h2>الجزء 3: تقارير الأخطاء</h2>
+        <p>ثلاثة إعدادات في إعدادات المشروع تحدد ما يحمله تعليق وُسم كخطأ. ولا يستطيع تغييرها إلا مسؤولو مساحة العمل.</p>
+        <ul>
+          <li><strong>Bug capture</strong> — يرفق طلبات الشبكة وأخطاء وحدة التحكم (console) وخطوات المستخدم خلال الثواني التي سبقت التعليق. معطّل افتراضياً.</li>
+          <li><strong>Request and response content</strong> — يحتفظ أيضاً بمتون JSON والنصوص (حتى 4000 حرف لكل منها) وسلاسل الاستعلام، مع استبدال البيانات السرية بـ <code>[REDACTED]</code> في المتصفح ومجدداً على الخادم. معطّل افتراضياً، ولا يتوفر إلا عندما يكون Bug capture مفعّلاً.</li>
+          <li><strong>Excluded addresses</strong> — نمط واحد في كل سطر. تُسجَّل الطلبات التي يطابق عنوانها النمط دون رؤوس أو قيم استعلام أو محتوى. <code>*</code> يطابق أي شيء؛ والنمط الذي يبدأ بـ <code>/</code> يطابق المسار، وأي نمط آخر يطابق المضيف (مع منفذه) والمسار. أمثلة: <code>/api/auth/*</code>، <code>payments.example.com/*</code>.</li>
+        </ul>
+        <p>يظهر التقرير على التعليق في لوحة التحكم (Network / Console) وفي التعليمات (prompt) التي يمنحها <code>@pinsay/cli apply</code> لوكيل الذكاء الاصطناعي لديك، حيث تأتي الطلبات الفاشلة مع محتواها.</p>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="domain-verification">
+        <h2>الجزء 4: التحقق من نطاقك والمطالبة بملاحظات الزوار السابقة</h2>
+        <p>يمكن للأشخاص الذين لديهم إضافة PinSay للمتصفح ترك ملاحظات على أي موقع، حتى لو لم يكن في PinSay بعد. وتُحفظ تلك الملاحظات بمعزل عن كل مساحات العمل. وبمجرد أن تثبت ملكيتك للنطاق، يمكنك المطالبة بها في صندوق <strong>Visitor feedback</strong> الوارد الخاص بمشروعك.</p>
+        <h3>التحقق من النطاق</h3>
+        <p>
+          افتح إعدادات المشروع واختر علامة تبويب <strong>Domains</strong> (مسؤولو مساحة العمل فقط). يسرد نطاق كل عنوان URL للتطبيق من علامة تبويب Environments؛ يُحسب كل من <code>app.example.com</code> و <code>www.example.com</code> كـ <code>example.com</code>، لذا يغطي التحقق الواحد كل نطاق فرعي. اختر <strong>Verify domain</strong> وانشر القيمة التي تظهرها بإحدى هذه الطرق:
+        </p>
+        <ul>
+          <li><strong>سجل DNS TXT (موصى به)</strong> — المضيف <code>_pinsay-verification</code>، النوع <code>TXT</code>، القيمة <code>pinsay-verify=&lt;token&gt;</code>. قد تستغرق تغييرات DNS بعض الوقت لتظهر.</li>
+          <li><strong>وسم HTML <code>&lt;meta&gt;</code></strong> — <code>&lt;meta name="pinsay-verification" content="&lt;token&gt;"&gt;</code> داخل <code>&lt;head&gt;</code> صفحتك الرئيسية على <code>https://&lt;domain&gt;/</code>.</li>
+          <li><strong>ملف <code>/.well-known</code></strong> — ملف نصي عادي على <code>https://&lt;domain&gt;/.well-known/pinsay-verification.txt</code> يحتوي على الرمز فقط.</li>
+        </ul>
+        <p>ثم اختر <strong>Check verification now</strong>. يجرّب PinSay الوسم، ثم الملف، ثم DNS، ويتوقف عند أول تطابق. الرمز صالح لمدة 72 ساعة (ويجدده طلب رمز جديد)، ويبقى النطاق الذي تم التحقق منه موثّقاً لمدة عام بعد آخر فحص ناجح. ولا يمكن لأكثر من مساحة عمل واحدة التحقق من النطاق نفسه في الوقت ذاته.</p>
+        <h3>المطالبة بالملاحظات</h3>
+        <p>عندما تكون هناك ملاحظات في انتظار المطالبة على أحد نطاقات المشروع، يظهر شريط تنبيه في أعلى <strong>Visitor feedback</strong> يوضح عدد التعليقات. يتحقق المسؤولون من النطاق من هناك، أو يختارون <strong>Claim</strong> بعد التحقق منه. تصل التعليقات المطالَب بها بحالة <em>Pending review</em> مع تاريخها الأصلي والصفحة والعنصر ولقطة الشاشة، وتحتفظ بالتسمية <strong>Visitor</strong>؛ أما التعليقات التي تُركت دون بريد إلكتروني فتحمل الشارة <strong>Anonymous</strong>.</p>
+        <p>عدد التعليقات السابقة التي يمكن لمساحة العمل المطالبة بها لكل نطاق يرتبط بباقتها، وتُحتسب التعليقات المطالَب بها ضمن الحصة الشهرية لتعليقات الزوار وحصة التخزين. وعند بلوغ الحد، تُطالَب أحدث التعليقات ويبقى الباقي محجوزاً حتى تزداد الحصة. وتُحذف الملاحظات غير المطالَب بها بعد فترة احتفاظ (90 يوماً افتراضياً).</p>
+      </section>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

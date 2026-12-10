@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>إضافة المتصفح: ما الجديد — وثائق PinSay</title>
+  <meta name="description" content="ما تغيّر في كل إصدار من إضافة PinSay للمتصفح على Chrome و Edge و Firefox، الأحدث أولاً." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="إضافة المتصفح: ما الجديد — وثائق PinSay">
+  <meta property="og:description" content="ما تغيّر في كل إصدار من إضافة PinSay للمتصفح على Chrome و Edge و Firefox، الأحدث أولاً.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/extension-changelog.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/extension-changelog.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/extension-changelog.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="إضافة المتصفح: ما الجديد — وثائق PinSay">
+  <meta name="twitter:description" content="ما تغيّر في كل إصدار من إضافة PinSay للمتصفح على Chrome و Edge و Firefox، الأحدث أولاً.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-rtl.css" />
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html" class="active" aria-current="page">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../extension-changelog.html" hreflang="en">English</a></p>
+
+      <h1>إضافة المتصفح: ما الجديد</h1>
+      <p class="lead">ما الذي تغيّر لك في كل إصدار من إضافة PinSay للمتصفح، الأحدث أولاً. يظهر الإصدار الذي لديك في أسفل النافذة المنبثقة للإضافة.</p>
+
+      <p>هل ثبّتّ الإضافة من Chrome Web Store أو Edge Add-ons أو Firefox Add-ons؟ يحدّث متصفحك الإضافة بنفسه. وهل ثبّتّها من ملف zip؟ إذن لن تتحدّث تلقائياً: <a href="../../index.html#install">ثبّتها من متجر متصفحك</a> لتحصل على كل إصدار تلقائياً.</p>
+
+      <h2 id="v0.9.1">0.9.1</h2>
+      <p><time datetime="2026-11-27">27 نوفمبر 2026</time></p>
+      <ul>
+        <li>يظهر الآن عرض تسجيل الدخول في النافذة المنبثقة بالعربية عندما يكون PinSay مضبوطاً على العربية، ويُعرض اسمك بشكل صحيح في التخطيطات من اليمين إلى اليسار.</li>
+        <li>تبلغ أداة الملاحظات عن النشاط الفعلي (تعليق، أو نقرة على دبوس) مرة واحدة على الأكثر كل 10 دقائق، فتُظهر مساحة عملك وقت آخر استخدام لها.</li>
+      </ul>
+
+      <h2 id="v0.9.0">0.9.0</h2>
+      <p><time datetime="2026-11-13">13 نوفمبر 2026</time></p>
+      <ul>
+        <li>بدء تعليقك الأول من لوحة تحكم PinSay (<strong>Get started</strong>) يرشدك الآن داخل النافذة المنبثقة: سجّل الدخول بالحساب نفسه، واختر المشروع الذي ذكرته لوحة التحكم، وفعّل PinSay لهذا الموقع، ثم اترك تعليقك. كما يمكن للوحة التحكم معرفة أن الإضافة مثبّتة، في أي متصفح.</li>
+      </ul>
+
+      <h2 id="v0.8.5">0.8.5</h2>
+      <p><time datetime="2026-11-05">5 نوفمبر 2026</time></p>
+      <ul>
+        <li>إصلاح أمني: لم تعد النصوص البرمجية في أي صفحة يكون PinSay نشطاً فيها قادرة على استخدام تسجيل دخولك في PinSay لأي غرض يتجاوز طلبات أداة الملاحظات نفسها. فطلبات تسجيل الدخول والحساب ومساحة العمل والمفاتيح والأعضاء والفوترة الصادرة من الصفحة لا تحمل جلستك أبداً، وتُزال رموز تسجيل الدخول مما تستقبله الصفحة.</li>
+      </ul>
+
+      <h2 id="v0.8.4">0.8.4</h2>
+      <p><time datetime="2026-11-05">5 نوفمبر 2026</time></p>
+      <ul>
+        <li>يستمر <strong>Leave feedback</strong> على موقع بلا ملاحظات زوار في العمل عند إعادة تحميل الصفحة أو إعادة توجيهها تلقائياً: تعود أداة الملاحظات في الموقع نفسه لمدة 30 دقيقة، وتعرض النافذة المنبثقة الخيار <strong>Turn off on this site</strong>. ولم تعد البطاقة تذكر أن الموقع لا يستخدم PinSay (فقد يكون لديه مشروع أُوقفت فيه ملاحظات الزوار)، وتذكر أن الصفحة ستُحمَّل من جديد مرة واحدة.</li>
+      </ul>
+
+      <h2 id="v0.8.3">0.8.3</h2>
+      <p><time datetime="2026-11-05">5 نوفمبر 2026</time></p>
+      <ul>
+        <li>على موقع لا يستخدم PinSay بعد، تعرض النافذة المنبثقة <strong>Leave feedback</strong>: فبإذن الوصول إلى الموقع تفتح نموذج ملاحظات PinSay في تلك الصفحة، وتُحفظ ملاحظاتك (بما فيها لقطة الشاشة) لمالك الموقع. والبريد الإلكتروني اختياري.</li>
+        <li>على المواقع التي تضبطها في الإضافة، يتضمن تقرير الخطأ الآن أيضاً أخطاء الصفحة غير الملتقطة وحالات الرفض غير المعالجة (unhandled rejections) منذ بداية تحميل الصفحة، قبل فتح نموذج الملاحظات — ولا يُرسل شيء حتى ترسل التقرير.</li>
+      </ul>
+
+      <h2 id="v0.8.2">0.8.2</h2>
+      <p><time datetime="2026-10-29">29 أكتوبر 2026</time></p>
+      <ul>
+        <li>عند انتهاء صلاحية تسجيل دخول الإضافة أو إنهائه، تسجّل الإضافة خروجك بدلاً من إبقائه قائماً: فتطلب النافذة المنبثقة تسجيل الدخول مرة أخرى بدلاً من عرض الرسالة "Could not load projects."</li>
+        <li>يعمل تسجيل الدخول من الودجت (widget) في الصفحة عند انتهاء صلاحية تسجيل دخول الإضافة، بدلاً من طلب رمز مراراً وتكراراً.</li>
+      </ul>
+
+      <h2 id="v0.8.1">0.8.1</h2>
+      <p><time datetime="2026-10-25">25 أكتوبر 2026</time></p>
+      <ul>
+        <li>تسجيل الدخول برمز مرسل بالبريد الإلكتروني يعرض النتيجة دائماً: فلم تعد النافذة المنبثقة تنتظر مطالبة إذن الوصول إلى الموقع، وإذا كان حسابك في عدة مساحات عمل، فإن إعادة فتح النافذة تعيد منتقي مساحة العمل.</li>
+        <li>طلب رمز جديد قبل الأوان صار يعرض متى يمكنك الطلب مجدداً، بدلاً من عبارة "Too many requests".</li>
+        <li>تُوسم التعليقات بالبيئة التي يطابق رابطها الصفحة (مثلاً Local على localhost) بدلاً من Staging دائماً.</li>
+      </ul>
+
+      <h2 id="v0.8.0">0.8.0</h2>
+      <p><time datetime="2026-10-22">22 أكتوبر 2026</time></p>
+      <ul>
+        <li>تسجيل الدخول افتراضياً برمز من 6 أرقام يُرسل بالبريد الإلكتروني (أو برابط البريد)؛ وإنشاء الحساب بلا كلمة مرور.</li>
+        <li>على المواقع التي تفعّل مساحة العمل فيها ملاحظات الزوار، تعرض النافذة المنبثقة خيار ترك ملاحظات أو تتبع ملاحظاتك باستخدام البريد الإلكتروني فقط، و"Team sign in" للأعضاء.</li>
+        <li>يمكن أن تتضمن التعليقات صوراً مرجعية مرفقة (مع الودجت المحدَّث).</li>
+      </ul>
+
+      <h2 id="v0.7.3">0.7.3</h2>
+      <p><time datetime="2026-10-20">20 أكتوبر 2026</time></p>
+      <ul>
+        <li>تعرض النافذة المنبثقة إصدار الإضافة ورابط What's new إلى سجل التغييرات هذا.</li>
+      </ul>
+
+      <h2 id="v0.7.2">0.7.2</h2>
+      <p><time datetime="2026-10-14">14 أكتوبر 2026</time></p>
+      <ul>
+        <li>لقطات الشاشة المرفقة بالتعليق هي التقاطات فعلية بالبكسل للصفحة، مع بديل احتياطي (fallback) عندما يتعذر على المتصفح التقاط علامة التبويب.</li>
+      </ul>
+
+      <h2 id="v0.7.1">0.7.1</h2>
+      <p><time datetime="2026-10-13">13 أكتوبر 2026</time></p>
+      <ul>
+        <li>تعرض قائمة اختيار المشروع أسماء المشاريع فقط، دون مربع بحث.</li>
+        <li>بعد استخدام رابط دعوة، تحتفظ الإضافة ببيئة الموقع الحقيقية (مثلاً staging)، لتصل تعليقاتك إلى هناك.</li>
+      </ul>
+
+      <h2 id="v0.7.0">0.7.0</h2>
+      <p><time datetime="2026-10-13">13 أكتوبر 2026</time></p>
+      <ul>
+        <li>افتح رابط دعوة فتعرض النافذة المنبثقة <strong>Use this invitation</strong>: فيسجّل دخولك إلى مساحة العمل التي دُعيت إليها.</li>
+        <li>هل سُجّل خروجك؟ تشرح النافذة المنبثقة كيفية العودة: أعد فتح بريد الدعوة الإلكتروني، أو اطلب من مسؤول مساحة العمل دعوة جديدة.</li>
+      </ul>
+
+      <h2 id="v0.6.0">0.6.0</h2>
+      <p><time datetime="2026-10-10">10 أكتوبر 2026</time></p>
+      <ul>
+        <li>إنشاء حساب من النافذة المنبثقة: تأكيده برمز من 6 أرقام أو الرابط في البريد الإلكتروني. يتم إعداد مشروعك الأول على الموقع الذي تتصفحه.</li>
+        <li>يمكن للأعضاء الذين لا يملكون مساحة عمل إنشاء واحدة.</li>
+      </ul>
+
+      <h2 id="v0.5.1">0.5.1</h2>
+      <p><time datetime="2026-10-10">10 أكتوبر 2026</time></p>
+      <ul>
+        <li>إصدارات Firefox وEdge، مبنية من الشيفرة المصدرية نفسها. لا تغيير لمستخدمي Chrome.</li>
+        <li>التفعيل المزدوج في وقت واحد (مثلاً أثناء مطالبة الصلاحية لأول مرة) يُحتسب مرة واحدة الآن.</li>
+        <li>Firefox: التفعيل الأول على موقع يطلب الوصول بشكل صحيح.</li>
+      </ul>
+
+      <h2 id="v0.5.0">0.5.0</h2>
+      <p><time datetime="2026-10-10">10 أكتوبر 2026</time></p>
+      <ul>
+        <li>يخبر كل تفعيل خادم PinSay الخاص بك بالمتصفح وإصدار المتجر وإصدار الإضافة التي أجرته، حتى يتمكن المشغل من رؤية استخدام الإضافة لكل متصفح وإصدار. ولا يُرسل أي محتوى للصفحة، ولا أي عنوان URL يتجاوز مصدر (origin) الموقع.</li>
+      </ul>
+
+      <h2 id="v0.4.1">0.4.1</h2>
+      <p><time datetime="2026-10-09">9 أكتوبر 2026</time></p>
+      <ul>
+        <li><strong>+ Add project</strong> يطلب الاسم فقط والبيئة التي يتبعها الموقع؛ ويُنشأ مفتاح المشروع تلقائياً.</li>
+        <li>في علامة تبويب مفعّلة، تُظهر النافذة المنبثقة اسم المشروع النشط، ويحمل الزر الرئيسي عبارة <strong>Reload PinSay on this tab</strong> عند اختيار ذلك المشروع.</li>
+        <li>في موقع يضمّن ودجت PinSay الخاص به، يحل ودجت الإضافة محله.</li>
+      </ul>
+
+      <h2 id="v0.4.0">0.4.0</h2>
+      <p><time datetime="2026-10-07">7 أكتوبر 2026</time></p>
+      <ul>
+        <li>خادم واحد فقط: تمت إزالة حقل الخادم في نموذج تسجيل الدخول وصفحة الخيارات؛ تتواصل الإضافة دائمًا مع app.pinsay.dev.</li>
+        <li>يظهر مبدّل مساحة العمل فقط عندما يكون لحسابك أكثر من مساحة عمل واحدة.</li>
+        <li>تختار النافذة المنبثقة مسبقاً المشروع الذي يطابق عنوان URL علامة التبويب المفتوحة، وتوضح السبب أسفل قائمة الاختيار. ويمكنك مع ذلك اختيار مشروع آخر.</li>
+      </ul>
+
+      <h2 id="v0.3.0">0.3.0</h2>
+      <ul>
+        <li>أيقونات جديدة لـ PinSay، وإعادة تصميم النافذة المنبثقة بتصميم PinSay (فاتح وداكن).</li>
+        <li>يتحدّث الودجت نفسه مباشرة من الخادم، لذا لا تتطلب تغييرات الودجت إصداراً جديداً للإضافة.</li>
+      </ul>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

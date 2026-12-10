@@ -1,0 +1,12 @@
+/* Arabic (RTL) overrides for the pages under /docs/ar/. docs.css already uses logical properties,
+   so only fonts, code direction and a few directional glyphs need handling here. */
+.shell[dir="rtl"] { font-family: system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif; }
+.shell[dir="rtl"] pre,
+.shell[dir="rtl"] pre code { direction: ltr; text-align: left; unicode-bidi: isolate; }
+.shell[dir="rtl"] code,
+.shell[dir="rtl"] kbd { unicode-bidi: isolate; }
+.shell[dir="rtl"] code { direction: ltr; }
+.shell[dir="rtl"] h1,
+.shell[dir="rtl"] h2,
+.shell[dir="rtl"] h3 { letter-spacing: 0; }
+.shell[dir="rtl"] table { text-align: start; }

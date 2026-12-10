@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>النشر — وثائق PinSay</title>
+  <meta name="description" content="مطبق يعني أن مطورًا أودع الإصلاح؛ ومباشر يعني أنه على الموقع. أبلغ عن البنيات المنشورة من CI باستخدام npx @pinsay/cli status --deployed.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="النشر — وثائق PinSay">
+  <meta property="og:description" content="مطبق يعني أن مطورًا أودع الإصلاح؛ ومباشر يعني أنه على الموقع. أبلغ عن البنيات المنشورة من CI باستخدام npx @pinsay/cli status --deployed.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/deployments.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/deployments.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/deployments.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينشره — انقر على أي عنصر، قل ما يجب تغييره، وكيلك الذكاء الاصطناعي يطبقه.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="النشر — وثائق PinSay">
+  <meta name="twitter:description" content="مطبق يعني أن مطورًا أودع الإصلاح؛ ومباشر يعني أنه على الموقع. أبلغ عن البنيات المنشورة من CI باستخدام npx @pinsay/cli status --deployed.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينشره — انقر على أي عنصر، قل ما يجب تغييره، وكيلك الذكاء الاصطناعي يطبقه.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg">
+  <link rel="alternate icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html" class="active" aria-current="page">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../deployments.html" hreflang="en">English</a></p>
+
+      <h1>اعرف متى تصبح الملاحظات مباشرة فعليًا</h1>
+      <p class="lead"><em>مطبق</em> يعني أن مطورًا أودع (commit) إصلاحًا. <em>مباشر</em> (live) يعني أن هذا الإيداع يعمل على الموقع. هاتان حالتان مختلفتان، وقد تفصل بينهما أيام أحيانًا — والشخص الذي ترك التعليق يهمه الأمر الثاني.</p>
+
+      <h2>مطبق لا يعني مباشر</h2>
+      <p>عند تشغيل <code>npx @pinsay/cli apply --mark</code>، يُسجَّل التعليق بحالة <code>Applied</code> مع SHA الإيداع ورابط إلى الإيداع. وهذا يجيب عن <em>&ldquo;هل تصرّف أحد بشأن ملاحظاتي؟&rdquo;</em> — وليس عن <em>&ldquo;هل الإصلاح على الموقع؟&rdquo;</em>. فما زال الإيداع بحاجة إلى دفعه ودمجه وبنائه ونشره قبل أن يتمكن الشخص الذي ترك التعليق من رؤيته.</p>
+      <p>يسد PinSay هذه الفجوة الأخيرة بوضع علامة <em>مباشر</em> على التعليق عندما يُبلَّغ عن بناء يحتوي على إيداعه. وعندها تعرض بطاقة التعليق شارة <code>&#x2713; live</code> (مع SHA المنشور) بدلًا من <code>completed</code>، ويعرف الشخص الذي ترك التعليق أن الإصلاح وصل فعليًا.</p>
+
+      <h2>المسار الأساسي: <code>npx @pinsay/cli status --deployed</code></h2>
+      <p>من داخل المستودع (repository) الذي نُشر:</p>
+      <pre dir="ltr"><code>npx @pinsay/cli@latest status --deployed [sha]
+# sha defaults to HEAD</code></pre>
+      <p>ماذا يفعل، بالترتيب:</p>
+      <ol>
+        <li><strong>يحدد SHA المنشور</strong> باستخدام <code>git rev-parse</code> (الوسيطة التي تمررها، أو <code>HEAD</code>).</li>
+        <li><strong>يجلب تعليقات المشروع المطبقة التي لم تُنشر بعد</strong> — أي التعليقات التي لها SHA إيداع وليس لها تاريخ نشر حتى الآن.</li>
+        <li><strong>يحسب النسب (ancestry) محليًا</strong>: لكل إيداع مرشح، <code>git merge-base --is-ancestor &lt;commitSha&gt; &lt;deployedSha&gt;</code>.</li>
+        <li><strong>يبلّغ عن البناء</strong> إلى <code>POST /api/projects/&lt;key&gt;/builds</code> مع SHA المنشور وقائمة بقيم SHA للإيداعات المتضمَّنة. ويضع الخادم على كل تعليق مطابق ختمًا بتاريخ نشره والبناء الذي حمله.</li>
+      </ol>
+
+      <h3>لماذا يتولى CLI هذا الأمر</h3>
+      <ul>
+        <li><strong>لا يملك الخادم نسخة مستنسخة (clone) من مستودعك.</strong> سؤال &ldquo;هل يحتوي هذا البناء على ذلك الإيداع؟&rdquo; هو سؤال عن نسب git، ولا يمكن الإجابة عنه إلا حيث يوجد المستودع فعلًا. يجيب عنه CLI محليًا ويرسل إلى الخادم قائمة بسيطة بقيم SHA — ويبقى الخادم بمعزل تام عن git.</li>
+        <li><strong>يُنشر الإنتاج عادةً دون الودجت (widget).</strong> تعطّل إرشادات التثبيت الودجت في عمليات بناء الإنتاج ما لم ترغب عمدًا في الملاحظات هناك، لذا تغيب الإشارة التلقائية (beacon) للودجت (أدناه) تحديدًا حيث يكون سؤال &ldquo;هل أصبح مباشرًا بعد؟&rdquo; أهم ما يكون. يعمل CLI من CI أو يدويًا، لأي SHA منشور.</li>
+      </ul>
+
+      <h2>الإبلاغ من CI</h2>
+      <p>شغّل الأمر كخطوة أخيرة في مسار النشر (pipeline)، داخل نسخة مسحوبة (checkout) من المستودع الذي نُشر للتو. يأتي المشروع والخادم من <code>.pinsay/config.json</code>، الذي يخفيه PinSay عن git افتراضيًا: أودعه مرة واحدة من أجل CI باستخدام <code>git add -f .pinsay/config.json</code>. أما مفتاح API فيأتي من البيئة (<code>PINSAY_API_KEY</code>) لأن <code>.pinsay/credentials.env</code> لا يُودَع أبدًا.</p>
+      <pre dir="ltr"><code># GitHub Actions deploy job
+- name: Report deployed build
+  run: npx @pinsay/cli@latest status --deployed
+  env:
+    PINSAY_API_KEY: ${{ secrets.PINSAY_API_KEY }}</code></pre>
+      <p>أنظمة CI الأخرى على الشكل نفسه: خطوة تعمل بعد النشر، داخل النسخة المسحوبة من المستودع، مع <code>PINSAY_API_KEY</code> في البيئة.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رمز الخروج</th>
+              <th>المعنى</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0</code></td>
+              <td>تم الإبلاغ عن البناء. يطبع عدد التعليقات التي عُلّمت بأنها منشورة.</td>
+            </tr>
+            <tr>
+              <td><code>1</code></td>
+              <td>تعذّر إرسال التقرير إلى الخادم أو قراءته منه.</td>
+            </tr>
+            <tr>
+              <td><code>2</code></td>
+              <td>الوسيطة ليست إيداعًا في هذا المستودع، أو تعذّرت قراءة HEAD (شغّل الأمر داخل المستودع المنشور).</td>
+            </tr>
+            <tr>
+              <td><code>3</code></td>
+              <td>لم يُعثر على مفتاح API (<code>PINSAY_API_KEY</code> مفقود).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>المسار الثانوي: الإشارة التلقائية للودجت</h2>
+      <p>إذا وصل الودجت إلى صفحة ما، فإنه يبلّغ عن بناء الصفحة تلقائيًا: إذ يختم <a href="source-mapping.html">مكوّن Vite الإضافي</a> الوسم <code>&lt;html data-build-sha="…"&gt;</code> وقت البناء انطلاقًا من <code>git rev-parse HEAD</code>، ويرسل الودجت قيمة SHA هذه مرة واحدة عن كل تحميل للصفحة — لكن فقط عند وجود مستخدم مسجّل الدخول، لأن التقرير استدعاء موثّق، وهو من نوع أطلق وانسَ (fire-and-forget): لا يظهر أي فشل للزائر أبدًا.</p>
+      <p>للإشارة التلقائية حد صارم لا يوجد في مسار CLI: المتصفح لا يستطيع حساب النسب، لذا لا يستطيع الودجت سوى مطابقة إيداع <strong>مطابق تمامًا</strong>. فلا تعلّم الإشارة التعليق بأنه مباشر إلا عندما يكون SHA بناء الصفحة <em>مساويًا</em> لـ SHA إيداع التعليق — وليس عندما يكون الإيداع متضمَّنًا في البناء فحسب. ولهذا تُعد الإشارة المسار الثانوي، ويُعد <code>status --deployed</code> المسار الأساسي.</p>
+
+      <h2>الإبلاغ عن نفس البناء مرتين آمن</h2>
+      <div class="callout info">
+        <div class="callout-title">طوابع وقت النشر تُكتب مرة واحدة</div>
+        <p>يُكتب تاريخ نشر التعليق مرة واحدة، بواسطة <strong>أول</strong> بناء حمل الإصلاح — ولا يغيّره أي بناء لاحق، فيبقى الجواب عن &ldquo;متى أصبح هذا مباشرًا؟&rdquo; هو النشر الذي شحنه فعلًا، لا الأحدث. إعادة تشغيل <code>status --deployed</code> على بناء سبق الإبلاغ عنه لا تُحدث أي أثر: لا يتكرر البناء، وتُتخطى التعليقات المنشورة بالفعل، ويرد الخادم بـ <code>firstSeen: false</code> مع قائمة فارغة من المعرّفات. وخطوة النشر التي تعمل عند كل إعادة محاولة للمهمة لا تكلّف شيئًا.</p>
+      </div>
+
+      <h2>نقطة نهاية HTTP، للبرمجة النصية</h2>
+      <p>يغلّف CLI استدعاءً واحدًا. ويمكن لمن يستضيفون النظام ذاتيًا وللأدوات الأخرى الإبلاغ عن بناء مباشرة:</p>
+      <pre dir="ltr"><code>POST /api/projects/&lt;key&gt;/builds
+Content-Type: application/json
+
+{ "sha": "&lt;deployed sha&gt;",
+  "containsCommitShas": ["&lt;commit&gt;", "…"] }</code></pre>
+      <ul>
+        <li>قيم SHA مؤلفة من 7&ndash;40 حرفًا سداسيًا عشريًا، تُقتطع منها المسافات وتُحوَّل إلى أحرف صغيرة. بحد أقصى 200 قيمة SHA متضمَّنة في كل تقرير؛ ويؤدي إدخال واحد غير صالح إلى فشل الاستدعاء كله بدلًا من إسقاطه بصمت.</li>
+        <li>الاستجابة هي <code>{ sha, firstSeen, deployedCommentIds }</code> — وهي معرّفات التعليقات التي علّمها هذا التقرير بأنها مباشرة.</li>
+        <li>يتطلب الاستدعاء حسابًا موثّقًا ليس من حسابات الوصول السريع: فالإبلاغ عن بناء إجراء ضمن دورة الحياة، لذا تُرفض حسابات الوصول السريع الخاصة بأصحاب المصلحة برمز <code>403</code>. وله حد للمعدل لكل مستخدم، يفوق بكثير ما يحتاجه مسار نشر حقيقي.</li>
+        <li>قائمة <code>containsCommitShas</code> الفارغة تطابق SHA المحدد فقط — وهذا ما ترسله إشارة الودجت.</li>
+      </ul>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

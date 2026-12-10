@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>مفاتيح API والأمان — وثائق PinSay</title>
+  <meta name="description" content="تعرّف على مكان العثور على مفتاح PinSay API، وكيف تُخزَّن المفاتيح مجزّأة (hashed) للبحث ومشفّرة (encrypted) للعرض، وإعادة إنشاء المفتاح، وإعدادات الاستضافة الذاتية." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="مفاتيح API والأمان — وثائق PinSay">
+  <meta property="og:description" content="تعرّف على مكان العثور على مفتاح PinSay API، وكيف تُخزَّن المفاتيح مجزّأة (hashed) للبحث ومشفّرة (encrypted) للعرض، وإعادة إنشاء المفتاح، وإعدادات الاستضافة الذاتية.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/api-keys.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/api-keys.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/api-keys.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="مفاتيح API والأمان — وثائق PinSay">
+  <meta name="twitter:description" content="تعرّف على مكان العثور على مفتاح PinSay API، وكيف تُخزَّن المفاتيح مجزّأة (hashed) للبحث ومشفّرة (encrypted) للعرض، وإعادة إنشاء المفتاح، وإعدادات الاستضافة الذاتية.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-rtl.css" />
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html" class="active" aria-current="page">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../api-keys.html" hreflang="en">English</a></p>
+
+      <h1>أين مفتاح API الخاص بي، وهل هو آمن؟</h1>
+      <p class="lead">يستخدم PinSay مفاتيح API شخصية لمصادقة أوامر CLI المحلية وإضافات محررات الذكاء الاصطناعي ومسارات الأتمتة (pipelines). تشرح هذه الصفحة صيغ المفاتيح، وأين تدير مفتاحك، وكيف يُؤمَّن أثناء التخزين (at rest)، والقواعد التشغيلية لمن يستضيفون PinSay بأنفسهم.</p>
+
+      <h2>العثور على مفتاحك وعرضه</h2>
+      <p>يُسند إلى كل حساب مستخدم نشط في PinSay مفتاح API شخصي. للعثور عليه:</p>
+      <ol>
+        <li>سجّل الدخول إلى لوحة تحكم PinSay على الويب.</li>
+        <li>انقر على صورة المستخدم في شريط التنقل العلوي الأيمن وحدد <strong>Profile</strong>.</li>
+        <li>مرّر لأسفل إلى قسم <strong>API Key</strong>.</li>
+        <li>انقر على <strong>Copy</strong> لنسخ المفتاح إلى الحافظة.</li>
+      </ol>
+      <div class="callout">
+        <div class="callout-title">قابل للعرض مجددًا في أي وقت</div>
+        <p>على عكس الأنظمة التي تعرض المفاتيح مرة واحدة فقط عند الإنشاء، تظل مفاتيح PinSay <strong>قابلة للعرض مجدداً في صفحة ملفك الشخصي في أي وقت</strong>. يمكنك العودة متى احتجت إلى نسخه لجهاز تطوير جديد أو أداة جديدة.</p>
+      </div>
+
+      <h2>تنسيق المفتاح وإعادة إنشائه</h2>
+      <p>
+        يتكون مفتاح API في PinSay من البادئة <code>pnsy_</code> تليها 40 حرفًا سداسيًا عشريًا (تمثل 20 بايتًا عشوائيًا آمنًا تشفيريًا)، على سبيل المثال:
+      </p>
+      <pre dir="ltr"><code>pnsy_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></pre>
+
+      <h3>إعادة إنشاء مفتاحك</h3>
+      <p>إذا تعرّض مفتاحك للاختراق أو احتاج إلى التجديد، انقر على <strong>Regenerate</strong> في عرض Profile.</p>
+      <div class="callout danger">
+        <div class="callout-title">إبطال فوري</div>
+        <p>تؤدي إعادة إنشاء المفتاح إلى <strong>إبطال المفتاح القديم فوراً</strong>. يُختم المفتاح القديم بالقيمة <code>RevokedAt</code> في قاعدة البيانات ويُرفض في كل استدعاء لاحق. وستفشل فوراً بخطأ مصادقة أي نسخ محلية من CLI أو جلسات IDE نشطة أو مهام سير عمل CI تستخدم المفتاح القديم إلى أن تُحدَّث.</p>
+      </div>
+
+      <h2>هندسة الأمان: مجزأ للبحث، مشفر للعرض</h2>
+      <p>
+        يفرض PinSay نموذج أمان ثنائي الطبقة لمفاتيح API لفصل التحقق من المصادقة عن عرض المفتاح:
+      </p>
+      <ol>
+        <li><strong>مجزَّأ للبحث (SHA-256)</strong>: عند المصادقة عبر CLI أو الأدوات الآلية (<code>POST /api/auth/login-with-key</code>)، يحسب الخادم تجزئة SHA-256 للمفتاح الذي قدّمته ويستعلم في قاعدة البيانات عن تطابق نشط. ولا يقارن الخادم أبداً المفاتيح كنص صريح (plaintext) في استعلامات SQL.</li>
+        <li><strong>مشفَّر للعرض (AES-256-GCM)</strong>: لتتمكن من إعادة عرض مفتاحك في صفحة الملف الشخصي، يشفّر الخادم المفتاح بخوارزمية AES-256-GCM المصادَق عليها (authenticated) باستخدام مفتاح تشفير مخصص على جانب الخادم (<code>Auth:ApiKeyEncryptionKey</code>)، ويخزّن النص المشفَّر (ciphertext) إلى جانب متجه التهيئة (nonce).</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">الضمان عند تسرّب نسخة من قاعدة البيانات (database dump)</div>
+        <p><strong>قاعدة البيانات وحدها لا تكشف مفتاحاً صالحاً للاستخدام.</strong> فالمهاجم الذي يحصل على وصول قراءة كامل وغير مصرح به إلى قاعدة البيانات لا يرى سوى تجزئات SHA-256 وكتل بيانات (blobs) مشفَّرة بـ AES-256-GCM. ولأن مفتاح فك التشفير محفوظ في إعدادات تطبيق الخادم وليس في قاعدة البيانات، لا يستطيع المهاجم عكس التجزئات أو فك تشفير المفاتيح دون اختراق بيئة تشغيل الخادم أيضاً.</p>
+      </div>
+
+      <h2>أين يتم حفظ مفتاحك</h2>
+      <p>
+        افتراضيًا، يؤدي تشغيل <a href="install.html"><code>npx -y @pinsay/cli@latest init</code></a> أو <code>npx @pinsay/cli login</code> إلى حفظ مفتاح API الخاص بك في <strong>هذا المستودع</strong>:
+      </p>
+      <ul>
+        <li>
+          <strong>محفوظ في <code>.pinsay/credentials.env</code></strong>: يحتوي على مفتاحك الشخصي في المستودع الحالي.
+        </li>
+        <li><strong>أذونات ملف مقيّدة</strong>: يُنشأ بأذونات <code>0600</code> (يمكن قراءته والكتابة فيه فقط من قبل مستخدم نظام التشغيل المحلي لديك).</li>
+        <li><strong>مخفي عن git افتراضياً</strong>: يُبقى خارج git عبر الملفين <code>.git/info/exclude</code> و<code>.pinsay/.gitignore</code> في نسختك المستنسخة (clone)؛ ولا يعدّل أبداً ملف <code>.gitignore</code> المتتبَّع في مستودعك.</li>
+      </ul>
+      <p>يُحفظ المفتاح في المستودع فقط: لا يوجد مفتاح على مستوى الجهاز منذ pinsay-cli 0.10.0. وإذا كان إصدار أقدم قد حفظ مفتاحاً كهذا على جهازك (<code>~/.config/pinsay/credentials.json</code> على Linux/macOS، و<code>%APPDATA%\pinsay\credentials.json</code> على Windows)، فإن <code>npx @pinsay/cli update</code> يحذفه ويخبرك بالملف الذي أزاله.</p>
+
+      <h2>ترتيب البحث وتسجيل الخروج</h2>
+      <p>عند تشغيل الأوامر، يحدّد CLI مفتاح API الخاص بك بهذا الترتيب بالضبط:</p>
+      <ol>
+        <li>متغير البيئة <code>PINSAY_API_KEY</code> (مفيد في مسارات CI).</li>
+        <li>ملف <code>.pinsay/credentials.env</code> في هذا المستودع.</li>
+      </ol>
+      <p>
+        يؤدي تشغيل <code>npx @pinsay/cli logout</code> إلى إزالة مفتاح هذا المستودع. إذا كان مفتاحك يأتي من متغير البيئة <code>PINSAY_API_KEY</code>، فألغِ تعيين هذا المتغير لتسجيل الخروج.
+      </p>
+
+      <div class="callout warning">
+        <div class="callout-title">لا تُودع مفتاح API الخاص بك أبدًا</div>
+        <p>لا تُودع أبداً <code>.pinsay/credentials.env</code> ولا تكتب رموز <code>pnsy_</code> مباشرة في ملفات الشيفرة المصدرية أو صور docker. وإذا شككت في أن مفتاح API قد أُودع في نظام التحكم بالإصدارات (version control)، فأعد إنشاءه فوراً من صفحة ملفك الشخصي.</p>
+      </div>
+
+      <h2>الاستضافة الذاتية وإعدادات المشغل</h2>
+      <p>إذا كنت تستضيف الواجهة الخلفية (backend) لـ PinSay API بنفسك، فاتبع إرشادات الإعداد التالية لتأمين مفاتيح API:</p>
+
+      <h3>ضبط مفتاح التشفير</h3>
+      <p>قبل تشغيل مثيل PinSay لأول مرة، أنشئ مفتاح تشفير مخصصاً بطول 32 بايت بترميز base64:</p>
+      <pre dir="ltr"><code>openssl rand -base64 32</code></pre>
+      <p>اضبط هذا المفتاح في متغيرات بيئة الخادم أو في <code>appsettings.json</code>:</p>
+      <pre dir="ltr"><code>Auth__ApiKeyEncryptionKey="&lt;generated-base64-key&gt;"</code></pre>
+
+      <h3>المفتاح الاحتياطي المشتق</h3>
+      <p>إذا لم يُضبط <code>Auth:ApiKeyEncryptionKey</code> عند بدء التشغيل، يشتق PinSay مفتاح تشفير من <code>JWT:SigningKey</code> باستخدام HKDF-SHA256 ويسجل تحذيراً. ورغم أن هذا يتيح التطوير المحلي دون أي إعداد، فإنه غير مستحسن بشدة في الإنتاج لأنه يربط آليتي أمان مختلفتين (إذ يؤدي تسرّب مفتاح توقيع JWT إلى تعريض تشفير عرض المفتاح للخطر أيضاً).</p>
+
+      <h3>ماذا يحدث عند تدوير مفتاح التشفير؟</h3>
+      <p>إذا دوّرت <code>Auth:ApiKeyEncryptionKey</code> أو غيّرته على واجهة خلفية (backend) قائمة:</p>
+      <ul>
+        <li><strong>يُعطَّل عرض المفتاح للمفاتيح الموجودة</strong>: عندما يزور المستخدمون صفحة Profile الخاصة بهم، لا يعود <code>GET /api/me/api-key</code> قادراً على فك تشفير النص المشفَّر الحالي ويعيد <code>Key display unavailable &mdash; the encryption key changed. Regenerate to get a new key.</code>.</li>
+        <li><strong>يستمر تسجيل الدخول في العمل</strong>: لأن المصادقة تتحقق من تجزئة SHA-256 في قاعدة البيانات، تظل المفاتيح الموجودة المخزنة في ملفات <code>credentials.env</code> المحلية وفي مسارات CI تعمل بالكامل.</li>
+        <li><strong>استعادة العرض</strong>: ينقر المستخدمون ببساطة على <strong>Regenerate</strong> في ملفهم الشخصي لإصدار مفتاح جديد مشفَّر بالإعداد المحدَّث.</li>
+      </ul>
+
+      <div class="callout not-available">
+        <div class="callout-title">غير متاح بعد</div>
+        <p>
+          مفاتيح API ذات النطاق المحدد (مثل مفاتيح للقراءة فقط، أو رموز مقيدة بمشروع، أو رموز محددة بوقت) ومفاتيح متعددة متزامنة لكل مستخدم غير مدعومة بعد. لكل حساب مستخدم مفتاح API شخصي نشط واحد بالضبط بصلاحيات تعكس دور حسابه.
+        </p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>ربط المصدر (Source Mapping) — وثائق PinSay</title>
+  <meta name="description" content="يختم المكوّن الإضافي لـ Vite تجزئة وقت البناء في كل مكوّن؛ ثم يلتقط التعليق هذه التجزئة ويعيدها pinsay إلى الملف والمكوّن الدقيقين.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="ربط المصدر (Source Mapping) — وثائق PinSay">
+  <meta property="og:description" content="يختم المكوّن الإضافي لـ Vite تجزئة وقت البناء في كل مكوّن؛ ثم يلتقط التعليق هذه التجزئة ويعيدها pinsay إلى الملف والمكوّن الدقيقين.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/source-mapping.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/source-mapping.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/source-mapping.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ربط المصدر (Source Mapping) — وثائق PinSay">
+  <meta name="twitter:description" content="يختم المكوّن الإضافي لـ Vite تجزئة وقت البناء في كل مكوّن؛ ثم يلتقط التعليق هذه التجزئة ويعيدها pinsay إلى الملف والمكوّن الدقيقين.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، قلّه، وكيلك ينفّذه — انقر على أي عنصر، قل ما يجب تغييره، ويطبّقه وكيلك الذكي.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg">
+  <link rel="alternate icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html" class="active" aria-current="page">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../source-mapping.html" hreflang="en">English</a></p>
+
+      <h1>من التعليق إلى الملف الذي عرضه</h1>
+      <p class="lead">عندما ينقر شخص على عنصر ويترك تعليقاً، فإن أنفع ما يمكن أن يقدمه PinSay للمطور هو <em>الملف الذي عرض ذلك العنصر</em>. وفي بناء الإنتاج، يجب ختم هذه المعلومة وقت البناء.</p>
+
+      <h2>لماذا نحتاج إلى مكوّن إضافي للبناء (build plugin)</h2>
+      <p>في التطوير، يربط React وVue بيانات المصدر الوصفية بشجرة المكوّنات الحية كأثر جانبي للترجمة في وضع التطوير، ويقرؤها الودجت (widget) دون أي إعداد: فالنقر على زر يعيد <code>src/components/Button.tsx</code>. أما بناء الإنتاج فيزيل تلك البيانات — إذ لا يحمل الترميز المصغَّر الخالي من وضع التطوير أي أسماء ملفات إطلاقاً. وبدون مساعدة، لا يؤدي النقر في الإنتاج إلى أي ملف، ويُترك المطور يبحث في الشيفرة بالأمر grep عبر فئات العناصر.</p>
+      <p>يضع المكوّن الإضافي لـ Vite سمة ثابتة عادية في الترميز نفسه، فتنجو من التصغير لأنها مجرد ترميز. والمقايضة التي يجريها مقصودة: فالصفحة لا تكشف سوى تجزئة غامضة من 8 أحرف سداسية عشرية — <strong>وليس مسارات ملفاتك أبداً</strong> — بينما تبقى خريطة التجزئة إلى الملف على جهازك، في ملف بيان (manifest) محلي.</p>
+
+      <h2>كيف يعمل الختم</h2>
+      <p>أضف المكوّن الإضافي إلى إعدادات Vite (تفعيله اختياري):</p>
+      <pre dir="ltr"><code>import pinsaySource from '@pinsay/cli/vite';
+
+export default {
+  plugins: [pinsaySource({ enabled: true })],
+};</code></pre>
+      <p>يعمل مع ملفات React (<code>.jsx</code>/<code>.tsx</code>) وVue (<code>.vue</code>). وأدوات Babel التي يحتاج إليها (<code>@babel/parser</code>، <code>@babel/traverse</code>، <code>@babel/generator</code>) تأتي كتبعيات متعدية (transitive) لـ <code>@vitejs/plugin-react</code>، لذا لا يحتاج مشروع React+Vite العادي إلى تثبيت أي شيء إضافي. ويُتخطى الملف الذي يتعذر تحليله مع تحذير — فالختم لا يكسر البناء أبداً.</p>
+      <p>في وقت البناء، يضع المكوّن الإضافي ختماً على <strong>عناصر المضيف الجذرية (root host elements)</strong> لكل مكوّن — ويسهم الجزء (fragment) بكل جذوره العليا، أما المكوّن الذي يعرض مكوّناً آخر فقط فلا يسهم بشيء، لذا يقع الختم على المكوّن الذي يملك الترميز فعلياً:</p>
+      <pre dir="ltr"><code>&lt;div class="card" data-component-source="a3f9c2b1"&gt;…&lt;/div&gt;</code></pre>
+      <p>التجزئة هي <code>sha1(repo-relative path + "#" + export name)</code>، مقتطعة إلى 8 أحرف سداسية عشرية. وهناك خاصيتان مهمتان:</p>
+      <ul>
+        <li><strong>تُشتق من المسار والاسم فقط</strong> — لا من محتويات الملف أو أرقام الأسطر — لذا لا يبطل تعديل ملف التعليقات التي التُقطت قبل أشهر. وهي تتغير فقط عند نقل الملف أو إعادة تسمية المكوّن، وهو بالضبط الوقت الذي تتوقف فيه الهوية القديمة عن كونها صحيحة.</li>
+        <li><strong>نسبية إلى جذر git</strong> وبفواصل POSIX، لذا ينتج المستودع نفسه التجزئات نفسها على كل جهاز وعلى كل مشغّل CI (runner).</li>
+      </ul>
+      <p>إلى جانب الأختام، يكتب البناء ملف بيان محلياً — <code>.pinsay/manifest.json</code> — يربط كل تجزئة بملفها واسم مكوّنها، ويختم <code>&lt;html data-build-sha="…"&gt;</code> انطلاقاً من الإيداع (commit) الحالي، وهو ما تستفيد منه صفحة <a href="deployments.html">النشر</a>.</p>
+
+      <div class="callout security">
+        <div class="callout-title">يبقى البيان على جهازك</div>
+        <p>يُولَّد <code>.pinsay/manifest.json</code> ويُدرج في gitignore — فلا يُودع أبداً ولا يُرفع أبداً. ولا تكشف صفحة الإنتاج سوى التجزئات الغامضة؛ أما مسارات الملفات فتوجد في مكان واحد فقط: ملف البيان على جهاز المطور الذي يحوّلها إلى ملفات.</p>
+      </div>
+
+      <h2>من التجزئة إلى الملف</h2>
+      <p>عند التقاط تعليق، تُسجَّل التجزئة المختومة للعنصر الذي نُقر عليه. وتطابقها واجهة سطر الأوامر (CLI) مع ملف البيان المحلي:</p>
+      <pre dir="ltr"><code>npx @pinsay/cli@latest get 42 --json</code></pre>
+      <p>يحمل عرض JSON التعليق بالإضافة إلى كائن <code>resolvedSource</code>، ويحقن <code>npx @pinsay/cli apply</code> النتيجة نفسها في التعليمات (prompt) بصيغة <code>Source: src/components/Card.tsx (Card)</code> — فيفتح الذكاء الاصطناعي الملف الصحيح بدلاً من البحث.</p>
+
+      <h2>النتائج الثلاث لعملية التحديد</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>النتيجة</th>
+              <th>المعنى</th>
+              <th>ما تحصل عليه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>manifest</code></td>
+              <td>التجزئة موجودة في البيان الحالي</td>
+              <td>مسار الملف واسم المكوّن</td>
+            </tr>
+            <tr>
+              <td><code>stale</code></td>
+              <td>التجزئة غير موجودة في ملف البيان الحالي لكنها موجودة في السابق — أُعيدت تسمية المكوّن أو نُقل منذ التقاط التعليق</td>
+              <td>الاسم السابق، تلميحاً للبحث: <code>search for "Card"</code></td>
+            </tr>
+            <tr>
+              <td><code>unknown</code></td>
+              <td>لا يوجد بيان، أو لا يعرف أي من الملفين التجزئة</td>
+              <td>لا ملف — يرجع الأمر apply إلى لقطة العنصر وفئاته (classes)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>ملف البيان السابق هو مفتاح الصف الأوسط: ففي كل بناء يُدوَّر <code>manifest.json</code> القديم إلى <code>manifest.prev.json</code> (دون دمج أبداً)، لذا تبقى الخريطة التي كانت حالية وقت التقاط التعليق متاحة بعد إعادة تسمية واحدة، خلف الخريطة الجديدة.</p>
+
+      <h3>التجزئة القديمة لا تعيق تنفيذ apply</h3>
+      <p>إعادة تسمية مكوّن أمر عادي في قاعدة شيفرة حية، ولا يجوز أن تُترك التعليقات الملتقطة قبل إعادة التسمية عالقة بسببها. وعندما تتبين التجزئة أنها قديمة، تذكر تعليمات apply (prompt) ذلك صراحةً وتواصل العمل:</p>
+      <pre dir="ltr"><code>Source: UNRESOLVED — source hash a3f9c2b1 is not in the current manifest
+        (renamed or moved since this comment was captured).
+  Fallback: search for "Card" in the codebase, then edit the element the comment describes.</code></pre>
+      <p>الاسم السابق من <code>manifest.prev.json</code> هو المعلومة الوحيدة التي تحوّل طريقاً مسدوداً إلى أمر grep واحد.</p>
+
+      <h2>إعادة بناء ملف البيان: <code>npx @pinsay/cli map --from-source</code></h2>
+      <p>ملف البيان ناتج ثانوي لتشغيل عملية بناء، أي أنه لا يوجد إلا حيث شغّل أحدهم عملية بناء. وهناك حالتان تتركان المطور بلا ملف بيان وهو يحتاج إليه الآن:</p>
+      <ul>
+        <li><strong>نسخة مستنسخة جديدة (fresh clone).</strong> يُولَّد ملف البيان ويُدرج في gitignore، لذا تبدأ النسخة المستنسخة بدونه — ولا يشغّل الأمران <code>apply</code> و<code>doctor</code> عملية بناء عمداً لإصلاح ذلك (فعملية البناء بطيئة ولها آثار جانبية لم يطلبها أحد).</li>
+        <li><strong>إعادة تسمية جعلت كل التجزئات قديمة.</strong> بعد إعادة تسمية المكوّنات، لم تعد التجزئات المختومة في التعليقات الحالية تتطابق مع ملف بيان بُني من الأسماء الجديدة.</li>
+      </ul>
+      <p>تُصلَح الحالتان بالطريقة نفسها، دون اتصال بالإنترنت ودون عملية بناء:</p>
+      <pre dir="ltr"><code>npx @pinsay/cli@latest map --from-source</code></pre>
+      <p>يجتاز ملفات <code>.jsx</code>/<code>.tsx</code>/<code>.vue</code> (متخطياً <code>node_modules</code> ومخرجات البناء وما شابهها)، ويشغّل تحليل الختم نفسه على المصدر، ويكتب ملف البيان نفسه الذي كان المكوّن الإضافي سيكتبه — مع تدوير أي ملف بيان موجود إلى <code>manifest.prev.json</code> أولاً، فتظل الأسماء القديمة متاحة في حالة إعادة التسمية. ولا يُختم شيء على القرص: فالمخرج هو الخريطة وليس الترميز. ويُتخطى الملف الذي يتعذر تحليله ويُذكر اسمه، ولا يتسبب أبداً في إيقاف التشغيل.</p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

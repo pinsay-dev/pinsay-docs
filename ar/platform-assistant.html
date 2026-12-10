@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="slack-app-id" content="A0CDV0KTT4N">
+  <title>مساعد المنصة (المشغلون) — وثائق PinSay</title>
+  <meta name="description" content="لمشغّلي PinSay: اسأل عبر مساحات العمل عن الباقات والنشاط واستخدام الذكاء الاصطناعي، وأكّد إيقافاً مؤقتاً أو استئنافاً." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PinSay">
+  <meta property="og:title" content="مساعد المنصة (المشغلون) — وثائق PinSay">
+  <meta property="og:description" content="لمشغّلي PinSay: اسأل عبر مساحات العمل عن الباقات والنشاط واستخدام الذكاء الاصطناعي، وأكّد إيقافاً مؤقتاً أو استئنافاً.">
+  <meta property="og:url" content="https://pinsay.dev/docs/ar/platform-assistant.html">
+  <link rel="alternate" hreflang="en" href="https://pinsay.dev/docs/platform-assistant.html">
+  <link rel="canonical" href="https://pinsay.dev/docs/ar/platform-assistant.html">
+  <meta property="og:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:secure_url" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PinSay: ثبّته، وقل ما تريد، وكيلك ينفّذه — انقر على أي عنصر، وقل ما يجب تغييره، وسيطبّق وكيل الذكاء الاصطناعي لديك ذلك.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="مساعد المنصة (المشغلون) — وثائق PinSay">
+  <meta name="twitter:description" content="لمشغّلي PinSay: اسأل عبر مساحات العمل عن الباقات والنشاط واستخدام الذكاء الاصطناعي، وأكّد إيقافاً مؤقتاً أو استئنافاً.">
+  <meta name="twitter:image" content="https://pinsay.dev/assets/social/pinsay-share-2026-10-b.png">
+  <meta name="twitter:image:alt" content="PinSay: ثبّته، وقل ما تريد، وكيلك ينفّذه — انقر على أي عنصر، وقل ما يجب تغييره، وسيطبّق وكيل الذكاء الاصطناعي لديك ذلك.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/pinsay-mark.svg" />
+  <link rel="alternate icon" href="../../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-rtl.css" />
+  <link rel="stylesheet" href="../../assets/site-header.css" />
+</head>
+<body>
+  <a class="skip" href="#doc">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../index.html" class="brand">
+        <img class="brand-wordmark" src="../../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
+        <img class="brand-mark" src="../../assets/pinsay-mark.svg" alt="" width="28" height="31" />
+        <span class="brand-name">PinSay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
+      <div class="wrap">
+        <a href="/#who">Who it's for</a>
+        <a href="/#how">How it works</a>
+        <a href="/#vs">Why PinSay</a>
+        <a href="/#install">Install</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="https://app.pinsay.dev">Log in</a>
+        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+  <div class="shell" dir="rtl">
+    <aside class="sidebar">
+      <a href="index.html" class="brand"><span class="brand-tag">الوثائق</span></a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">المحتويات</button>
+      <nav class="nav-links" id="docs-nav" aria-label="الوثائق">
+      <!-- nav:start -->
+        <div class="nav-group">
+          <h2>الوثائق</h2>
+          <a href="index.html">كل الوثائق</a>
+        </div>
+        <div class="nav-group">
+          <h2>البدء</h2>
+          <a href="install.html">البدء السريع</a>
+          <a href="init-reference.html">مرجع الأمر init</a>
+        </div>
+        <div class="nav-group">
+          <h2>سير العمل</h2>
+          <a href="apply.html">التطبيق (Apply)</a>
+          <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
+          <a href="deployments.html">عمليات النشر</a>
+          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="notifications.html">الإشعارات والتحقق</a>
+        </div>
+        <div class="nav-group">
+          <h2>التكامل</h2>
+          <a href="mcp.html">ربط أداة الذكاء الاصطناعي</a>
+          <a href="figma.html">Figma</a>
+        </div>
+        <div class="nav-group">
+          <h2>الإعدادات</h2>
+          <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
+          <a href="project-settings.html">إعدادات المشروع</a>
+          <a href="assistant.html">مساعد مساحة العمل</a>
+          <a href="platform-assistant.html" class="active" aria-current="page">مساعد المنصة (للمشغّلين)</a>
+          <a href="workspaces.html">مساحات العمل</a>
+          <a href="pinning.html">تثبيت الودجت</a>
+        </div>
+        <div class="nav-group">
+          <h2>إضافة المتصفح</h2>
+          <a href="extension-changelog.html">الإضافة: ما الجديد</a>
+        </div>
+        <div class="nav-group">
+          <h2>الخصوصية والاستضافة الذاتية</h2>
+          <a href="../../data.html">البيانات والاستضافة الذاتية</a>
+        </div>
+        <div class="nav-group">
+          <h2>قانوني</h2>
+          <a href="../../privacy.html">سياسة الخصوصية</a>
+          <a href="../../terms.html">شروط الخدمة</a>
+        </div>
+      <!-- nav:end -->
+      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
+      </nav>
+    </aside>
+
+    <main class="content" id="doc">
+      <div class="wrap">
+      <p class="lang-switch" lang="en" dir="ltr"><a href="../platform-assistant.html" hreflang="en">English</a></p>
+
+      <h1>مساعد المنصة (المشغلون)</h1>
+      <p class="lead">لمشغّلي PinSay: اسأل عبر مساحات العمل عن الباقات والنشاط واستخدام الذكاء الاصطناعي ومعدلات التبني، وجهّز إيقافاً مؤقتاً أو استئنافاً لمساحة عمل واحدة.</p>
+
+      <h2>من يمكنه استخدامه</h2>
+      <p>مشغّلو المنصة المسجّلون دخولهم في وحدة تحكم المشغل. لا يستطيع مالكو مساحات العمل ولا المشرفون المشاركون ولا أصحاب المصلحة ولا جلسات مفتاح API ولا جلسات انتحال الهوية (impersonation) استخدامه. افتح <strong>Platform assistant</strong> في الشريط الجانبي لوحدة تحكم المشغل. غير متاح في التثبيتات المحلية (on-prem).</p>
+
+      <h2>النطاق</h2>
+      <p>تعرض كل محادثة نطاقها: <strong>All workspaces</strong>، أو ما يصل إلى <strong>5</strong> مساحات عمل تختارها. يؤدي تغيير النطاق إلى بدء محادثة جديدة. ولا يتبع النطاق أبداً مساحة العمل التي كنت فيها آخر مرة.</p>
+
+      <h2>ما يمكنه الإجابة عنه</h2>
+      <ul>
+        <li>دليل مساحات العمل: الحالة (متوقفة أو مجدولة للحذف)، وأعداد المشاريع والتعليقات والأعضاء.</li>
+        <li>الباقات وما تتضمنه باقة كل مساحة عمل.</li>
+        <li>حجم التعليقات والتفعيل حسب مساحة العمل والمشروع والحالة والتاريخ.</li>
+        <li>استخدام الذكاء الاصطناعي: الميزات المفعّلة ومزوّدها ونموذجها، والأسئلة والإجراءات المستخدمة هذا الشهر.</li>
+      </ul>
+      <p>تذكر الإجابات النطاق وعوامل التصفية والفترة بتوقيت UTC. تعني “قيد الانتظار” الحالة جاهز. لا يجيب المساعد عن سؤال من كتب تعليقاً ما، ولا يعرض تعليقات فردية.</p>
+
+      <h2>الإجراءان الوحيدان</h2>
+      <p>يمكنه تجهيز <strong>إيقاف مساحة عمل واحدة مؤقتًا</strong> أو <strong>استئناف مساحة عمل واحدة</strong>. لا شيء غير ذلك.</p>
+      <ol>
+        <li>تحدد بطاقة التأكيد مساحة العمل، والحالة الحالية والحالة الناتجة، والآثار الجانبية.</li>
+        <li>أنت <strong>تؤكد</strong> أو <strong>تلغي</strong>. لا تُعتبر أي رسالة في المحادثة تأكيداً.</li>
+        <li>تنتهي صلاحية البطاقة بعد <strong>5 دقائق</strong> وتغطي مساحة عمل واحدة وإجراءً واحداً.</li>
+        <li>لا يستطيع مسؤول مساحة العمل رفع إيقاف فرضه المشغل. ويؤدي استئناف مساحة عمل مجدولة للحذف إلى إعادة جدولة الحذف وفق القاعدة الحالية التي تفرض حداً أدنى قدره 24 ساعة، وتنص البطاقة على ذلك.</li>
+      </ol>
+
+      <h2>ما لا يُرسل أبداً</h2>
+      <p>لا يُرسل إلى مزوّد الذكاء الاصطناعي سوى السؤال والحد الأدنى من البيانات الوصفية للمنصة (أسماء مساحات العمل والباقات والأعداد والتواريخ). ولا تُجلب البيانات التالية ولا تُرسل أبداً، حتى لو طلبت ذلك: نصوص التعليقات والردود أو عناوينها، والتعليقات الخاصة، ولقطات الشاشة والتسجيلات والملفات، وعناوين URL للصفحات والمحدّدات، وقيم الحقول المخصصة، وقواعد الذكاء الاصطناعي، وأسماء الأعضاء وعناوين بريدهم الإلكتروني، والرموز والمفاتيح، وتفاصيل الدفع، وملاحظات المشغل، وحمولات سجل التدقيق، وتصديرات العملاء.</p>
+      <p>تُرفض بيانات العملاء الملصقة، مثل عناوين البريد الإلكتروني والتصديرات والجداول. عدّل السؤال واسأل مجدداً.</p>
+
+      <h2>الحدود والإعدادات</h2>
+      <p>افتراضياً 100 سؤال شهرياً و5 أسئلة في الدقيقة و20 إجراءً شهرياً؛ وغيّرها في <strong>Settings → AI limits</strong>. أما مفتاح تشغيل المساعد وإيقافه ومزوّده ونموذجه فهي في <strong>Settings → AI</strong>، وهي منفصلة عن الترجمة وعن مساعد مساحة العمل. الافتراضي هو Anthropic مع Claude Haiku. فتح الصفحة لا يستدعي أي مزوّد أبداً.</p>
+
+      <h2>التدقيق والمحادثات</h2>
+      <p>يُسجَّل كل سؤال وإجراء لأغراض التدقيق على هيئة بيانات وصفية فقط: من نفّذه، والنطاق، والإجراء، والنتيجة، وأعداد الاستخدام، دون النص أبداً. وتُمسح المحادثة عند New chat أو تغيير النطاق أو تسجيل الخروج، ولا تُحفظ أبداً.</p>
+      </div>
+
+      <footer>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/docs.js" defer></script>
+  <script src="../../assets/site-header.js" defer></script>
+  <script src="../../assets/social-links.js?v=2" data-autoload defer></script>
+  <script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
