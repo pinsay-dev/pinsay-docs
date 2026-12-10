@@ -8,7 +8,7 @@
 //   node build-shell.mjs [--check]   (from this folder)
 //
 // --check reports what would change and exits 1 if anything would, for CI.
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -135,6 +135,37 @@ ${pageScripts}</body>
 `;
 }
 
+// ── Language links (2026-12-10) ─────────────────────────────────────────────────────────────────
+// The Arabic copy of a page lives at ar/<same file>. Every English page that has one gets a link
+// to it at the top of its content, and both copies get the same three hreflang alternates (en, ar,
+// x-default = en) right after their canonical. The Arabic URL is the Arabic copy's own canonical, so
+// a copy whose canonical points elsewhere (ar/mcp.html → the Arabic MCP guide) is followed there.
+// Arabic pages keep their hand-written shell; only their alternates are rewritten here.
+const arDir = join(here, 'ar');
+const canonicalOf = (html) => (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+const ALT_RE = /\n[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*\/?>/g;
+const AR_DOCS = 'https://pinsay.dev/docs/ar/';
+
+/** Removes every hreflang alternate, then (when both URLs are known) adds the three after the canonical. */
+function withAlternates(html, en, ar) {
+  const out = html.replace(ALT_RE, '');
+  if (!en || !ar) return out;
+  const block = [
+    `  <link rel="alternate" hreflang="en" href="${en}">`,
+    `  <link rel="alternate" hreflang="ar" href="${ar}">`,
+    `  <link rel="alternate" hreflang="x-default" href="${en}">`,
+  ].join('\n');
+  return out.replace(/(\n[ \t]*<link rel="canonical"[^>]*>)/, `$1\n${block}`);
+}
+
+/** The Arabic copy's canonical URL for an English file, or undefined when there is no copy. */
+function arCanonical(file) {
+  const path = join(arDir, file);
+  return existsSync(path) ? canonicalOf(readFileSync(path, 'utf8')) : undefined;
+}
+
+const SWITCH_RE = /^\n[ \t]*<p class="lang-switch"[^\n]*<\/p>(?=\n)/;
+
 const files = readdirSync(here).filter((f) => f.endsWith('.html'));
 const changed = [];
 const skipped = [];
@@ -178,6 +209,12 @@ for (const file of files) {
     .replace(/(\s*<\/div>)+\s*$/, '');
   inner = inner.replace(/^\s*<(div|span) class="badge">[\s\S]*?<\/\1>\s*\n/m, '');
   inner = inner.trimEnd();
+  inner = inner.replace(SWITCH_RE, '');
+  const arUrl = arCanonical(file);
+  if (arUrl) {
+    const arHref = new URL(arUrl).pathname;
+    inner = `\n      <p class="lang-switch" lang="ar" dir="rtl"><a href="${arHref}" hreflang="ar">العربية</a></p>${inner}`;
+  }
 
   // `no-js` is removed by docs.js on load. Without it the stylesheet's scriptless fallback (nav
   // stacked and visible instead of behind a button that cannot open) would never apply.
@@ -188,10 +225,27 @@ for (const file of files) {
   if (!head.includes('assets/site-header.css')) {
     head = head.replace('</head>', '  <link rel="stylesheet" href="../assets/site-header.css" />\n</head>');
   }
+  head = withAlternates(head, canonicalOf(html), arUrl);
   const next = `${head}\n${shell(file, inner, pageScripts)}`;
 
   if (next !== html) {
     changed.push(file);
+    if (!checkOnly) writeFileSync(path, next, 'utf8');
+  }
+}
+
+// Arabic pages: alternates only. A copy whose canonical is not under /docs/ar/ is a duplicate of a
+// page that lives elsewhere and carries no alternates of its own.
+const arFiles = existsSync(arDir) ? readdirSync(arDir).filter((f) => f.endsWith('.html')) : [];
+for (const file of arFiles) {
+  const path = join(arDir, file);
+  const html = readFileSync(path, 'utf8');
+  const own = canonicalOf(html);
+  const enPath = join(here, file);
+  const en = existsSync(enPath) ? canonicalOf(readFileSync(enPath, 'utf8')) : undefined;
+  const next = withAlternates(html, en, own && own.startsWith(AR_DOCS) ? own : undefined);
+  if (next !== html) {
+    changed.push(`ar/${file}`);
     if (!checkOnly) writeFileSync(path, next, 'utf8');
   }
 }

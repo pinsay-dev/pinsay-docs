@@ -5,6 +5,8 @@ Static HTML pages served at https://pinsay.dev/docs/ (and docs.pinsay.dev). No b
 ## Rules
 - `pages.json` is the page list: every page is listed, every listed file exists. Nav blocks in each page are
   regenerated with `node build-shell.mjs` after editing `pages.json`.
+- Arabic copies live in `ar/` under the same file names. `node build-shell.mjs` adds the `العربية` link to each
+  English page that has a copy and writes the en/ar/x-default `hreflang` alternates on both; never hand-edit them.
 - Shared header, fonts and scripts come from the site (`../assets/…`): never copy them here.
 - `mcp.html`'s client block (between `<!-- mcp-clients:start -->` and `<!-- mcp-clients:end -->`) is generated
   from `mcp-clients.json` by the site's tooling: edit `mcp-clients.json`, not the block.
