@@ -449,7 +449,7 @@ claude plugin install pinsay@pinsay</code></pre>
       <p><strong>Use it:</strong></p>
       <ul>
         <li><code dir="ltr">/pinsay:queue</code> lists the comments that are ready to apply. It changes nothing.</li>
-        <li><code dir="ltr">/pinsay:apply</code> applies all of them, or only the ones you name: <code dir="ltr">/pinsay:apply 12 15</code>. It commits each change and marks the comment applied. It never pushes.</li>
+        <li><code dir="ltr">/pinsay:apply</code> applies all of them, or only the ones you name: <code dir="ltr">/pinsay:apply 12 15</code>. It commits the changes (one commit for all, or one per comment, as your project's commit style says) and marks the comments applied. It never pushes.</li>
       </ul>
       <p><strong>Remove:</strong> Run <code dir="ltr">claude plugin uninstall pinsay</code>. Then remove PinSay in Profile → Connected apps.</p>
       <p>The plugin is open source: <a href="https://github.com/pinsay-dev/pinsay-claude-plugin" rel="noopener">pinsay-claude-plugin on GitHub</a>.</p>
