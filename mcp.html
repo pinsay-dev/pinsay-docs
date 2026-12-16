@@ -436,6 +436,24 @@ bearer_token_env_var = &quot;PINSAY_API_KEY&quot;</code></pre></details>
   </section>
 <!-- mcp-clients:end -->
 
+      <h3 id="claude-code-plugin">PinSay plugin for Claude Code</h3>
+      <p>
+        The plugin sets up the hosted connector for you and adds two commands and a skill for applying comments. Use it instead of the <code>claude mcp add</code> line above, not together with it.
+      </p>
+      <p><strong>Install:</strong> The plugin is listed in Claude's plugin directory. In your terminal:</p>
+      <pre dir="ltr"><code>claude plugin install pinsay@anthropic-plugin-directory</code></pre>
+      <p>If your Claude Code does not know that directory, update it, or install from GitHub:</p>
+      <pre dir="ltr"><code>claude plugin marketplace add pinsay-dev/pinsay-claude-plugin
+claude plugin install pinsay@pinsay</code></pre>
+      <p><strong>Sign in:</strong> In Claude Code run <code dir="ltr">/mcp</code>, choose pinsay, then Authenticate. Your browser opens PinSay: pick the workspace and approve.</p>
+      <p><strong>Use it:</strong></p>
+      <ul>
+        <li><code dir="ltr">/pinsay:queue</code> lists the comments that are ready to apply. It changes nothing.</li>
+        <li><code dir="ltr">/pinsay:apply</code> applies all of them, or only the ones you name: <code dir="ltr">/pinsay:apply 12 15</code>. It commits each change and marks the comment applied. It never pushes.</li>
+      </ul>
+      <p><strong>Remove:</strong> Run <code dir="ltr">claude plugin uninstall pinsay</code>. Then remove PinSay in Profile → Connected apps.</p>
+      <p>The plugin is open source: <a href="https://github.com/pinsay-dev/pinsay-claude-plugin" rel="noopener">pinsay-claude-plugin on GitHub</a>.</p>
+
       <h3>API key instead of sign-in</h3>
       <p>
         Send <code>Authorization: Bearer &lt;your PinSay API key&gt;</code> with each request. For example, in Claude Code:

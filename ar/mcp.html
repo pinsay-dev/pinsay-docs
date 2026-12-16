@@ -436,6 +436,24 @@ bearer_token_env_var = &quot;PINSAY_API_KEY&quot;</code></pre></details>
   </section>
 <!-- mcp-clients:end -->
 
+      <h3 id="claude-code-plugin">إضافة PinSay لـ Claude Code</h3>
+      <p>
+        تُعدّ الإضافة الموصل المستضاف نيابةً عنك، وتضيف أمرين ومهارة (skill) لتطبيق التعليقات. استخدمها بدلاً من سطر <code dir="ltr">claude mcp add</code> أعلاه، وليس معه.
+      </p>
+      <p><strong>التثبيت:</strong> الإضافة مدرجة في دليل إضافات Claude. في الطرفية:</p>
+      <pre dir="ltr"><code>claude plugin install pinsay@anthropic-plugin-directory</code></pre>
+      <p>إن لم يتعرّف Claude Code لديك على هذا الدليل، فحدّثه، أو ثبّت الإضافة من GitHub:</p>
+      <pre dir="ltr"><code>claude plugin marketplace add pinsay-dev/pinsay-claude-plugin
+claude plugin install pinsay@pinsay</code></pre>
+      <p><strong>تسجيل الدخول:</strong> في Claude Code شغّل <code dir="ltr">/mcp</code>، واختر pinsay ثم Authenticate. يفتح المتصفح PinSay: اختر مساحة العمل ووافق.</p>
+      <p><strong>الاستخدام:</strong></p>
+      <ul>
+        <li>الأمر <code dir="ltr">/pinsay:queue</code> يعرض التعليقات الجاهزة للتطبيق، ولا يغيّر شيئًا.</li>
+        <li>الأمر <code dir="ltr">/pinsay:apply</code> يطبّقها كلها، أو التعليقات التي تحددها فقط: <code dir="ltr">/pinsay:apply 12 15</code>. ينفّذ commit لكل تغيير ويعلّم التعليق كمطبّق، ولا ينفّذ push أبدًا.</li>
+      </ul>
+      <p><strong>الإزالة:</strong> شغّل <code dir="ltr">claude plugin uninstall pinsay</code>، ثم أزل PinSay من الملف الشخصي ← التطبيقات المتصلة.</p>
+      <p>الإضافة مفتوحة المصدر: <a href="https://github.com/pinsay-dev/pinsay-claude-plugin" rel="noopener">pinsay-claude-plugin على GitHub</a>.</p>
+
       <h3>مفتاح API بدلاً من تسجيل الدخول</h3>
       <p>
         أرسل <code>Authorization: Bearer &lt;your PinSay API key&gt;</code> مع كل طلب. على سبيل المثال، في Claude Code:
