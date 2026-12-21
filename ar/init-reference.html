@@ -98,7 +98,7 @@
           <a href="apply.html">التطبيق (Apply)</a>
           <a href="source-mapping.html">ربط المصدر (Source Mapping)</a>
           <a href="deployments.html">عمليات النشر</a>
-          <a href="comment-fields.html">حقول التعليق</a>
+          <a href="comment-fields.html">حقول الملاحظة</a>
           <a href="notifications.html">الإشعارات والتحقق</a>
         </div>
         <div class="nav-group">
@@ -214,7 +214,7 @@
       </div>
 
       <h2>تسليم الودجت: إضافة Chrome افتراضيًا، والتضمين عند الرغبة</h2>
-      <p>افتراضيًا، يهيّئ <code>npx @pinsay/cli init</code> مستودعك لاستخدام <strong>إضافة PinSay لمتصفح Chrome</strong>: يفحص المراجعون أي صفحة ويعلّقون عليها دون تغيير كود تطبيقك، ويُسجَّل <code>"delivery": "extension"</code> في <code>.pinsay/config.json</code>.</p>
+      <p>افتراضيًا، يهيّئ <code>npx @pinsay/cli init</code> مستودعك لاستخدام <strong>إضافة PinSay لمتصفح Chrome</strong>: يفحص المراجعون أي صفحة ويضيفون ملاحظات عليها دون تغيير كود تطبيقك، ويُسجَّل <code>"delivery": "extension"</code> في <code>.pinsay/config.json</code>.</p>
       <p>إذا كنت تريد تضمين سكربت الودجت وعنصره مباشرة في الكود المصدري لتطبيقك، شغّل:</p>
       <pre dir="ltr"><code>npx @pinsay/cli embed</code></pre>
       <p>
@@ -387,11 +387,11 @@
       <h2>إزالة PinSay من المستودع: <code>remove</code></h2>
       <p>لإزالة تهيئة PinSay وملفات المهارات والكود المضمَّن بالكامل من المستودع الحالي:</p>
       <pre dir="ltr"><code>npx @pinsay/cli remove [--dry-run] [--yes] [--json]</code></pre>
-      <p>يحذف <code>remove</code> المجلد <code>.pinsay/</code>، وملفات مهارات PinSay المثبتة، وكتل الاستبعاد من <code>.git/info/exclude</code>، ومقتطفات الودجت المحقونة من ملفات HTML وملفات بيئة التطوير. ويطلب تأكيدًا والخيار الافتراضي <strong>No</strong> (استخدم <code>--yes</code> في البيئات الآلية). ويعمل دون اتصال ولا يؤثر في التعليقات الموجودة على الخادم.</p>
+      <p>يحذف <code>remove</code> المجلد <code>.pinsay/</code>، وملفات مهارات PinSay المثبتة، وكتل الاستبعاد من <code>.git/info/exclude</code>، ومقتطفات الودجت المحقونة من ملفات HTML وملفات بيئة التطوير. ويطلب تأكيدًا والخيار الافتراضي <strong>No</strong> (استخدم <code>--yes</code> في البيئات الآلية). ويعمل دون اتصال ولا يؤثر في الملاحظات الموجودة على الخادم.</p>
 
       <h2>فحص الحالة: <code>status</code></h2>
       <p>
-        يؤدي تشغيل <code>status</code> بدون وسيطات إلى عرض نظرة عامة سريعة على جلستك المصادق عليها، المشروع المتصل، والتعليقات قيد الانتظار:
+        يؤدي تشغيل <code>status</code> بدون وسيطات إلى عرض نظرة عامة سريعة على جلستك المصادق عليها، المشروع المتصل، والملاحظات قيد الانتظار:
       </p>
       <pre dir="ltr"><code>npx @pinsay/cli status</code></pre>
       <p>
@@ -401,12 +401,12 @@
   Project     My App (my-app)
   Pending     3 comments to apply → npx @pinsay/cli apply</code></pre>
       <p>
-        (ملاحظة: <code>status &lt;number&gt; &lt;state&gt;</code> و <code>status --deployed [sha]</code> لإدارة حالات التعليقات وعلامات نشر CI.)
+        (تنبيه: <code>status &lt;number&gt; &lt;state&gt;</code> و <code>status --deployed [sha]</code> لإدارة حالات الملاحظات وعلامات نشر CI.)
       </p>
 
       <h2>فتح لوحة التحكم: <code>open</code></h2>
       <p>
-        انتقل مباشرة إلى تعليقات مشروعك في لوحة تحكم PinSay على الويب:
+        انتقل مباشرة إلى ملاحظات مشروعك في لوحة تحكم PinSay على الويب:
       </p>
       <pre dir="ltr"><code>npx @pinsay/cli open [--project &lt;key&gt;] [--print]</code></pre>
       <p>يطلق <code>open</code> المتصفح الافتراضي في نظامك مباشرة على العنوان <code>&lt;dashboard URL&gt;/comments?project=&lt;key&gt;</code> دون أي طلبات شبكة. مرّر <code>--print</code> لطباعة عنوان URL الهدف دون تشغيل المتصفح.</p>
@@ -435,18 +435,18 @@
       <h2>استكشاف الأخطاء وإصلاحها &amp; المزالق الشائعة</h2>
       <ul>
         <li><strong>مفتاح API غير صالح (رمز الخروج 3)</strong>: تحقق من أنك نسخت مفتاح API كاملًا من صفحة ملفك الشخصي وأنه لم يُعَد توليده. وإذا أعدت توليد مفتاحك في لوحة تحكم الويب، فقد أُبطل المفتاح السابق فورًا.</li>
-        <li><strong>لا يمكن لهذا الحساب إنشاء مشاريع (رمز الخروج 3)</strong>: حسابات أصحاب المصلحة أو العملاء مقتصرة على عرض التعليقات ولا يمكنها إنشاء مشاريع جديدة. يجب أن ينشئ مالك المؤسسة أو مسؤولها المشروع، أو يدعوك بصلاحيات المطور.</li>
+        <li><strong>لا يمكن لهذا الحساب إنشاء مشاريع (رمز الخروج 3)</strong>: حسابات أصحاب المصلحة أو العملاء مقتصرة على عرض الملاحظات ولا يمكنها إنشاء مشاريع جديدة. يجب أن ينشئ مالك المؤسسة أو مسؤولها المشروع، أو يدعوك بصلاحيات المطور.</li>
         <li>
           <strong>المفتاح موجود بالفعل، اختر آخر</strong>: يجب أن تكون مفاتيح المشاريع فريدة داخل مؤسستك. قدم معرّف نصي (Slug) مميزاً أو اربط بالمشروع الموجود باستخدام <code>--project &lt;key&gt;</code>.
         </li>
         <li>
-          <strong>التعليقات محظورة بعد النشر</strong>: إذا فعّلت فرض المنشأ على مشروعك، تأكد من أن المنشأ المنشور يطابق عنوان URL البيئة المهيأ. راجع <a href="project-settings.html">إعدادات المشروع</a>.
+          <strong>الملاحظات محظورة بعد النشر</strong>: إذا فعّلت فرض المنشأ على مشروعك، تأكد من أن المنشأ المنشور يطابق عنوان URL البيئة المهيأ. راجع <a href="project-settings.html">إعدادات المشروع</a>.
         </li>
       </ul>
       </div>
 
       <footer>
-        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة وتعليق للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
+        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; ملاحظات بنقرة للفرق التي تبني باستخدام الذكاء الاصطناعي. <a href="/terms.html#company">بيانات الشركة</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
       </footer>
     </main>
   </div>

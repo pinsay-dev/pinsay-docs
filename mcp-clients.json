@@ -83,7 +83,7 @@
       },
       "note": {
         "en": "Chat only: claude.ai reads comments, replies and changes a status. It cannot edit or commit your code.",
-        "ar": "للمحادثة فقط: يقرأ claude.ai التعليقات ويرد عليها ويغيّر الحالة. لا يستطيع تعديل شيفرتك أو عمل commit لها."
+        "ar": "للمحادثة فقط: يقرأ claude.ai الملاحظات ويرد عليها ويغيّر الحالة. لا يستطيع تعديل شيفرتك أو عمل commit لها."
       },
       "codeApply": false
     },
@@ -466,7 +466,7 @@
       },
       "note": {
         "en": "Chat only: ChatGPT reads comments, replies and changes a status. It cannot edit or commit your code.",
-        "ar": "للمحادثة فقط: يقرأ ChatGPT التعليقات ويرد عليها ويغيّر الحالة. لا يستطيع تعديل شيفرتك أو عمل commit لها."
+        "ar": "للمحادثة فقط: يقرأ ChatGPT الملاحظات ويرد عليها ويغيّر الحالة. لا يستطيع تعديل شيفرتك أو عمل commit لها."
       },
       "codeApply": false
     }
