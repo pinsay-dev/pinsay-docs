@@ -149,7 +149,7 @@
       </p>
 
       <p>
-        اختر أداتك. تعرض كل أداة مكان الإعداد، وطريقة تسجيل الدخول، وكيفية التحقق من عمل الاتصال، وكيفية فصله. تعني “تم الاختبار” أن PinSay شغّل هذا الإعداد بالضبط من البداية إلى النهاية؛ وتعني “لم يُختبر بعد” أننا نتبع تعليمات الأداة نفسها لكننا لم نشغّله.
+        اختر أداتك. تعرض كل أداة مكان الإعداد، وطريقة تسجيل الدخول، وكيفية التحقق من عمل الاتصال، وكيفية فصله. تعني “تم الاختبار” أن PinSay شغّل هذا الإعداد بالضبط من البداية إلى النهاية؛ وتعني “لم يُختبر بعد” أننا نتبع تعليمات الأداة نفسها لكننا لم نشغّله. بلا طرفية؟ راجع <a href="#no-terminal">خطوات تطبيق Claude لسطح المكتب</a>.
       </p>
       <!-- mcp-clients:start -->
   <nav class="tool-picker" aria-label="Choose your tool"><ul>
@@ -435,6 +435,33 @@ bearer_token_env_var = &quot;PINSAY_API_KEY&quot;</code></pre></details>
     <p><a href="https://developers.openai.com/plugins/deploy/connect-chatgpt" rel="noopener">تعليمات المزوّد</a></p>
   </section>
 <!-- mcp-clients:end -->
+
+      <h3 id="no-terminal">بدون طرفية: تطبيق Claude لسطح المكتب <span class="badge">لم يُختبر بعد</span></h3>
+      <p>
+        يمكنك تطبيق ملاحظات PinSay من تبويب <strong>Code</strong> في تطبيق Claude لسطح المكتب، دون فتح الطرفية. تصف Anthropic التطبيق بأنه Claude Code بواجهة رسومية: تطلب من Claude العمل على مجلد في جهازك، ثم تراجع التغييرات بنفسك. لم يشغّل PinSay هذه الخطوات؛ فهي تتبع تعليمات Anthropic نفسها.
+      </p>
+      <p><strong>قبل البدء:</strong></p>
+      <ul>
+        <li>باقة Claude مدفوعة. تذكر Anthropic أن التطبيق يحتاج إلى Pro أو Max أو Ultra أو Team أو Enterprise.</li>
+        <li>تطبيق Claude لسطح المكتب، مسجَّلاً الدخول فيه بحساب Claude الخاص بك.</li>
+        <li>مشروعك في مجلد هو مستودع git، مع تثبيت Git: ينفّذ Claude الإيداع (commit) بتشغيل git. إن ظهرت في التطبيق رسالة “Git is required” فثبّت <a href="https://git-scm.com/downloads" rel="noopener">Git</a> (Git for Windows على ويندوز) وأعد المحاولة.</li>
+        <li>ملاحظة واحدة أو أكثر في حالة <strong>Ready to apply</strong> في PinSay.</li>
+      </ul>
+      <p><strong>الخطوات:</strong></p>
+      <ol>
+        <li>افتح تبويب <strong>Code</strong> في أعلى الشريط الجانبي للتطبيق. اختر أول عنصر في مجموعة <strong>Local</strong>، ثم <strong>Open folder…</strong> واختر مجلد مشروعك.</li>
+        <li>اضغط <strong>+</strong> بجانب مربع الإدخال واختر <strong>Add connectors</strong>. ابحث عن PinSay واربطه. إن لم يظهر في القائمة فأضفه موصلاً مخصصاً بالرابط <code dir="ltr">https://app.pinsay.dev/mcp</code>، كما في قسم claude.ai أعلاه.</li>
+        <li>سجّل الدخول: يفتح PinSay في متصفحك. اختر مساحة العمل واسمح بالقراءة والتطبيق.</li>
+        <li>اضغط <strong>+</strong> مرة أخرى وتأكد من ظهور PinSay ضمن <strong>Connectors</strong>.</li>
+        <li>الصق هذا في مربع الإدخال، واستبدل <code dir="ltr">your-project-key</code> بمفتاح مشروعك:
+          <pre dir="ltr"><code>Use the PinSay connector. Apply the ready comments for project your-project-key to this folder, commit each change with git, then mark each comment applied with what you changed and the commit id.</code></pre>
+        </li>
+        <li>وافق على ما يطلبه Claude. تذكر Anthropic أن Claude يسأل في وضع <strong>Manual</strong> قبل تعديل الملفات أو تشغيل الأوامر. والإيداع أمر git، فتوقّع أن يسألك عنه أيضاً.</li>
+        <li>بعد أن يعدّل Claude ملفاتك يظهر مؤشر مثل <code dir="ltr">+12 -1</code>. اضغط عليه لفتح عرض الفروق (diff) وراجع التغييرات ملفاً ملفاً.</li>
+      </ol>
+      <p><strong>قطع الاتصال:</strong> في الشريط الجانبي اضغط <strong>Customize</strong> (أو <strong>Plugins</strong>)، وافتح تبويب <strong>Connectors</strong> وأزل PinSay. ثم أزل PinSay في الملف الشخصي ← التطبيقات المتصلة.</p>
+      <p class="note">هذه الخطوات لجلسة Local في تبويب Code. لا يرفع الأمر تغييراتك (push) ولا ينشرها. تستطيع المحادثة في claude.ai على الويب أو الهاتف أن تعرض الملاحظات وترد عليها وتغيّر حالتها، لكنها لا تعدّل الكود. ولا تتناول هذه الصفحة Claude Cowork.</p>
+      <p><a href="https://code.claude.com/docs/en/desktop-quickstart" rel="noopener">Anthropic: البدء مع تطبيق سطح المكتب</a> · <a href="https://code.claude.com/docs/en/desktop" rel="noopener">Anthropic: دليل تطبيق سطح المكتب</a></p>
 
       <h3 id="claude-code-plugin">إضافة PinSay لـ Claude Code</h3>
       <p>
