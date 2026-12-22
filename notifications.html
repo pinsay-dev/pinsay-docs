@@ -152,7 +152,7 @@
         <li><strong>Email:</strong> choose per event in <strong>My Profile &rarr; Notification settings</strong>.</li>
         <li><strong>Your own chat:</strong> link Slack or Telegram in <strong>My Profile</strong> to get mentions, replies and status changes as direct messages.</li>
         <li><strong>Team channels:</strong> a workspace admin connects Slack, Microsoft Teams, Discord or an outgoing webhook on the <strong>Integrations</strong> page; new comments, replies, mentions and status changes are posted there. Webhooks are signed JSON POST requests to your server.</li>
-        <li><strong>Issue trackers:</strong> connect GitHub Issues, Jira Cloud, ClickUp, Mudeer or Fareeqy on the <strong>Integrations</strong> page. A comment opens an issue (or a task), and status and replies sync both ways. See <a href="#clickup">ClickUp</a> and <a href="#mudeer">Mudeer</a> below. Fareeqy is one-way: see <a href="#fareeqy">Fareeqy</a>. Sentry turns errors into pins: see <a href="#sentry">Sentry</a>.</li>
+        <li><strong>Issue trackers:</strong> connect GitHub Issues, Jira Cloud, ClickUp, Mudeer or Fareeqy on the <strong>Integrations</strong> page. A comment opens an issue (or a task), and status and replies sync both ways. See <a href="#clickup">ClickUp</a> and <a href="#mudeer">Mudeer</a> below. Fareeqy sends back a completed task and new task comments: see <a href="#fareeqy">Fareeqy</a>. Sentry turns errors into pins: see <a href="#sentry">Sentry</a>.</li>
       </ul>
       <p>Which channels a workspace can use depends on its plan.</p>
 
@@ -200,13 +200,13 @@
 
       <h2 id="fareeqy">Fareeqy</h2>
       <p>
-        Connect <a href="https://fareeqy.com" rel="noopener">Fareeqy</a> (فريقي) to turn comments into tasks in your Fareeqy task lists. It is a <strong>one-way export</strong>: tasks, screenshots, replies and status actions go from PinSay to Fareeqy; changes made in Fareeqy do not come back.
+        Connect <a href="https://fareeqy.com" rel="noopener">Fareeqy</a> (فريقي) to turn comments into tasks in your Fareeqy task lists. Tasks, screenshots, replies and status actions go from PinSay to Fareeqy. A completed task and new task comments come back to PinSay; reopening, editing, moving and deleting in Fareeqy do not come back.
       </p>
 
       <h3>Before you start</h3>
       <ul>
-        <li>Your Fareeqy company needs the <strong>Advanced</strong> or <strong>Productive</strong> plan, and Fareeqy's API turned on for your company (ask Fareeqy support if it is not).</li>
-        <li>In Fareeqy, create a company API key with <strong>write</strong> access and the operations <code>projects:read</code>, <code>task_lists:read</code>, <code>tasks:write</code> and <code>comments:write</code>. Add <code>files:write</code> to upload screenshots and voice notes. Fareeqy shows the key once: copy it.</li>
+        <li>Fareeqy's API is included in every Fareeqy plan. If it is not turned on for your company, ask Fareeqy support.</li>
+        <li>In Fareeqy, create a company API key with <strong>write</strong> access and the operations <code>projects:read</code>, <code>task_lists:read</code>, <code>tasks:write</code> and <code>comments:write</code>. Add <code>files:write</code> to upload screenshots and voice notes. Fareeqy shows the key once: copy it. For two-way sync, also add <code>tasks:read</code>, <code>comments:read</code>, <code>webhooks:read</code> and <code>webhooks:write</code>.</li>
       </ul>
 
       <h3>1. Connect</h3>
@@ -236,14 +236,25 @@
         <li>If the task is deleted in Fareeqy, the next update removes the link and a note in PinSay says so.</li>
       </ul>
 
+      <h3 id="fareeqy-back">What comes back from Fareeqy</h3>
+      <ul>
+        <li>A task marked complete in Fareeqy sets the PinSay comment's status to the one whose <strong>Status actions</strong> entry is <strong>Mark task complete</strong>.</li>
+        <li>A new comment on a linked task becomes a read-only reply in PinSay, shown as "{writer} (via Fareeqy)". Only the text is copied; files are not.</li>
+        <li>Reopening, editing, moving and deleting in Fareeqy do not come back: Fareeqy sends no event for them.</li>
+        <li>A key without the four operations keeps working one-way.</li>
+        <li>For a connection made earlier, add the four operations to the key in Fareeqy, then click <strong>Turn on two-way sync</strong> on the Fareeqy card.</li>
+        <li>PinSay uses 2 of your Fareeqy company's webhooks. Fareeqy allows 3 on Free, 10 on Pro, 20 on Advanced, 50 on Productive and 100 on its highest plan.</li>
+        <li>Anyone in your Fareeqy company who can comment on or complete a linked task can add a reply or change the status in PinSay this way, without a PinSay account.</li>
+      </ul>
+
       <h3>Fareeqy's request limits</h3>
       <p>
-        Fareeqy allows each company a daily number of API requests (1,000 on Advanced, 10,000 on Productive), reset at the company's midnight. The Fareeqy card on <strong>Integrations</strong> shows about how many are left today. When the day's limit is reached, PinSay pauses sending to Fareeqy and resumes by itself after the reset; nothing is lost.
+        Fareeqy allows each company a daily number of API requests (100 on Free, 500 on Pro, 2,000 on Advanced, 5,000 on Productive and 10,000 on its highest plan), reset at the company's midnight. What Fareeqy sends to PinSay uses none of them. The Fareeqy card on <strong>Integrations</strong> shows about how many are left today. When the day's limit is reached, PinSay pauses sending to Fareeqy and resumes by itself after the reset; nothing is lost.
       </p>
 
       <h3>Plans</h3>
       <p>
-        Fareeqy export is available on the plans that include it (see <a href="/pricing/">pricing</a>). Each task created, file uploaded, reply sent, status action and final note counts toward the workspace's monthly integration deliveries. If the API key stops working, the card asks an admin to reconnect with a new key.
+        Fareeqy sync is available on the plans that include it (see <a href="/pricing/">pricing</a>). Each task created, file uploaded, reply sent, status action and final note counts toward the workspace's monthly integration deliveries. If the API key stops working, the card asks an admin to reconnect with a new key.
       </p>
 
       <h3 id="fareeqy-members">Import members</h3>
