@@ -448,17 +448,17 @@ bearer_token_env_var = &quot;PINSAY_API_KEY&quot;</code></pre></details>
       </ul>
       <p><strong>Steps:</strong></p>
       <ol>
-        <li>Open the <strong>Code</strong> tab at the top of the app's sidebar. Choose the top entry in the <strong>Local</strong> group, then <strong>Open folder…</strong> (Anthropic's guide also calls it <strong>Open a folder</strong>) and pick your project's folder.</li>
-        <li>Click <strong>+</strong> next to the prompt box and choose <strong>Add connectors</strong>. Find PinSay and connect it. If it is not in the list, add it as a custom connector with <code dir="ltr">https://app.pinsay.dev/mcp</code>, as under claude.ai above.</li>
+        <li>Open the <strong>Code</strong> tab at the top of the app's sidebar. In the environment selector under the prompt box, choose the top entry in the <strong>Local</strong> group, then <strong>Open folder…</strong> (Anthropic's guide also calls it <strong>Open a folder</strong>) and pick your project's folder.</li>
+        <li>Click <strong>+</strong> next to the prompt box and choose <strong>Add connectors</strong> (or <strong>Connectors</strong> → <strong>Browse connectors</strong>; if neither is shown, open <strong>Plugins</strong> in the sidebar). Find PinSay and connect it. If it is not in the list, add it as a custom connector at <strong>claude.ai/customize/connectors</strong> with <code dir="ltr">https://app.pinsay.dev/mcp</code> (the same URL as under claude.ai above).</li>
         <li>Sign in: PinSay opens in your browser. Pick the workspace and allow read and apply.</li>
-        <li>Click <strong>+</strong> again and check that PinSay appears under <strong>Connectors</strong>.</li>
+        <li>Open <strong>Customize</strong> (or <strong>Plugins</strong>) in the sidebar, open the <strong>Connectors</strong> tab (or look under <strong>Your plugins</strong> if there is no Connectors tab), and check that PinSay is listed.</li>
         <li>Paste this into the prompt box. Replace <code dir="ltr">your-project-key</code> with your project's key:
           <pre dir="ltr"><code>Use the PinSay connector. Apply the ready comments for project your-project-key to this folder, commit each change with git, then mark each comment applied with what you changed and the commit id.</code></pre>
         </li>
         <li>Approve what Claude asks about. In <strong>Manual</strong> mode, Anthropic says Claude asks before editing files or running commands. The commit is a git command, so expect to be asked about it too.</li>
         <li>When Claude has edited your files, an indicator such as <code dir="ltr">+12 -1</code> appears. Click it to open the diff view and review the changes file by file.</li>
       </ol>
-      <p><strong>Disconnect:</strong> In the sidebar click <strong>Customize</strong> (or <strong>Plugins</strong>), open the <strong>Connectors</strong> tab and remove PinSay. Then remove PinSay in Profile → Connected apps.</p>
+      <p><strong>Disconnect:</strong> In the sidebar click <strong>Customize</strong> (or <strong>Plugins</strong>), open the <strong>Connectors</strong> tab and remove PinSay. If there is no <strong>Connectors</strong> tab, find PinSay under <strong>Your plugins</strong>. Then remove PinSay in Profile → Connected apps.</p>
       <p class="note">These steps are for a Local session in the Code tab. The prompt does not push your changes or deploy them. Chat in claude.ai on the web or phone can list, reply to and change the status of comments, but cannot edit your code. This page does not cover Claude Cowork.</p>
       <p><a href="https://code.claude.com/docs/en/desktop-quickstart" rel="noopener">Anthropic: get started with the desktop app</a> · <a href="https://code.claude.com/docs/en/desktop" rel="noopener">Anthropic: desktop app guide</a></p>
       </section>
