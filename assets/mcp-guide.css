@@ -24,3 +24,5 @@
 .troubleshooting dt { font-weight: 600; margin-top: 1rem; }
 .troubleshooting dd { margin: .25rem 0 0; }
 [dir="rtl"] pre, [dir="rtl"] code[dir="ltr"] { direction: ltr; text-align: left; unicode-bidi: isolate; }
+/* The prompt to paste in "No terminal" wraps, so a reader sees all of it without scrolling sideways. */
+#no-terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; }
