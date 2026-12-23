@@ -109,8 +109,6 @@
           <h2>Configuration</h2>
           <a href="api-keys.html">API Keys</a>
           <a href="project-settings.html">Project Settings</a>
-          <a href="assistant.html">Workspace assistant</a>
-          <a href="platform-assistant.html">Platform assistant (operators)</a>
           <a href="workspaces.html" class="active" aria-current="page">Workspaces</a>
           <a href="pinning.html">Widget Pinning</a>
         </div>
@@ -271,11 +269,11 @@
       </p>
       <ul>
         <li><strong>ElevenLabs</strong>: speech to text.</li>
-        <li><strong>Anthropic</strong>: translation suggestions and the workspace assistant.</li>
-        <li><strong>OpenAI</strong>: speech to text, translation suggestions and the workspace assistant.</li>
+        <li><strong>Anthropic</strong>: translation suggestions.</li>
+        <li><strong>OpenAI</strong>: speech to text and translation suggestions.</li>
         <li>
           <strong>Google Gemini, OpenRouter, Groq, Mistral AI, xAI (Grok), DeepSeek, Together AI, Z.ai (GLM)</strong>:
-          translation suggestions and the workspace assistant, with your own key only. Providers PinSay has not yet
+          translation suggestions, with your own key only. Providers PinSay has not yet
           tested with a real account are marked <em>Not yet tested by PinSay</em> in the list; they use the same
           standard connection and are checked when you save a choice. For Z.ai, use a pay-as-you-go API key: GLM
           Coding Plan keys do not work outside coding tools.
@@ -305,7 +303,6 @@
         </li>
         <li>
           Each feature shows <em>Workspace key</em> or <em>Platform default</em>, so you can see whose account serves it.
-          Translation and the assistant can use different providers.
         </li>
         <li>
           A feature set to your own provider stays on it. If its key is removed, the model is no longer supported or
@@ -313,8 +310,8 @@
           <strong>Reset to platform default</strong>. It never switches to PinSay's key on its own.
         </li>
         <li>
-          Requests made with your own key do not use your plan&rsquo;s monthly AI allowance. Per-minute limits and the
-          assistant&rsquo;s monthly confirmed-create limit still apply.
+          Requests made with your own key do not use your plan&rsquo;s monthly AI allowance. Per-minute limits
+          still apply.
         </li>
       </ul>
       <p>

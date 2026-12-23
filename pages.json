@@ -61,18 +61,6 @@
       "summary": "Restricting comment origins, wildcard patterns, rate limiting, environment URLs, bug capture settings, and domain verification for claiming earlier visitor feedback."
     },
     {
-      "file": "assistant.html",
-      "title": "Workspace assistant",
-      "nav": "Configuration",
-      "summary": "Ask about your workspace's feedback and have the assistant prepare a project or role for you to confirm."
-    },
-    {
-      "file": "platform-assistant.html",
-      "title": "Platform assistant (operators)",
-      "nav": "Configuration",
-      "summary": "For PinSay operators: ask across workspaces about plans, activity and AI use, and confirm a pause or resume."
-    },
-    {
       "file": "workspaces.html",
       "title": "Workspaces",
       "nav": "Configuration",

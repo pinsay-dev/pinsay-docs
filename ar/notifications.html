@@ -110,8 +110,6 @@
           <h2>الإعدادات</h2>
           <a href="api-keys.html">مفاتيح الواجهة (API Keys)</a>
           <a href="project-settings.html">إعدادات المشروع</a>
-          <a href="assistant.html">مساعد مساحة العمل</a>
-          <a href="platform-assistant.html">مساعد المنصة (للمشغّلين)</a>
           <a href="workspaces.html">مساحات العمل</a>
           <a href="pinning.html">تثبيت الودجت</a>
         </div>
@@ -148,7 +146,7 @@
         <li><strong>البريد الإلكتروني:</strong> حدّد ذلك لكل حدث في <strong>My Profile &rarr; Notification settings</strong>.</li>
         <li><strong>محادثتك الخاصة:</strong> اربط Slack أو Telegram في <strong>My Profile</strong> لتصلك الإشارات والردود وتغييرات الحالة كرسائل مباشرة.</li>
         <li><strong>قنوات الفريق:</strong> يربط مسؤول مساحة العمل Slack أو Microsoft Teams أو Discord أو Webhook صادرًا في صفحة <strong>Integrations</strong>؛ وتُنشر هناك الملاحظات الجديدة والردود والإشارات وتغييرات الحالة. وطلبات Webhook هي طلبات POST موقّعة بصيغة JSON تُرسل إلى خادمك.</li>
-        <li><strong>أدوات تتبع المشكلات:</strong> اربط GitHub Issues أو Jira Cloud أو ClickUp أو Mudeer أو Fareeqy في صفحة <strong>Integrations</strong>. تفتح الملاحظة مشكلة (أو مهمة)، وتتزامن الحالة والردود في الاتجاهين. راجع <a href="#clickup">ClickUp</a> و<a href="#mudeer">Mudeer</a> أدناه. أما Fareeqy فباتجاه واحد: راجع <a href="#fareeqy">Fareeqy</a>. ويحوّل Sentry الأخطاء إلى دبابيس (pins): راجع <a href="#sentry">Sentry</a>.</li>
+        <li><strong>أدوات تتبع المشكلات:</strong> اربط GitHub Issues أو Jira Cloud أو ClickUp أو Mudeer أو Fareeqy في صفحة <strong>Integrations</strong>. تفتح الملاحظة مشكلة (أو مهمة)، وتتزامن الحالة والردود في الاتجاهين. راجع <a href="#clickup">ClickUp</a> و<a href="#mudeer">Mudeer</a> أدناه. أما Fareeqy فيعيد إتمام المهمة والتعليقات الجديدة عليها: راجع <a href="#fareeqy">Fareeqy</a>. ويحوّل Sentry الأخطاء إلى دبابيس (pins): راجع <a href="#sentry">Sentry</a>.</li>
       </ul>
       <p>تعتمد القنوات التي يمكن لمساحة العمل استخدامها على باقتها.</p>
 
@@ -187,12 +185,12 @@
       <p>مزامنة ClickUp متاحة في الباقات التي تتضمنها (راجع <a href="/pricing/">التسعير</a>). تُحتسب كل مهمة تُنشأ وكل تغيير حالة وكل رد يُرسل إلى ClickUp ضمن عمليات التسليم الشهرية للتكاملات في مساحة العمل؛ أما التحديثات القادمة من ClickUp فلا تُحتسب.</p>
 
       <h2 id="fareeqy">Fareeqy</h2>
-      <p>اربط <a href="https://fareeqy.com" rel="noopener">Fareeqy</a> (فريقي) لتحويل الملاحظات إلى مهام في قوائم المهام في Fareeqy. وهو <strong>تصدير أحادي الاتجاه</strong>: تنتقل المهام ولقطات الشاشة والردود وإجراءات الحالة من PinSay إلى Fareeqy؛ ولا تعود التغييرات التي تُجرى في Fareeqy.</p>
+      <p>اربط <a href="https://fareeqy.com" rel="noopener">Fareeqy</a> (فريقي) لتحويل الملاحظات إلى مهام في قوائم المهام في Fareeqy. تنتقل المهام ولقطات الشاشة والردود وإجراءات الحالة من PinSay إلى Fareeqy. ويعود إلى PinSay إتمام المهمة والتعليقات الجديدة عليها؛ أما إعادة الفتح والتعديل والنقل والحذف في Fareeqy فلا تعود.</p>
 
       <h3>قبل البدء</h3>
       <ul>
-        <li>تحتاج شركتك في Fareeqy إلى باقة <strong>Advanced</strong> أو <strong>Productive</strong>، وإلى تفعيل API الخاص بـ Fareeqy لشركتك (اسأل دعم Fareeqy إن لم يكن مفعّلًا).</li>
-        <li>في Fareeqy، أنشئ مفتاح API للشركة بصلاحية <strong>write</strong> والعمليات <code>projects:read</code> و<code>task_lists:read</code> و<code>tasks:write</code> و<code>comments:write</code>. وأضف <code>files:write</code> لرفع لقطات الشاشة والرسائل الصوتية. يعرض Fareeqy المفتاح مرة واحدة: انسخه.</li>
+        <li>واجهة API في Fareeqy متاحة في كل باقات Fareeqy. وإن لم تكن مفعّلة لشركتك، فاسأل دعم Fareeqy.</li>
+        <li>في Fareeqy، أنشئ مفتاح API للشركة بصلاحية <strong>write</strong> والعمليات <code>projects:read</code> و<code>task_lists:read</code> و<code>tasks:write</code> و<code>comments:write</code>. وأضف <code>files:write</code> لرفع لقطات الشاشة والرسائل الصوتية. يعرض Fareeqy المفتاح مرة واحدة: انسخه. وللمزامنة في الاتجاهين، أضف أيضًا <code>tasks:read</code> و<code>comments:read</code> و<code>webhooks:read</code> و<code>webhooks:write</code>.</li>
       </ul>
 
       <h3>1. الربط</h3>
@@ -220,11 +218,22 @@
         <li>إذا حُذفت المهمة في Fareeqy، يزيل التحديث التالي الربط ويظهر تحديث تلقائي في PinSay بذلك.</li>
       </ul>
 
+      <h3 id="fareeqy-back">ما الذي يعود من Fareeqy</h3>
+      <ul>
+        <li>المهمة التي تُتمّ في Fareeqy تضبط حالة الملاحظة في PinSay على الحالة التي إجراؤها في <strong>Status actions</strong> هو <strong>Mark task complete</strong> («إتمام المهمة»).</li>
+        <li>التعليق الجديد على مهمة مرتبطة يصبح ردًّا للقراءة فقط في PinSay، يظهر باسم «{الكاتب} (عبر Fareeqy)». يُنسخ النص فقط؛ ولا تُنسخ الملفات.</li>
+        <li>إعادة الفتح والتعديل والنقل والحذف في Fareeqy لا تعود، لأن Fareeqy لا يرسل حدثًا بشأنها.</li>
+        <li>المفتاح الذي تنقصه العمليات الأربع يواصل العمل في اتجاه واحد.</li>
+        <li>للربط الذي أُنشئ سابقًا: أضف العمليات الأربع إلى المفتاح في Fareeqy، ثم انقر <strong>تفعيل المزامنة في الاتجاهين</strong> على بطاقة Fareeqy.</li>
+        <li>يستخدم PinSay اثنين من webhooks شركتك في Fareeqy. ويسمح Fareeqy بـ 3 في الباقة المجانية، و10 في الاحترافي، و20 في المتطور، و50 في الإنتاجي، و100 في أعلى باقاته.</li>
+        <li>كل من في شركتك في Fareeqy ممن يستطيع التعليق على مهمة مرتبطة أو إتمامها يستطيع بهذه الطريقة إضافة رد أو تغيير الحالة في PinSay، دون حساب في PinSay.</li>
+      </ul>
+
       <h3>حدود طلبات Fareeqy</h3>
-      <p>يمنح Fareeqy كل شركة عددًا يوميًا من طلبات API (1,000 في Advanced، و10,000 في Productive)، ويُعاد تعيينه عند منتصف ليل الشركة. تعرض بطاقة Fareeqy في <strong>Integrations</strong> تقريبًا عدد الطلبات المتبقية اليوم. وعند بلوغ حد اليوم يوقف PinSay الإرسال إلى Fareeqy مؤقتًا ويستأنفه تلقائيًا بعد إعادة التعيين؛ ولا يُفقد شيء.</p>
+      <p>يمنح Fareeqy كل شركة عددًا يوميًا من طلبات API (100 في الباقة المجانية، و500 في الاحترافي، و2,000 في المتطور، و5,000 في الإنتاجي، و10,000 في أعلى باقاته)، ويُعاد تعيينه عند منتصف ليل الشركة. تعرض بطاقة Fareeqy في <strong>Integrations</strong> تقريبًا عدد الطلبات المتبقية اليوم. وعند بلوغ حد اليوم يوقف PinSay الإرسال إلى Fareeqy مؤقتًا ويستأنفه تلقائيًا بعد إعادة التعيين؛ ولا يُفقد شيء.</p>
 
       <h3>الباقات</h3>
-      <p>يتوفر تصدير Fareeqy في الباقات التي تتضمنه (راجع <a href="/pricing/">التسعير</a>). تُحتسب كل مهمة تُنشأ وكل ملف يُرفع وكل رد يُرسل وكل إجراء حالة وكل تحديث تلقائي نهائي ضمن عمليات التسليم الشهرية للتكاملات في مساحة العمل. وإذا توقف مفتاح API عن العمل، تطلب البطاقة من مسؤول إعادة الربط بمفتاح جديد.</p>
+      <p>تتوفر مزامنة Fareeqy في الباقات التي تتضمنه (راجع <a href="/pricing/">التسعير</a>). تُحتسب كل مهمة تُنشأ وكل ملف يُرفع وكل رد يُرسل وكل إجراء حالة وكل تحديث تلقائي نهائي ضمن عمليات التسليم الشهرية للتكاملات في مساحة العمل. وإذا توقف مفتاح API عن العمل، تطلب البطاقة من مسؤول إعادة الربط بمفتاح جديد.</p>
 
       <h3 id="fareeqy-members">استيراد الأعضاء</h3>
       <p>أضف أعضاء مشاريعك في Fareeqy إلى PinSay. يشارك Fareeqy الأعضاء لكل مشروع على حدة فقط، لذا يقرأ PinSay أعضاء كل مشروع Fareeqy اخترته هدفًا في صفحة المشاريع.</p>
