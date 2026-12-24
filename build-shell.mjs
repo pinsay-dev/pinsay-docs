@@ -71,7 +71,7 @@ function siteParts(lang, own, twin) {
     footer: footer.replace(`<a href="${own}"`, `<a href="${own}" aria-current="page"`),
   };
 }
-const THEME = '<script src="/assets/theme-init.js?v=2"></script>'; // before the first paint, for the theme button in the header
+const THEME = '<script src="/assets/theme-init.js?v=3"></script>'; // before the first paint, for the theme button in the header
 const withTheme = (head) => (head.includes(THEME) ? head : head.replace('</head>', `  ${THEME}\n</head>`));
 const pathOf = (url) => (url ? new URL(url).pathname : undefined);
 
