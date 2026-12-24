@@ -43,6 +43,17 @@ for (const file of htmlFiles) {
   }
 }
 
+// Arabic pages show the site's Arabic font on the first visit: its stylesheet and two preloads in every head.
+for (const file of readdirSync(join(root, 'ar')).filter((f) => f.endsWith('.html')).sort()) {
+  const html = readFileSync(join(root, 'ar', file), 'utf8');
+  for (const part of ['../assets/docs-rtl.css"', '../../assets/ar-font.css?v=3"', 'rel="preload" href="https://app.pinsay.dev/fonts/thmanyah/thmanyahsans-Regular.woff2"', 'rel="preload" href="https://app.pinsay.dev/fonts/thmanyah/thmanyahsans-Bold.woff2"']) {
+    if (!html.includes(part)) problems.push(`ar/${file}: missing ${part}`);
+  }
+}
+for (const file of htmlFiles) {
+  if (/ar-font\.css|thmanyahsans/.test(readFileSync(join(root, file), 'utf8'))) problems.push(`${file}: an English page loads the Arabic font`);
+}
+
 if (problems.length > 0) {
   for (const problem of problems) {
     console.error(problem);
