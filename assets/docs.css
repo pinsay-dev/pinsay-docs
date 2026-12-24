@@ -14,6 +14,7 @@
 :root {
   --pf-green: #16a34a;
   --pf-blue: #2563eb;
+  --pf-link: var(--pf-blue);
   --pf-text: #0f172a;
   --pf-muted: #475569;
   --pf-faint: #64748b;
@@ -43,8 +44,10 @@
   --pf-max: 840px;      /* retained: content pages still constrain wide media to this */
 }
 
+/* html[data-theme] is set by the site's theme button (../../assets/theme-init.js); without it the system's choice counts. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    --pf-link: #60a5fa;
     --pf-text: #e5e7eb;
     --pf-muted: #94a3b8;
     --pf-faint: #7c8ba1;
@@ -56,6 +59,19 @@
     --pf-active-bg: rgba(34, 197, 94, 0.14);
     --pf-selection: rgba(34, 197, 94, 0.26);
   }
+}
+:root[data-theme="dark"] {
+  --pf-link: #60a5fa;
+  --pf-text: #e5e7eb;
+  --pf-muted: #94a3b8;
+  --pf-faint: #7c8ba1;
+  --pf-bg: #0b1220;
+  --pf-card: #111827;
+  --pf-soft: #0f172a;
+  --pf-border: #1f2937;
+  --pf-hover: #131c2e;
+  --pf-active-bg: rgba(34, 197, 94, 0.14);
+  --pf-selection: rgba(34, 197, 94, 0.26);
 }
 
 * { box-sizing: border-box; }
@@ -171,24 +187,6 @@ body {
 }
 .nav-group > a.active { border-inline-start-color: var(--pf-green); }
 
-/* Social links (branding; filled by ../assets/social-links.js). Header slot = the sidebar / mobile menu (icon +
-   name, like the other nav links); footer slot = icons under the footer line. Hidden until filled. */
-.social-links[hidden] { display: none !important; }
-.social-links--menu {
-  display: flex;
-  flex-direction: column;
-  padding-block-start: var(--s-3);
-  border-block-start: 1px solid var(--pf-border);
-}
-.nav-links .social-link { display: flex; align-items: center; gap: var(--s-2); }
-.social-icon-wrap { display: inline-grid; place-items: center; flex: none; }
-.social-links--footer { display: flex; flex-wrap: wrap; gap: 2px; margin-block-start: var(--s-2); margin-inline-start: -6px; }
-.social-links--footer .social-link {
-  display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px;
-  border-radius: var(--pf-radius-sm); color: var(--pf-muted); text-decoration: none;
-}
-.social-links--footer .social-link:hover { background: var(--pf-hover); color: var(--pf-text); }
-
 .nav-btn { display: none; }
 
 /* --------------------------------------------------------------- content */
@@ -243,11 +241,8 @@ p { margin-block: 0 var(--s-4); }
 }
 .note { color: var(--pf-muted); font-size: 14px; }
 
-a { color: var(--pf-blue); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a { color: var(--pf-link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-@media (prefers-color-scheme: dark) {
-  a { color: #60a5fa; }
-}
 
 ul, ol { padding-inline-start: var(--s-5); margin-block: 0 var(--s-4); }
 li { margin-block-end: var(--s-2); }
@@ -304,15 +299,6 @@ th { color: var(--pf-muted); font-weight: 600; white-space: nowrap; }
 .card:hover { border-color: var(--pf-green); }
 .card h3 { margin: 0 0 var(--s-1); font-size: 16px; }
 .card p { margin: 0; color: var(--pf-muted); font-size: 14px; }
-
-footer {
-  border-block-start: 1px solid var(--pf-border);
-  margin-block-start: var(--s-8);
-  padding-block: var(--s-5);
-  color: var(--pf-muted);
-  font-size: 14px;
-}
-footer .wrap { max-inline-size: var(--pf-max); }
 
 /* ------------------------------------------------------------ responsive */
 
