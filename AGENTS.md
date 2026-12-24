@@ -8,6 +8,8 @@ Static HTML pages served at https://pinsay.dev/docs/ (and docs.pinsay.dev). No b
 - Arabic copies live in `ar/` under the same file names. `node build-shell.mjs` adds the `العربية` link to each
   English page that has a copy and writes the en/ar/x-default `hreflang` alternates on both; never hand-edit them.
 - Shared header, fonts and scripts come from the site (`../assets/…`): never copy them here.
+- Every page in `ar/` links `../assets/docs-rtl.css` and, last, `../../assets/ar-font.css` with the two font preloads
+  (copy the lines from another Arabic page); English pages never load it. `node scripts/check.mjs` checks both.
 - `mcp.html`'s client block (between `<!-- mcp-clients:start -->` and `<!-- mcp-clients:end -->`) is generated
   from `mcp-clients.json` by the site's tooling: edit `mcp-clients.json`, not the block.
 - `extension-changelog.html`: one `<h2 id="v<version>">` entry per extension release, newest first.
