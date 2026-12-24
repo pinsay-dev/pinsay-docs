@@ -59,61 +59,33 @@ function navBlock(currentFile) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/**
+ * The site's header and footer, the same as on every other page of pinsay.dev. They come from scripts/site-shell.json,
+ * which the site writes: never edit them here. `own` is the page's address, `twin` the same page in the other language.
+ */
+const siteShell = JSON.parse(readFileSync(join(here, 'scripts', 'site-shell.json'), 'utf8'));
+function siteParts(lang, own, twin) {
+  const { header, footer, otherHome } = siteShell[lang];
+  return {
+    header: header.replaceAll('{twin}', twin ?? otherHome),
+    footer: footer.replace(`<a href="${own}"`, `<a href="${own}" aria-current="page"`),
+  };
+}
+const THEME = '<script src="/assets/theme-init.js?v=3"></script>'; // before the first paint, for the theme button in the header
+const withTheme = (head) => (head.includes(THEME) ? head : head.replace('</head>', `  ${THEME}\n</head>`));
+const pathOf = (url) => (url ? new URL(url).pathname : undefined);
+
 /** The shell around whatever the page's <main> already contained. */
-function shell(currentFile, mainInner, pageScripts) {
+function shell(currentFile, mainInner, pageScripts, site) {
   return `<body>
   <a class="skip" href="#doc">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a href="../index.html" class="brand">
-        <img class="brand-wordmark" src="../assets/pinsay-logo.svg" alt="PinSay" width="101" height="31" />
-        <img class="brand-mark" src="../assets/pinsay-mark.svg" alt="" width="28" height="31" />
-        <span class="brand-name">PinSay</span>
-      </a>
-
-      <nav class="nav" aria-label="Main">
-        <a href="/#who">Who it's for</a>
-        <a href="/#how">How it works</a>
-        <a href="/#vs">Why PinSay</a>
-        <a href="/#install">Install</a>
-        <a href="/pricing/">Pricing</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/about/">About</a>
-        <a href="/docs/" aria-current="page">Docs</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="header-login" href="https://app.pinsay.dev">Log in</a>
-        <a class="btn btn-secondary btn-sm header-chrome" href="/#install" data-ext-store>Add to Chrome</a>
-        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" title="Open menu">
-          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Main menu" hidden>
-      <div class="wrap">
-        <a href="/#who">Who it's for</a>
-        <a href="/#how">How it works</a>
-        <a href="/#vs">Why PinSay</a>
-        <a href="/#install">Install</a>
-        <a href="/pricing/">Pricing</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/about/">About</a>
-        <a href="/docs/" aria-current="page">Docs</a>
-        <a href="https://app.pinsay.dev">Log in</a>
-        <a class="btn btn-secondary" href="/#install" data-ext-store>Add to Chrome</a>
-      </div>
-    </nav>
-  </header>
+  ${site.header}
   <div class="shell">
     <aside class="sidebar">
       <a href="index.html" class="brand"><span class="brand-tag">Docs</span></a>
       <button class="nav-btn" type="button" aria-expanded="false" aria-controls="docs-nav">Contents</button>
       <nav class="nav-links" id="docs-nav" aria-label="Documentation">
       ${navBlock(currentFile)}
-      <div class="social-links social-links--menu" data-social-slot="menu" hidden></div>
       </nav>
     </aside>
 
@@ -121,12 +93,9 @@ function shell(currentFile, mainInner, pageScripts) {
       <div class="wrap">
 ${mainInner}
       </div>
-
-      <footer>
-        <div class="wrap">&copy; 2026 PinSay, LLC &mdash; click-to-comment feedback for teams building with AI. <a href="/terms.html#company">Company details</a><div class="social-links social-links--footer" data-social-slot="footer" hidden></div></div>
-      </footer>
     </main>
   </div>
+  ${site.footer}
   <script src="assets/docs.js" defer></script>
   <script src="../assets/site-header.js" defer></script>
   <script src="../assets/social-links.js?v=2" data-autoload defer></script>
@@ -140,7 +109,7 @@ ${pageScripts}</body>
 // to it at the top of its content, and both copies get the same three hreflang alternates (en, ar,
 // x-default = en) right after their canonical. The Arabic URL is the Arabic copy's own canonical, so
 // a copy whose canonical points elsewhere (ar/mcp.html → the Arabic MCP guide) is followed there.
-// Arabic pages keep their hand-written shell; only their alternates are rewritten here.
+// Arabic pages keep their hand-written sidebar; their alternates and the site's header and footer are written here.
 const arDir = join(here, 'ar');
 const canonicalOf = (html) => (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
 const ALT_RE = /\n[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*\/?>/g;
@@ -225,8 +194,9 @@ for (const file of files) {
   if (!head.includes('assets/site-header.css')) {
     head = head.replace('</head>', '  <link rel="stylesheet" href="../assets/site-header.css" />\n</head>');
   }
-  head = withAlternates(head, canonicalOf(html), arUrl);
-  const next = `${head}\n${shell(file, inner, pageScripts)}`;
+  head = withTheme(withAlternates(head, canonicalOf(html), arUrl));
+  const site = siteParts('en', pathOf(canonicalOf(html)), pathOf(arUrl));
+  const next = `${head}\n${shell(file, inner, pageScripts, site)}`;
 
   if (next !== html) {
     changed.push(file);
@@ -234,7 +204,7 @@ for (const file of files) {
   }
 }
 
-// Arabic pages: alternates only. A copy whose canonical is not under /docs/ar/ is a duplicate of a
+// Arabic pages: the alternates, the site's header and footer. A copy whose canonical is not under /docs/ar/ is a duplicate of a
 // page that lives elsewhere and carries no alternates of its own.
 const arFiles = existsSync(arDir) ? readdirSync(arDir).filter((f) => f.endsWith('.html')) : [];
 for (const file of arFiles) {
@@ -243,7 +213,18 @@ for (const file of arFiles) {
   const own = canonicalOf(html);
   const enPath = join(here, file);
   const en = existsSync(enPath) ? canonicalOf(readFileSync(enPath, 'utf8')) : undefined;
-  const next = withAlternates(html, en, own && own.startsWith(AR_DOCS) ? own : undefined);
+  const site = siteParts('ar', pathOf(own), pathOf(en));
+  let next = withTheme(withAlternates(html, en, own && own.startsWith(AR_DOCS) ? own : undefined));
+  const parts = [
+    [/<header class="site-header"[\s\S]*?<\/header>/, site.header],
+    // After the shell, as on the English pages; the line that stood inside <main> until 2026-12 is replaced by it.
+    [/(?:\n *<footer>[\s\S]*?<\/footer>)?\n    <\/main>\n  <\/div>\n(?: *<footer class="site-footer"[\s\S]*?<\/footer>\n)?/, `\n    </main>\n  </div>\n  ${site.footer}\n`],
+  ];
+  for (const [re, part] of parts) {
+    if (!re.test(next)) skipped.push(`ar/${file}: no place for the site's header or footer`);
+    next = next.replace(re, () => part);
+  }
+  next = next.replace(/\n *<div class="social-links social-links--menu" data-social-slot="menu" hidden><\/div>(?=\n *<\/nav>\n *<\/aside>)/, '');
   if (next !== html) {
     changed.push(`ar/${file}`);
     if (!checkOnly) writeFileSync(path, next, 'utf8');
