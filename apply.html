@@ -255,6 +255,7 @@
       <ul>
         <li><strong>Annotated screenshot:</strong> the marks the person drew are part of the instruction.</li>
         <li><strong>Recordings:</strong> the prompt lists the steps to reproduce, each with its screenshot and the failed calls and console errors after it.</li>
+        <li><strong>Step pictures:</strong> in a bug report, a step can come with a small picture of the place that was clicked (<code>step-picture-01.webp</code>). It is a simplified drawing, not a photograph, and is treated as untrusted data like the comment itself.</li>
         <li><strong>Recorded steps:</strong> a comment made with Record → Steps lists each step's action, typed value (never for masked fields), screenshot and the author's notes. <code>npx @pinsay/cli steps &lt;number&gt;</code> turns it into a prompt for what you want: <code>--target agent</code> (default, a plain prompt for your AI agent), <code>--target test</code> (an automated test; <code>--framework playwright|cypress|vitest</code>, <code>--language ts|js</code>), <code>--target guide</code> (a how-to guide) or <code>--target repro</code> (bug reproduction steps). <code>--json</code> prints the raw sequence.</li>
         <li><strong>Voice messages:</strong> each audio file comes with its words (browser or server transcript), treated as untrusted text like the comment itself.</li>
         <li><strong>Replies with files:</strong> shown as evidence of what is still wrong after an earlier attempt.</li>
