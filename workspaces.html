@@ -263,6 +263,27 @@
         Deputy is not supported &mdash; promote them to Deputy first.
       </p>
 
+      <h2 id="launcher-icon">Your own launcher icon</h2>
+      <p>
+        If your plan includes it, a Workspace Admin can replace the PinSay mark on the widget's floating button with
+        your own image, in Settings under <strong>Launcher icon</strong>. The image shows on every site of the workspace.
+      </p>
+      <ul>
+        <li><strong>Shape:</strong> square, from 96 &times; 96 to 512 &times; 512 pixels.</li>
+        <li><strong>Format:</strong> PNG, WebP or JPEG, not animated, up to 200&nbsp;KB. Transparent areas stay transparent.</li>
+        <li><strong>Size on the page:</strong> 48 &times; 48 pixels, or 40 &times; 40 if you choose the small size.</li>
+      </ul>
+      <p>
+        You see the image on a light and a dark page before you save. Sites show a change the next time a page loads.
+        Removing the image brings the PinSay mark back. If your plan stops including the feature, the image is kept but
+        not shown.
+      </p>
+      <p>
+        The button shows the PinSay mark when the image cannot load. If your site sends a
+        <code>Content-Security-Policy</code> header, allow images from the PinSay server your widget loads from, for example
+        <code>img-src 'self' https://app.pinsay.dev</code>. A site pinned to an older widget build keeps the PinSay mark.
+      </p>
+
       <h2 id="ai-providers">AI providers &amp; keys</h2>
       <p>
         Some PinSay features use an AI provider. You choose the provider and model for each feature in

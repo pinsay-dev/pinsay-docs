@@ -64,7 +64,7 @@
       "file": "workspaces.html",
       "title": "Workspaces",
       "nav": "Configuration",
-      "summary": "Provisioning workspaces, email invitations, link expiration, and self-set passwords."
+      "summary": "Provisioning workspaces, email invitations, link expiration, self-set passwords, and your own launcher icon."
     },
     {
       "file": "pinning.html",
