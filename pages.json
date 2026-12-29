@@ -37,6 +37,12 @@
       "summary": "Admin-defined extra inputs on a comment — like a Jira ticket link — and what the AI apply loop does with them."
     },
     {
+      "file": "team-skills.html",
+      "title": "Team skills",
+      "nav": "Workflow",
+      "summary": "Publish your team's know-how as skills by role. The CLI installs them where each developer's AI tool looks for skills."
+    },
+    {
       "file": "mcp.html",
       "title": "Connect your AI tool",
       "nav": "Integration",

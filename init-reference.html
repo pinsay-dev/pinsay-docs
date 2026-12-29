@@ -101,6 +101,7 @@
           <a href="source-mapping.html">Source Mapping</a>
           <a href="deployments.html">Deployments</a>
           <a href="comment-fields.html">Comment fields</a>
+          <a href="team-skills.html">Team skills</a>
           <a href="notifications.html">Notifications &amp; Verification</a>
         </div>
         <div class="nav-group">
@@ -226,7 +227,7 @@
             </tr>
             <tr>
               <td>Skills directory</td>
-              <td>Installs AI agent skills (such as <code>pinsay-init</code> and feedback processing skills) into your editor's skills folder (e.g. <code>.claude/skills/</code> or tool equivalent).</td>
+              <td>Installs AI agent skills (such as <code>pinsay-init</code> and feedback processing skills) into your editor's skills folder (e.g. <code>.claude/skills/</code> or tool equivalent). Your role's <a href="team-skills.html">team skills</a> go there too, in <code>pinsay-team-&lt;name&gt;</code> folders.</td>
               <td>Hidden</td>
             </tr>
           </tbody>
@@ -331,7 +332,7 @@
             </tr>
             <tr>
               <td><code>--skills-dir &lt;path&gt;</code></td>
-              <td>Custom target directory for AI agent skills.</td>
+              <td>Custom target directory for AI agent skills, team skills included.</td>
             </tr>
             <tr>
               <td><code>--html &lt;path&gt;</code></td>
@@ -343,7 +344,7 @@
             </tr>
             <tr>
               <td><code>--no-skills</code></td>
-              <td>Skips installing AI agent skills.</td>
+              <td>Skips installing AI agent skills in this run, team skills included. A later <code>apply</code>, <code>update</code> or <code>mcp</code> still installs your role's team skills.</td>
             </tr>
             <tr>
               <td><code>-y, --yes</code></td>
@@ -432,7 +433,7 @@
       </p>
       <pre><code>npx @pinsay/cli remove [--dry-run] [--yes] [--json]</code></pre>
       <p>
-        <code>remove</code> deletes the <code>.pinsay/</code> directory, installed PinSay skill files, exclude blocks from <code>.git/info/exclude</code>, and injected widget snippets from HTML and development env files. It prompts for confirmation with default <strong>No</strong> (use <code>--yes</code> in automated environments). It works offline and does not affect comments on the server.
+        <code>remove</code> deletes the <code>.pinsay/</code> directory, installed PinSay skill files, the team skills (<code>pinsay-team-*</code> folders, your edited copies too), exclude blocks from <code>.git/info/exclude</code>, and injected widget snippets from HTML and development env files. It prompts for confirmation with default <strong>No</strong> (use <code>--yes</code> in automated environments). It works offline and does not affect comments on the server.
       </p>
 
       <h2>Checking status: <code>status</code></h2>
@@ -466,7 +467,7 @@
 
       <h2>Keeping the AI skills up to date</h2>
       <p>
-        <code>init</code> copies the AI skills into your repository, where they
+        <code>init</code> copies PinSay's own skills (<code>pinsay-init</code> and <code>pinsay-feedback</code>) into your repository, where they
         stay exactly as they were on the day you installed them. The server keeps changing. A skill file
         installed months ago is frozen prose describing an API that has moved on &mdash; and nothing about it
         looks wrong, which is what makes it expensive.
@@ -481,8 +482,12 @@
         <li><code>npx -y @pinsay/cli@latest update</code> refreshes them in place, preserving the <code>.agents/</code> symlinks.</li>
       </ul>
       <p>
-        A stale skill is a warning, never an error &mdash; it still works, it is just behind. Nothing updates
-        silently: refreshing is always something you ask for.
+        A stale skill is a warning, never an error &mdash; it still works, it is just behind. PinSay's own
+        skills never update silently: refreshing them is always something you ask for.
+      </p>
+      <p>
+        <a href="team-skills.html">Team skills</a> are different: <code>init</code>, <code>apply</code>, <code>update</code> and <code>mcp</code> install, update and
+        remove them without asking. Only a copy you edited is never replaced silently.
       </p>
       <p class="note">
         Self-hosting: the stamp defaults to the API&rsquo;s build version, so every deploy moves it. Set
