@@ -166,6 +166,11 @@
           <strong>Project selection</strong>: The CLI fetches your workspace's projects. Workspace admins can choose an existing project or select <code>＋ Create a new project…</code> (with an auto-suggested slugified key). Workspace members pick from existing projects. Quick-access accounts cannot connect repositories and are instructed to sign in with a full account.
         </li>
         <li>
+          <strong>Live site URL</strong>: Asked only when you may edit the project and no live URL is saved yet:
+          <pre><code> ? Where is your site live? (Enter to skip)</code></pre>
+          If you enter a URL, it is saved on the <code>production</code> environment; pressing <kbd>Enter</kbd> skips it.
+        </li>
+        <li>
           <strong>AI tool selection</strong>: The CLI automatically detects AI coding tools from repository markers (e.g. <code>.claude/</code>, <code>CLAUDE.md</code>, <code>.cursor/</code>, <code>.windsurf/</code>, <code>.opencode/</code>, <code>.gemini/</code>). If exactly one tool is detected, it is used automatically without prompting. If none or several are detected, an interactive selection prompt lets you choose or toggle them.
         </li>
         <li>
@@ -327,6 +332,22 @@
               <td>Creates a new project with the given name (admin only).</td>
             </tr>
             <tr>
+              <td><code>--app-url &lt;url&gt;</code></td>
+              <td>Saves a site URL on the project: on <code>production</code>, on <code>local</code> for a localhost address, or on the one environment named with <code>--environment</code>.</td>
+            </tr>
+            <tr>
+              <td><code>--no-app-url</code></td>
+              <td>Skips the live site URL question.</td>
+            </tr>
+            <tr>
+              <td><code>--visitors</code></td>
+              <td>Switches visitor feedback on; without it <code>init</code> leaves it as it is, and a new project starts with it off.</td>
+            </tr>
+            <tr>
+              <td><code>--environment &lt;list&gt;</code></td>
+              <td>Also activates these environments (comma-separated: <code>local</code>, <code>staging</code>, <code>production</code>).</td>
+            </tr>
+            <tr>
               <td><code>--tool &lt;tool&gt;</code></td>
               <td>AI tool to install skills for (<code>claude-code</code>, <code>cursor</code>, <code>windsurf</code>, <code>opencode</code>, <code>antigravity</code>, <code>other</code>).</td>
             </tr>
@@ -427,6 +448,28 @@
         It reads the project from <code>.pinsay/config.json</code> (or <code>--project</code>) and requires no sign-in. It shows the files it will change and asks <code>Go ahead?</code> first (<code>--yes</code> skips). For Vite or static HTML, it updates the files directly and records <code>delivery: "embed"</code> in config. For other stacks, it provides instructions to run <code>/pinsay-init</code> with your AI agent.
       </p>
 
+      <h2>Site URLs: <code>url</code></h2>
+      <p>
+        Manage the site URLs saved on your project from the terminal:
+      </p>
+      <pre><code>npx @pinsay/cli url [--project &lt;key&gt;] [--json]
+npx @pinsay/cli url &lt;environment&gt; &lt;url&gt; [--project &lt;key&gt;] [--json]
+npx @pinsay/cli url &lt;environment&gt; --remove [--project &lt;key&gt;] [--json]</code></pre>
+      <p>
+        Running <code>url</code> with no arguments shows the project's site URLs. Passing <code>&lt;environment&gt; &lt;url&gt;</code> adds or changes the URL for that environment, and <code>&lt;environment&gt; --remove</code> removes it. Environment names match case-insensitively and accept common aliases (such as <code>prod</code> or <code>live</code> for <code>production</code>, <code>stage</code> for <code>staging</code>, and <code>dev</code> for <code>local</code>). Each environment holds at most one URL, and a URL refused by the server is not saved. Use <code>--project &lt;key&gt;</code> in a multi-app repository and <code>--json</code> for machine-readable output. Only people who may edit the project can change its URLs.
+      </p>
+
+      <h2>Visitor feedback: <code>visitors</code></h2>
+      <p>
+        Check or switch whether visitors to your site can leave feedback:
+      </p>
+      <pre><code>npx @pinsay/cli visitors [--project &lt;key&gt;] [--json]
+npx @pinsay/cli visitors on [--project &lt;key&gt;] [--json]
+npx @pinsay/cli visitors off [--project &lt;key&gt;] [--json]</code></pre>
+      <p>
+        Running <code>visitors</code> with no argument shows whether visitor feedback is on or off; <code>visitors on</code> and <code>visitors off</code> switch it. Visitors' reports wait in the dashboard's <strong>Visitor feedback</strong> page until a team member moves them to comments. With the Chrome extension only, only visitors who have the extension installed can leave feedback, so use <code>npx @pinsay/cli embed</code> to put the widget in your app's code for all visitors. Use <code>--project &lt;key&gt;</code> in a multi-app repository and <code>--json</code> for machine-readable output. People who may edit the project can change its URLs; visitor feedback needs the permission to edit every project (workspace admins have it).
+      </p>
+
       <h2>Removing PinSay from a repo: <code>remove</code></h2>
       <p>
         To completely remove PinSay configuration, skill files, and embedded code from the current repository:
@@ -444,8 +487,10 @@
       <p>
         Example output:
       </p>
-      <pre><code>  Signed in   Jane Doe (jane@example.com) · key from this repo
+      <pre><code>  Signed in   Malik M. (malik@example.com) · key from this repo
   Project     My App (my-app)
+  URLs        prod https://example.com
+  Visitors    feedback is off
   Pending     3 comments to apply → npx @pinsay/cli apply</code></pre>
       <p>
         (Note: <code>status &lt;number&gt; &lt;state&gt;</code> and <code>status --deployed [sha]</code> for managing comment statuses and CI deployment markers.)

@@ -158,6 +158,9 @@
         <li><strong>سطر الترحيب</strong>: يرحب بك CLI بالسطر <code>PinSay setup · &lt;folder name&gt;</code>.</li>
         <li><strong>تسجيل الدخول</strong>: إذا لم تكن لديك جلسة نشطة، يفتح CLI متصفحك فورًا للموافقة على تسجيل الدخول (أو للصق مفتاح API في حقل إدخال مخفي إذا استخدمت <code>--key</code> دون قيمة). وبمجرد الموافقة يُحفظ المفتاح تلقائيًا.</li>
         <li><strong>اختيار المشروع</strong>: يجلب CLI مشاريع مساحة العمل. يمكن لمسؤولي مساحة العمل اختيار مشروع موجود أو تحديد <code>＋ Create a new project…</code> (مع مفتاح (slug) يُقترح تلقائيًا). ويختار أعضاء مساحة العمل من المشاريع الموجودة. أما حسابات الوصول السريع فلا يمكنها ربط المستودعات، ويُطلب منها تسجيل الدخول بحساب كامل.</li>
+        <li><strong>رابط الموقع المنشور</strong>: يُسأل هذا السؤال فقط عندما تكون لديك صلاحية تعديل المشروع ولم يكن هناك رابط منشور محفوظ بعد:<pre dir="ltr"><code> ? Where is your site live? (Enter to skip)</code></pre>
+          عند إدخال رابط، يُحفظ في بيئة <code>production</code>؛ والضغط على <kbd>Enter</kbd> يتخطى السؤال.
+        </li>
         <li><strong>اختيار أداة الذكاء الاصطناعي</strong>: يكتشف CLI أدوات البرمجة بالذكاء الاصطناعي تلقائيًا من علامات المستودع (مثل <code>.claude/</code>، <code>CLAUDE.md</code>، <code>.cursor/</code>، <code>.windsurf/</code>، <code>.opencode/</code>، <code>.gemini/</code>). وإذا اكتُشفت أداة واحدة فقط فتُستخدم تلقائيًا دون سؤال. وإذا لم تُكتشف أي أداة أو اكتُشفت عدة أدوات، تظهر قائمة اختيار تفاعلية تتيح لك اختيارها أو تبديلها.</li>
         <li><strong>مشاركة أسماء أطر العمل؟</strong>: قبل كتابة أي تغييرات، يطلب CLI موافقتك:<pre dir="ltr"><code> ? Share your project's framework names with PinSay?  (Y/n)
    Only names like react, vite, dotnet and your AI tool, plus a "setup done" signal.
@@ -290,6 +293,22 @@
               <td>ينشئ مشروعًا جديدًا بالاسم المحدد (للمسؤولين فقط).</td>
             </tr>
             <tr>
+              <td><code>--app-url &lt;url&gt;</code></td>
+              <td>يحفظ رابط الموقع على المشروع: في بيئة <code>production</code>، أو في <code>local</code> لعنوان localhost، أو في البيئة الواحدة التي تسمّيها عبر <code>--environment</code>.</td>
+            </tr>
+            <tr>
+              <td><code>--no-app-url</code></td>
+              <td>يتخطى سؤال رابط الموقع المنشور.</td>
+            </tr>
+            <tr>
+              <td><code>--visitors</code></td>
+              <td>يشغّل ملاحظات الزوار؛ ومن دونه يترك <code>init</code> الإعداد كما هو، ويبدأ المشروع الجديد مع تعطيلها.</td>
+            </tr>
+            <tr>
+              <td><code>--environment &lt;list&gt;</code></td>
+              <td>يفعّل هذه البيئات أيضًا (مفصولة بفواصل: <code>local</code>، <code>staging</code>، <code>production</code>).</td>
+            </tr>
+            <tr>
               <td><code>--tool &lt;tool&gt;</code></td>
               <td>أداة الذكاء الاصطناعي التي تُثبَّت المهارات لها (<code>claude-code</code>، <code>cursor</code>، <code>windsurf</code>، <code>opencode</code>، <code>antigravity</code>، <code>other</code>).</td>
             </tr>
@@ -388,6 +407,28 @@
       <pre dir="ltr"><code>npx @pinsay/cli embed [--html &lt;file&gt;] [--pin] [--path &lt;app&gt;] [--project &lt;key&gt;] [--dry-run] [--yes] [--json]</code></pre>
       <p>يقرأ المشروع من <code>.pinsay/config.json</code> (أو من <code>--project</code>) ولا يتطلب تسجيل دخول. يعرض الملفات التي سيغيّرها ويسأل <code>Go ahead?</code> أولًا (ويتخطى <code>--yes</code> هذا السؤال). بالنسبة إلى Vite أو HTML الثابت، يحدّث الملفات مباشرة ويسجّل <code>delivery: "embed"</code> في ملف التهيئة. وبالنسبة إلى حزم التقنيات الأخرى، يقدّم تعليمات لتشغيل <code>/pinsay-init</code> مع وكيل الذكاء الاصطناعي لديك.</p>
 
+      <h2>روابط الموقع: <code>url</code></h2>
+      <p>
+        أدِر روابط الموقع المحفوظة على مشروعك مباشرة من الطرفية:
+      </p>
+      <pre dir="ltr"><code>npx @pinsay/cli url [--project &lt;key&gt;] [--json]
+npx @pinsay/cli url &lt;environment&gt; &lt;url&gt; [--project &lt;key&gt;] [--json]
+npx @pinsay/cli url &lt;environment&gt; --remove [--project &lt;key&gt;] [--json]</code></pre>
+      <p>
+        يعرض تشغيل <code>url</code> دون وسائط روابط موقع المشروع. ويضيف <code>&lt;environment&gt; &lt;url&gt;</code> رابطًا أو يعدّله لتلك البيئة، بينما يزيله <code>&lt;environment&gt; --remove</code>. تتطابق أسماء البيئات دون تمييز بين الأحرف الكبيرة والصغيرة وتقبل الأسماء الشائعة (مثل <code>prod</code> أو <code>live</code> لـ <code>production</code>، و<code>stage</code> لـ <code>staging</code>، و<code>dev</code> لـ <code>local</code>). تحمل كل بيئة رابطًا واحدًا كحد أقصى، وأي رابط يرفضه الخادم لا يُحفظ. استخدم <code>--project &lt;key&gt;</code> في المستودع الذي يضم عدة تطبيقات، و<code>--json</code> لخرج بصيغة JSON. ولا يملك تعديل الروابط إلا من لديه صلاحية تعديل المشروع.
+      </p>
+
+      <h2>ملاحظات الزوار: <code>visitors</code></h2>
+      <p>
+        اعرف هل يستطيع زوار موقعك إرسال ملاحظاتهم، أو شغّل ذلك أو أوقفه:
+      </p>
+      <pre dir="ltr"><code>npx @pinsay/cli visitors [--project &lt;key&gt;] [--json]
+npx @pinsay/cli visitors on [--project &lt;key&gt;] [--json]
+npx @pinsay/cli visitors off [--project &lt;key&gt;] [--json]</code></pre>
+      <p>
+        يعرض تشغيل <code>visitors</code> دون وسيط ما إذا كانت ملاحظات الزوار مشغّلة أم معطّلة، بينما يبدّلها <code>visitors on</code> و<code>visitors off</code>. وتنتظر تقارير الزوار في صفحة <strong>Visitor feedback</strong> داخل لوحة التحكم إلى أن ينقلها أحد أعضاء الفريق إلى الملاحظات. وعند الاعتماد على إضافة Chrome وحدها، لا يتمكن من إرسال الملاحظات إلا الزوار الذين لديهم الإضافة مثبتة، لذا استخدم <code>npx @pinsay/cli embed</code> لوضع الودجت في شفرة تطبيقك لجميع الزوار. استخدم <code>--project &lt;key&gt;</code> في المستودع الذي يضم عدة تطبيقات، و<code>--json</code> لخرج بصيغة JSON. يمكن لمن لديه صلاحية تعديل المشروع تغيير روابطه، أما ملاحظات الزوار فتتطلب صلاحية تعديل جميع المشاريع (وهي لدى مسؤولي مساحة العمل).
+      </p>
+
       <h2>إزالة PinSay من المستودع: <code>remove</code></h2>
       <p>لإزالة تهيئة PinSay وملفات المهارات والكود المضمَّن بالكامل من المستودع الحالي:</p>
       <pre dir="ltr"><code>npx @pinsay/cli remove [--dry-run] [--yes] [--json]</code></pre>
@@ -401,8 +442,10 @@
       <p>
         مثال على المخرجات:
       </p>
-      <pre dir="ltr"><code>  Signed in   Jane Doe (jane@example.com) · key from this repo
+      <pre dir="ltr"><code>  Signed in   Malik M. (malik@example.com) · key from this repo
   Project     My App (my-app)
+  URLs        prod https://example.com
+  Visitors    feedback is off
   Pending     3 comments to apply → npx @pinsay/cli apply</code></pre>
       <p>
         (تنبيه: <code>status &lt;number&gt; &lt;state&gt;</code> و <code>status --deployed [sha]</code> لإدارة حالات الملاحظات وعلامات نشر CI.)
