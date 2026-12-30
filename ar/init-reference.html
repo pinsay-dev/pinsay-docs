@@ -424,9 +424,14 @@ npx @pinsay/cli url &lt;environment&gt; --remove [--project &lt;key&gt;] [--json
       </p>
       <pre dir="ltr"><code>npx @pinsay/cli visitors [--project &lt;key&gt;] [--json]
 npx @pinsay/cli visitors on [--project &lt;key&gt;] [--json]
-npx @pinsay/cli visitors off [--project &lt;key&gt;] [--json]</code></pre>
+npx @pinsay/cli visitors off [--project &lt;key&gt;] [--json]
+npx @pinsay/cli visitors only &lt;environment&gt; [--project &lt;key&gt;] [--json]
+npx @pinsay/cli visitors only &lt;environment&gt; --off [--project &lt;key&gt;] [--json]</code></pre>
       <p>
         يعرض تشغيل <code>visitors</code> دون وسيط ما إذا كانت ملاحظات الزوار مشغّلة أم معطّلة، بينما يبدّلها <code>visitors on</code> و<code>visitors off</code>. وتنتظر تقارير الزوار في صفحة <strong>Visitor feedback</strong> داخل لوحة التحكم إلى أن ينقلها أحد أعضاء الفريق إلى الملاحظات. وعند الاعتماد على إضافة Chrome وحدها، لا يتمكن من إرسال الملاحظات إلا الزوار الذين لديهم الإضافة مثبتة، لذا استخدم <code>npx @pinsay/cli embed</code> لوضع الودجت في شفرة تطبيقك لجميع الزوار. استخدم <code>--project &lt;key&gt;</code> في المستودع الذي يضم عدة تطبيقات، و<code>--json</code> لخرج بصيغة JSON. يمكن لمن لديه صلاحية تعديل المشروع تغيير روابطه، أما ملاحظات الزوار فتتطلب صلاحية تعديل جميع المشاريع (وهي لدى مسؤولي مساحة العمل).
+      </p>
+      <p>
+        يُخفي <code>visitors only &lt;environment&gt;</code> خيار <strong>دخول فريق العمل</strong> على موقع تلك البيئة، فلا يرى الزوار سوى ودجت الملاحظات، ويعيده <code>--off</code>. ويتطلب عنوان URL محفوظًا لتلك البيئة (راجع <code>url</code>) وتشغيل <code>visitors on</code>. ويسرد <code>visitors</code> أو <code>status</code> المواقع المخصصة للزوار فقط، ويسمّي <code>visitors off</code> المواقع التي سيختفي منها الودجت نتيجةً لذلك.
       </p>
 
       <h2>إزالة PinSay من المستودع: <code>remove</code></h2>
@@ -445,7 +450,8 @@ npx @pinsay/cli visitors off [--project &lt;key&gt;] [--json]</code></pre>
       <pre dir="ltr"><code>  Signed in   Malik M. (malik@example.com) · key from this repo
   Project     My App (my-app)
   URLs        prod https://example.com
-  Visitors    feedback is off
+  Visitors    feedback is on
+  Visitors    only visitors on production
   Pending     3 comments to apply → npx @pinsay/cli apply</code></pre>
       <p>
         (تنبيه: <code>status &lt;number&gt; &lt;state&gt;</code> و <code>status --deployed [sha]</code> لإدارة حالات الملاحظات وعلامات نشر CI.)

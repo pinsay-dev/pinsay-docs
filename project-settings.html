@@ -277,6 +277,22 @@
           To let visitors leave feedback on your site from the terminal, run <code>npx @pinsay/cli visitors on</code>.
         </p>
 
+        <h3 id="visitors-only">Visitors-only sites</h3>
+        <p>
+          Use this for a public site where people may leave feedback, but nobody should see the team's sign-in.
+        </p>
+        <ul>
+          <li><strong>Where</strong>: the project's <strong>Environments</strong> tab, <strong>Visitors only</strong> beside a saved URL. It is off by default and set one environment at a time. It applies on the next page load, with no change in the site's code.</li>
+          <li><strong>Needs visitor feedback</strong>: turn on <strong>Allow visitor feedback</strong> first. If it is turned off later, the widget no longer shows on those sites.</li>
+          <li><strong>What visitors see</strong>: they leave and track feedback as before, without <strong>Team sign in</strong>. Clients invited by link still get in.</li>
+          <li><strong>How the team works there</strong>: with the PinSay browser extension or in the dashboard. A team sign-in saved on that site earlier is ignored while the option is on.</li>
+          <li><strong>Which addresses</strong>: it follows the page's address. Wildcards count, and an exact address wins over a wildcard. Changing the address keeps the option; removing the URL or moving it to another environment turns it off.</li>
+          <li><strong>Not access control</strong>: it hides the sign-in; it does not restrict who can open the site.</li>
+        </ul>
+        <p>
+          From the terminal, run <code>npx @pinsay/cli visitors only production</code>, and add <code>--off</code> to undo it. See the <a href="init-reference.html">CLI reference</a>.
+        </p>
+
         <h3>Retirement of the legacy "default" environment</h3>
         <p>
           Earlier releases of PinSay used a generic environment named <code>default</code>. This has been officially retired across all services in favor of <code>local</code>.
